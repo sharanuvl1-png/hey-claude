@@ -43,6 +43,7 @@ A learning app for a 4-year-old, built from the Turtles Play Home Nursery Syllab
 
 - **Little Learner (nursery):** pre-writing lines, A–Z, sentences, family words, numbers 1–20, pre-math (big/small, tall/short, more/less, heavy/light, full/empty, same/different), shapes, colours, myself, home and school, seasons, transport, fruits, vegetables, animals, healthy food, hygiene, road safety, planting trees, dustbins, manners, living and non-living. Letters, strokes and numbers can be traced with a finger.
 - **Big Explorer (age 5):** small letters, first sounds, 3-letter words, missing letters, numbers to 50, adding and taking away, patterns, odd one out, opposites, community helpers, more shapes and colours.
+- **Learns on her own:** Today's Adventure (a new 5-step path each day), "watch me" tracing demos, glowing hints after two wrong tries, drag-and-drop sorting, tap-to-explore letter and number boards, and a colour-mixing lab.
 - **Rhymes & Prayers:** nursery rhymes (one in Hindi) and slokas with Devanagari, transliteration, meaning, sing-along and "repeat after me".
 - Address: `https://sharanuvl1-png.github.io/hey-claude/kids/`. In Chrome on Android tap **⋮ → Add to Home screen → Install** to get it as an app that also works offline.
 - Code: `kids/index.html` (the whole app), `kids/sw.js` (offline), `kids/manifest.webmanifest` and icons. The **Nifty 100 swing board** action publishes it with the site, so a change goes live on that action's next run.
