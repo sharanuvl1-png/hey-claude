@@ -19,8 +19,10 @@ on:
   # Pull requests that change the board run a real scan as a check, without publishing.
   pull_request:
     paths:
+      - "lead/**"
       - "tools/techchart/**"
       - "travel/**"
+      - "kids/**"
       - ".github/workflows/dashboard.yml"
 
 permissions:
@@ -107,11 +109,17 @@ jobs:
         run: |
           python -c "import json,os,sys; sys.path.insert(0,'tools/techchart'); import breakouts as b; a=json.load(open('alerts.json')) if os.path.exists('alerts.json') else []; print(len(a),'alert(s)'); a and b.ntfy(os.environ['NTFY_TOPIC'], a)"
 
+      - name: Add Leader Lab (business leader coach) at /lead/
+        run: cp -r lead site/lead
+
       - name: Keep the old /travel/ link working (Ghumakkad moved to its own repo)
         run: cp -r travel site/travel
 
       - name: Speak Up practice app at /speak/
         run: cp -r speak site/speak
+
+      - name: Add Tiki's Learning Island (kids app) at /kids/
+        run: cp -r kids site/kids
 
       - uses: actions/upload-pages-artifact@v3
         with:

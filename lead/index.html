@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leader Lab</title>
+<meta name="description" content="Daily lessons, drills and tools to grow from people leader to business leader.">
+<meta name="theme-color" content="#0f2a52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#f4f6fa; --card:#ffffff; --ink:#14213a; --muted:#5b6780; --line:#e2e7f0;
+  --navy:#0f2a52; --teal:#0d7c80; --teal-soft:#e2f3f3; --amber:#f2a900; --amber-soft:#fff4d6;
+  --good:#1d8a4e; --good-soft:#e3f5ea; --bad:#c0392b; --bad-soft:#fbe7e4;
+  --shadow:0 1px 2px rgba(15,42,82,.06),0 4px 14px rgba(15,42,82,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0b1322; --card:#131e33; --ink:#e8edf6; --muted:#9aa7bf; --line:#24314b;
+    --teal:#3fb8b8; --teal-soft:#14343a; --amber:#ffc23d; --amber-soft:#3a2f12;
+    --good:#4cc982; --good-soft:#123323; --bad:#ff7b6b; --bad-soft:#3b1c1a; --shadow:none; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header.top{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;position:sticky;top:0;z-index:5}
+header.top .row{display:flex;align-items:center;gap:10px;max-width:680px;margin:0 auto}
+header.top h1{font-size:18px;margin:0;flex:1;font-weight:700;letter-spacing:.2px}
+header.top .back{background:none;border:0;color:#fff;font-size:22px;padding:0 6px 0 0;cursor:pointer;display:none}
+header.top .streak{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:14px;white-space:nowrap}
+main{max-width:680px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{flex:1;max-width:136px;background:none;border:0;color:var(--muted);padding:8px 2px 10px;font-weight:600;font-size:11.5px;line-height:1.2;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button .i{font-size:21px;line-height:1}
+nav.tabs button.on{color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 6px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;background:var(--teal);color:#fff;min-height:44px}
+.btn.alt{background:var(--teal-soft);color:var(--teal)}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--line)}
+.btn.amber{background:var(--amber);color:#1b1400}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;box-shadow:var(--shadow)}
+.tile .t{font-weight:700;font-size:15px;margin-top:4px}
+.tile .d{color:var(--muted);font-size:13px}
+.tile .e{font-size:24px}
+.stat{font-size:26px;font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme:dark){.stat{color:#fff}}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar.amber>i{background:var(--amber)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.list li:last-child{border-bottom:0}
+.list .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;flex:none}
+.list .ck.on{background:var(--good);border-color:var(--good);color:#fff}
+.lesson p{margin:0 0 12px}
+.example{background:var(--amber-soft);border-radius:12px;padding:12px 14px;margin:6px 0 14px;font-size:15px}
+.example .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#8a6200;margin-bottom:4px}
+@media (prefers-color-scheme:dark){.example .lbl{color:var(--amber)}}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font:inherit;color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.fb.good{background:var(--good-soft)} .fb.bad{background:var(--bad-soft)}
+.action{border-left:4px solid var(--teal);background:var(--teal-soft);padding:10px 12px;border-radius:0 12px 12px 0;margin:12px 0}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+label.f .h{display:block;font-weight:400;color:var(--muted);font-size:13px}
+input[type=number],input[type=text],input[type=date],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.result{background:var(--teal-soft);border-radius:12px;padding:12px 14px;margin-top:14px}
+.result b{font-size:20px}
+.timer{font-size:56px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0;color:var(--navy)}
+@media (prefers-color-scheme:dark){.timer{color:#fff}}
+.who{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.quote{font-size:20px;font-weight:650;line-height:1.35;margin:10px 0 4px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--teal-soft);color:var(--teal)}
+.rate{display:flex;gap:6px;margin:4px 0 10px}
+.rate button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 0;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.rate button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.page{white-space:pre-wrap;font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+.entry{border-top:1px solid var(--line);padding:10px 0}
+.entry:first-child{border-top:0}
+hr.s{border:0;border-top:1px solid var(--line);margin:14px 0}
+.cmp{display:grid;grid-template-columns:1fr 34px;gap:4px 10px;align-items:center;font-size:13.5px;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="row">
+  <button class="back" id="back" aria-label="Back">←</button>
+  <h1 id="title">Leader Lab</h1>
+  <span class="streak" id="streak">🔥 0</span>
+</div></header>
+<main id="app"></main>
+<nav class="tabs" id="tabs">
+  <button data-tab="today"><span class="i">☀️</span>Today</button>
+  <button data-tab="learn"><span class="i">📘</span>Learn</button>
+  <button data-tab="practice"><span class="i">🎯</span>Practice</button>
+  <button data-tab="tools"><span class="i">🧮</span>Tools</button>
+  <button data-tab="me"><span class="i">📈</span>Me</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="content.js"></script>
+<script>
+"use strict";
+// ---------- state ----------
+const KEY = "leaderlab.v1";
+const blank = () => ({ done:{}, quiz:{}, days:[], drills:{sowhat:0,sowhatRight:0,spot:0,num:0,numRight:0}, spotLog:[], journal:[], wins:[], pagers:[], preps:[], assess:[] });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+function mark(){ const t = today(); if (!S.days.includes(t)) { S.days.push(t); save(); } paintStreak(); }
+function streak(){
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate()-1);
+  while (true){ const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); if (set.has(k)) { n++; d.setDate(d.getDate()-1); } else break; }
+  return n;
+}
+function paintStreak(){ document.getElementById("streak").textContent = "🔥 " + streak(); }
+const dayNo = () => Math.floor(Date.now()/864e5 - new Date().getTimezoneOffset()/1440);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+function money(n){ const a = Math.abs(n), s = n < 0 ? "−" : "";
+  if (a >= 1e7) return s+"₹"+(a/1e7).toLocaleString("en-IN",{maximumFractionDigits:2})+" crore";
+  if (a >= 1e5) return s+"₹"+(a/1e5).toLocaleString("en-IN",{maximumFractionDigits:2})+" lakh";
+  return s+"₹"+Math.round(a).toLocaleString("en-IN"); }
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("on"), 2200); }
+const fmtDate = s => new Date(s+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+
+// ---------- speech ----------
+function speak(text){
+  if (!("speechSynthesis" in window)) { toast("Read-aloud is not available on this phone"); return; }
+  speechSynthesis.cancel();
+  const plain = text.replace(/<[^>]+>/g," ").replace(/₹/g,"rupees ").replace(/÷/g," divided by ").replace(/×/g," times ").replace(/−/g," minus ").replace(/≈/g," about ");
+  const u = new SpeechSynthesisUtterance(plain);
+  const v = speechSynthesis.getVoices().find(v => v.lang === "en-IN") || speechSynthesis.getVoices().find(v => v.lang.startsWith("en"));
+  if (v) u.voice = v; u.rate = 1;
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+
+// ---------- routing ----------
+let tab = "today", stack = [];
+function go(view, title, push=true){
+  stopSpeak(); clearInterval(timerId);
+  if (push) stack.push({view, title});
+  $("#title").textContent = title || "Leader Lab";
+  $("#back").style.display = stack.length > 1 ? "block" : "none";
+  $("#app").innerHTML = ""; view($("#app")); window.scrollTo(0,0);
+}
+function setTab(t){
+  tab = t; stack = [];
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  const map = { today:[viewToday,"Leader Lab"], learn:[viewLearn,"Learn"], practice:[viewPractice,"Practice"], tools:[viewTools,"Tools"], me:[viewMe,"My progress"] };
+  go(map[t][0], map[t][1]);
+}
+$("#back").onclick = () => { if (stack.length > 1) { stack.pop(); const p = stack[stack.length-1]; go(p.view, p.title, false); } };
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+function el(html){ const t = document.createElement("div"); t.innerHTML = html.trim(); return t.firstElementChild; }
+function add(root, html){ const e = el(html); root.appendChild(e); return e; }
+
+// ---------- today ----------
+function nextLesson(){ return LESSONS.find(l => !S.done[l.id]) || null; }
+function viewToday(root){
+  const h = new Date().getHours();
+  const hi = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  const doneN = Object.keys(S.done).length;
+  add(root, `<div class="card"><div class="kicker">${hi}</div><h2>One step a day from people leader to business leader</h2>
+    <div class="row small muted" style="margin-top:6px">${doneN} of ${LESSONS.length} lessons · ${streak()} day streak · ${S.drills.sowhat+S.drills.spot+S.drills.num} drills</div>
+    <div class="bar" style="margin-top:10px"><i style="width:${Math.round(doneN/LESSONS.length*100)}%"></i></div></div>`);
+
+  const nl = nextLesson();
+  const lc = add(root, `<div class="card"><div class="kicker">Today's lesson · 3 minutes</div>
+    ${nl ? `<h2>${esc(nl.t)}</h2><div class="small muted">${modName(nl.m)}</div><div class="row" style="margin-top:12px"><button class="btn">Start lesson</button></div>`
+         : `<h2>All ${LESSONS.length} lessons done 🎉</h2><p class="small muted">Keep the habit with drills and revisit any lesson from Learn.</p>`}</div>`);
+  if (nl) lc.querySelector(".btn").onclick = () => openLesson(nl);
+
+  const kinds = [
+    { k:"spot", e:"🎤", t:"On the spot", d:"A senior leader asks you a question. 10 seconds to think, 60 to answer.", v:viewSpot },
+    { k:"sowhat", e:"💡", t:"So what?", d:"Pick the version of an ops update that sounds like a business leader.", v:viewSoWhat },
+    { k:"num", e:"🧮", t:"Number sense", d:"Quick support-economics sums, done in your head.", v:viewNum }
+  ];
+  const dk = kinds[dayNo() % 3];
+  const dc = add(root, `<div class="card"><div class="kicker">Today's drill</div><h2>${dk.e} ${dk.t}</h2><p class="small muted" style="margin:2px 0 12px">${dk.d}</p><button class="btn alt">Start drill</button></div>`);
+  dc.querySelector(".btn").onclick = () => go(dk.v, dk.t);
+
+  const p = PROMPTS[dayNo() % PROMPTS.length];
+  const pc = add(root, `<div class="card"><div class="kicker">Think about it</div><p style="margin:2px 0 10px;font-weight:600">${esc(p)}</p>
+    <textarea placeholder="Two or three lines are enough"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost">Save to journal</button></div></div>`);
+  pc.querySelector(".btn").onclick = () => {
+    const v = pc.querySelector("textarea").value.trim(); if (!v) return toast("Write a line first");
+    S.journal.unshift({ date: today(), kind:"thought", q:p, a:v }); save(); mark(); pc.querySelector("textarea").value = ""; toast("Saved to your journal");
+  };
+
+  const lastRef = S.journal.find(j => j.kind === "weekly");
+  const daysSince = lastRef ? Math.floor((new Date(today()) - new Date(lastRef.date))/864e5) : 99;
+  const wd = new Date().getDay();
+  if ((wd === 5 || wd === 6 || wd === 0) && daysSince >= 3 || daysSince >= 7) {
+    const rc = add(root, `<div class="card"><div class="kicker">Weekly reflection</div><h2>10 minutes to look back at the week</h2><p class="small muted" style="margin:2px 0 12px">Six questions. Over time this becomes the evidence for your next appraisal.</p><button class="btn alt">Reflect now</button></div>`);
+    rc.querySelector(".btn").onclick = () => go(viewReflect, "Weekly reflection");
+  }
+
+  const mc = add(root, `<div class="card"><div class="kicker">Before your next meeting</div><h2>Arrive with one number and one question</h2><p class="small muted" style="margin:2px 0 12px">Two minutes of prep so you always have a point to make.</p><button class="btn ghost">Prepare</button></div>`);
+  mc.querySelector(".btn").onclick = () => go(viewPrep, "Meeting prep");
+}
+const modName = id => (MODULES.find(m => m.id === id) || {}).name || "";
+
+// ---------- learn ----------
+function viewLearn(root){
+  add(root, `<p class="small muted" style="margin:0 0 12px">Nine short modules, about three minutes a lesson. Example numbers in lessons are illustrative: swap in your own company's figures.</p>`);
+  MODULES.forEach(m => {
+    const ls = LESSONS.filter(l => l.m === m.id), d = ls.filter(l => S.done[l.id]).length;
+    const c = add(root, `<div class="card"><div class="row" style="flex-wrap:nowrap"><span style="font-size:22px">${m.icon}</span><h2 style="margin:0;flex:1">${esc(m.name)}</h2><span class="pill">${d}/${ls.length}</span></div><ul class="list" style="margin-top:6px"></ul></div>`);
+    const ul = c.querySelector("ul");
+    ls.forEach(l => { const li = add(ul, `<li><span class="ck ${S.done[l.id] ? "on" : ""}">${S.done[l.id] ? "✓" : ""}</span><span style="flex:1">${esc(l.t)}</span><span class="muted">›</span></li>`); li.onclick = () => openLesson(l); });
+  });
+}
+function openLesson(l){ go(root => viewLesson(root, l), modName(l.m)); }
+function viewLesson(root, l){
+  const c = add(root, `<div class="card lesson"><div class="kicker">${esc(modName(l.m))}</div><h2 style="font-size:20px">${esc(l.t)}</h2>
+    <div class="row" style="margin:6px 0 12px"><button class="btn ghost" id="listen">🔊 Listen</button></div>
+    ${l.body.map(p => `<p>${p}</p>`).join("")}
+    <div class="example"><div class="lbl">In support ops · illustrative numbers</div>${l.ex}</div></div>`);
+  c.querySelector("#listen").onclick = () => speak(l.t + ". " + l.body.join(" ") + " Example. " + l.ex);
+  const q = add(root, `<div class="card"><div class="kicker">Check yourself</div><p style="font-weight:600;margin:2px 0 4px">${esc(l.q.q)}</p><div class="opts"></div><div class="fbw"></div></div>`);
+  l.q.opts.forEach((o, i) => { const b = add(q.querySelector(".opts"), `<button class="opt">${esc(o)}</button>`); b.onclick = () => {
+    q.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === l.q.a) x.classList.add("right"); else if (j === i) x.classList.add("wrong"); });
+    const ok = i === l.q.a; if (!(l.id in S.quiz)) S.quiz[l.id] = ok; save();
+    q.querySelector(".fbw").innerHTML = `<div class="fb ${ok ? "good" : "bad"}">${ok ? "Right. " : "Not quite. "}${esc(l.q.why)}</div>`;
+  }; });
+  const a = add(root, `<div class="card"><div class="kicker">Use it this week</div><div class="action">${esc(l.act)}</div>
+    <button class="btn block">${S.done[l.id] ? "Done ✓ · next lesson" : "Mark done"}</button></div>`);
+  a.querySelector(".btn").onclick = () => {
+    if (!S.done[l.id]) { S.done[l.id] = today(); save(); mark(); toast("Lesson done. Nice work."); }
+    const n = nextLesson(); if (n) { stack.pop(); openLesson(n); } else setTab("learn");
+  };
+}
+
+// ---------- practice ----------
+function viewPractice(root){
+  add(root, `<p class="small muted" style="margin:0 0 12px">Short reps build the habit. Do one a day; two on days with a big meeting.</p>`);
+  const g = add(root, `<div class="grid2"></div>`);
+  [
+    ["🎤","On the spot","Answer an executive question in 60 seconds", viewSpot],
+    ["💡","So what?","Turn ops metrics into business impact", viewSoWhat],
+    ["🧮","Number sense","Support economics in your head", viewNum],
+    ["❓","Business questions","Sharp questions to ask in any meeting", viewQuestions]
+  ].forEach(([e,t,d,v]) => { const b = add(g, `<button class="tile"><div class="e">${e}</div><div class="t">${t}</div><div class="d">${d}</div></button>`); b.onclick = () => go(v, t); });
+  const st = S.drills;
+  add(root, `<div class="card" style="margin-top:14px"><div class="kicker">Your reps</div>
+    <div class="grid2"><div><div class="stat">${st.spot}</div><div class="small muted">On-the-spot answers</div></div>
+    <div><div class="stat">${st.sowhat ? Math.round(st.sowhatRight/st.sowhat*100) : 0}%</div><div class="small muted">So-what accuracy (${st.sowhat})</div></div>
+    <div><div class="stat">${st.num ? Math.round(st.numRight/st.num*100) : 0}%</div><div class="small muted">Number sense (${st.num})</div></div>
+    <div><div class="stat">${avgSpot()}</div><div class="small muted">Avg on-the-spot self-score /5</div></div></div></div>`);
+}
+const avgSpot = () => { const l = S.spotLog.slice(0,10); return l.length ? (l.reduce((a,b)=>a+b.score,0)/l.length).toFixed(1) : "–"; };
+
+let timerId;
+function viewSpot(root){
+  const item = SPOT[Math.floor(Math.random()*SPOT.length)];
+  const c = add(root, `<div class="card"><span class="who">${esc(item.who)}</span><div class="quote">“${esc(item.q)}”</div>
+    <div class="row" style="margin:8px 0 0"><button class="btn ghost" id="hear">🔊 Hear it</button><button class="btn ghost" id="other">↻ Another</button></div>
+    <div class="timer" id="t">10</div><div class="small muted" id="phase" style="text-align:center">Think: what is your first sentence?</div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn amber" id="go">Start</button></div></div>`);
+  add(root, `<div class="card small"><div class="kicker">Shape of a good answer</div>
+    <b>Bridge</b> (buys 2 seconds): “Good question. The short answer is…”<br>
+    <b>P</b>oint · <b>R</b>eason (one or two) · <b>E</b>xample or number · <b>P</b>oint again with next step.<br>
+    <span class="muted">Do not know a figure? Say what you do know and when you will send the exact number. Never guess numbers.</span></div>`);
+  c.querySelector("#hear").onclick = () => speak(item.who + " asks: " + item.q);
+  c.querySelector("#other").onclick = () => { stack.pop(); go(viewSpot, "On the spot"); };
+  const t = c.querySelector("#t"), ph = c.querySelector("#phase"), gb = c.querySelector("#go");
+  gb.onclick = () => {
+    let s = 10, phase = "think"; speak(item.who + " asks: " + item.q);
+    const toSpeak = () => { stopSpeak(); phase = "speak"; s = 60; t.textContent = s; ph.textContent = "Speak out loud now. Point first."; try{navigator.vibrate&&navigator.vibrate(120);}catch(e){} gb.textContent = "I'm done"; gb.onclick = finish; };
+    gb.textContent = "Ready, answer now"; gb.onclick = toSpeak;
+    clearInterval(timerId);
+    timerId = setInterval(() => {
+      s--; t.textContent = s;
+      if (s <= 0 && phase === "think") toSpeak();
+      else if (s <= 0) finish();
+    }, 1000);
+  };
+  function finish(){
+    clearInterval(timerId); gb.style.display = "none"; ph.textContent = "Time. How did it go?"; t.textContent = "✓";
+    const r = add(root, `<div class="card"><div class="kicker">Score yourself honestly</div>
+      ${["My first sentence answered the question","I gave a clear reason","I used a number or a real example","I ended with a next step or ask","I stayed calm and did not ramble"].map(x=>`<label class="chk"><input type="checkbox"> ${x}</label>`).join("")}
+      <label class="f">One line: what would make it better? <span class="h">optional</span></label><input type="text" id="note">
+      <div class="row" style="margin-top:12px"><button class="btn" id="sv">Save</button><button class="btn ghost" id="nx">Save and another</button></div></div>`);
+    const done = again => {
+      const score = r.querySelectorAll("input[type=checkbox]:checked").length;
+      S.drills.spot++; S.spotLog.unshift({ date: today(), q: item.q, who: item.who, score, note: r.querySelector("#note").value.trim() }); S.spotLog = S.spotLog.slice(0,200); save(); mark();
+      toast(`Saved: ${score}/5`); if (again) { stack.pop(); go(viewSpot, "On the spot"); } else { stack.pop(); const p = stack[stack.length-1]; go(p.view, p.title, false); }
+    };
+    r.querySelector("#sv").onclick = () => done(false); r.querySelector("#nx").onclick = () => done(true);
+    r.scrollIntoView({behavior:"smooth"});
+  }
+}
+
+function viewSoWhat(root){
+  const order = shuffle(SOWHAT.map((_,i)=>i)); let k = 0;
+  const c = add(root, `<div class="card"></div>`);
+  function show(){
+    const it = SOWHAT[order[k % order.length]];
+    c.innerHTML = `<div class="kicker">The ops fact</div><p class="quote" style="font-size:18px">${esc(it.s)}</p>
+      <p class="small muted" style="margin:6px 0 2px">Which version would you say to the CEO? (numbers are illustrative)</p><div class="opts"></div><div class="fbw"></div>`;
+    it.opts.forEach((o,i) => { const b = add(c.querySelector(".opts"), `<button class="opt">${esc(o)}</button>`); b.onclick = () => {
+      c.querySelectorAll(".opt").forEach((x,j) => { x.disabled = true; if (j === it.a) x.classList.add("right"); else if (j === i) x.classList.add("wrong"); });
+      const ok = i === it.a; S.drills.sowhat++; if (ok) S.drills.sowhatRight++; save(); mark();
+      const fb = add(c.querySelector(".fbw"), `<div><div class="fb ${ok?"good":"bad"}">${ok ? "Yes. It says what the number means in money, customers or risk, and what happens next." : "The best one links the metric to money, customers or risk, and says what happens next."}</div>
+        <div class="row" style="margin-top:10px"><button class="btn">Next</button></div></div>`);
+      fb.querySelector(".btn").onclick = () => { k++; show(); };
+    }; });
+  }
+  show();
+  add(root, `<div class="card small"><div class="kicker">Formula</div><b>What</b> happened → <b>So what</b> (money, customers, risk) → <b>Now what</b> (action or ask).</div>`);
+}
+
+function shuffle(a){ for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function genNum(){
+  const t = Math.floor(Math.random()*5);
+  if (t === 0) { const cpc = pick([80,100,120,150,180,200,250]), n = pick([20000,30000,40000,50000,60000,80000]); const cost = cpc*n;
+    return { q:`Support costs ${money(cost)} a month for ${n.toLocaleString("en-IN")} contacts. Cost per contact?`, a: cpc, f: v => inr(v), alt:[cpc*10, Math.round(cpc/2), cpc+50], why:`${money(cost)} ÷ ${n.toLocaleString("en-IN")} = ${inr(cpc)}.` }; }
+  if (t === 1) { const fte = pick([40,50,60,75,80,100]), ph = pick([90,95,100,120]), wl = fte*ph;
+    return { q:`Workload is ${wl.toLocaleString("en-IN")} hours a month. Each agent gives ${ph} productive hours. Agents needed?`, a: fte, f: v => v+" agents", alt:[Math.round(fte*1.3), Math.round(fte*0.7), fte+25], why:`${wl.toLocaleString("en-IN")} ÷ ${ph} = ${fte}.` }; }
+  if (t === 2) { const m = pick([3,4,5,6,8,10,12]), net = pick([2,3,4,5,6])*1e5, up = m*net;
+    return { q:`A project costs ${money(up)} upfront and saves ${money(net)} a month (net). Payback?`, a: m, f: v => v+" months", alt:[m*2, Math.max(1,m-2), m+3], why:`${money(up)} ÷ ${money(net)} = ${m} months.` }; }
+  if (t === 3) { const cust = pick([500,800,1000,2000,4000]), pts = pick([1,2]), arpa = pick([2,3,5,6,10])*1e5, kept = cust*pts/100*arpa;
+    return { q:`${cust.toLocaleString("en-IN")} customers pay ${money(arpa)} a year. Churn falls by ${pts} point${pts>1?"s":""}. Revenue kept per year?`, a: kept, f: money, alt:[kept*10, kept/10, kept*2], why:`${cust.toLocaleString("en-IN")} × ${pts}% = ${cust*pts/100} customers × ${money(arpa)} = ${money(kept)}.` }; }
+  const plan = pick([40000,50000,60000]), pct = pick([10,15,20]), cpc = pick([80,100,120]), extra = plan*pct/100, v = extra*cpc;
+  return { q:`Plan: ${plan.toLocaleString("en-IN")} contacts at ${inr(cpc)} each. Volume came in ${pct}% higher. Volume variance?`, a: v, f: money, alt:[v*10, v/10, v*2], why:`${extra.toLocaleString("en-IN")} extra contacts × ${inr(cpc)} = ${money(v)}.` };
+}
+function viewNum(root){
+  const c = add(root, `<div class="card"></div>`);
+  function show(){
+    const g = genNum(); const alts = [...new Set(g.alt.filter(x => x !== g.a && x > 0))].slice(0,2);
+    const opts = shuffle([g.a, ...alts]);
+    c.innerHTML = `<div class="kicker">In your head</div><p class="quote" style="font-size:18px">${esc(g.q)}</p><div class="opts"></div><div class="fbw"></div>`;
+    opts.forEach(o => { const b = add(c.querySelector(".opts"), `<button class="opt">${esc(g.f(o))}</button>`); b.onclick = () => {
+      const ok = o === g.a; S.drills.num++; if (ok) S.drills.numRight++; save(); mark();
+      c.querySelectorAll(".opt").forEach((x,j) => { x.disabled = true; if (opts[j] === g.a) x.classList.add("right"); else if (opts[j] === o) x.classList.add("wrong"); });
+      const fb = add(c.querySelector(".fbw"), `<div><div class="fb ${ok?"good":"bad"}">${ok?"Right. ":"Not quite. "}${esc(g.why)}</div><div class="row" style="margin-top:10px"><button class="btn">Next</button></div></div>`);
+      fb.querySelector(".btn").onclick = show;
+    }; });
+  }
+  show();
+  add(root, `<p class="small muted">Practice numbers are made up for the exercise. Use the Tools tab with your own data.</p>`);
+}
+
+function viewQuestions(root){
+  const qs = ["What would we have to believe for this to pay back?","What are we stopping in order to fund this?","What happens to cost to serve if this works?","Which customers does this help most, and are they the ones we most want to keep?","What is the cost of waiting three months?","How will we know in 30 days whether it is working?","What is the conservative case, and does it still make sense?","Who else has to change for this to work?","What is the second-order effect on support volume?","If this fails, what is the most likely reason?","What does the customer see differently on day one?","Which number on the P&L does this move?"];
+  add(root, `<div class="card"><div class="kicker">Keep three ready</div><p class="small muted" style="margin:2px 0 8px">One sharp question can show more business leadership than a long speech. Tap one to save it to your journal for this week.</p><ul class="list">${qs.map(q=>`<li><span style="flex:1">${esc(q)}</span><span class="muted">＋</span></li>`).join("")}</ul></div>`)
+    .querySelectorAll("li").forEach((li,i) => li.onclick = () => { S.journal.unshift({date:today(),kind:"question",q:"Question to use this week",a:qs[i]}); save(); mark(); toast("Saved to your journal"); });
+}
+
+// ---------- tools ----------
+function viewTools(root){
+  add(root, `<p class="small muted" style="margin:0 0 12px">Use your own numbers. Nothing leaves your phone.</p>`);
+  const g = add(root, `<div class="grid2"></div>`);
+  [
+    ["📄","One-pager","Build an executive one-pager (SCQA)", viewPager],
+    ["🗓️","Meeting prep","One number, one question", viewPrep],
+    ["₹","Cost per contact","And cost to serve", calcCPC],
+    ["👥","Capacity","How many agents you need", calcFTE],
+    ["🧮","ROI and payback","For any business case", calcROI],
+    ["📈","Retention value","What churn points are worth", calcRet]
+  ].forEach(([e,t,d,v]) => { const b = add(g, `<button class="tile"><div class="e">${e}</div><div class="t">${t}</div><div class="d">${d}</div></button>`); b.onclick = () => go(v, t); });
+}
+function numField(id, label, hint, val){ return `<label class="f" for="${id}">${label}${hint?`<span class="h">${hint}</span>`:""}</label><input type="number" inputmode="decimal" id="${id}" value="${val ?? ""}">`; }
+function calc(root, title, fields, compute, note){
+  const c = add(root, `<div class="card"><div class="kicker">${title}</div>${fields.map(f=>numField(...f)).join("")}<div class="result" id="res"></div>${note?`<p class="small muted" style="margin:10px 0 0">${note}</p>`:""}</div>`);
+  const get = id => parseFloat(c.querySelector("#"+id).value);
+  const run = () => { const r = compute(get); c.querySelector("#res").innerHTML = r || `<span class="muted">Fill in the boxes to see the result.</span>`; };
+  c.querySelectorAll("input").forEach(i => i.oninput = run); run();
+}
+const ok = (...v) => v.every(x => isFinite(x) && x > 0);
+function calcCPC(root){
+  calc(root, "Cost per contact", [["cost","Total monthly support cost (₹)","People, BPO, tools, telephony, space, overhead"],["contacts","Contacts per month"],["repeat","Repeat contacts (%)","Contacts that came back about the same issue",""],["cust","Active customers","Optional, for cost to serve",""]],
+    g => { const c=g("cost"), n=g("contacts"); if(!ok(c,n)) return ""; const r=g("repeat"), cu=g("cust"); let h=`Cost per contact <b>${inr(c/n)}</b>`;
+      if (isFinite(r)&&r>0&&r<100) h+=`<br>Cost per resolution <b>${inr(c/(n*(1-r/100)))}</b>`;
+      if (ok(cu)) h+=`<br>Cost to serve <b>${inr(c*12/cu)}</b> per customer a year`;
+      return h + `<div class="small muted" style="margin-top:6px">Say it: “Each contact costs us about ${inr(c/n)}, so every 1,000 contacts we remove saves ${money(c/n*1000)} a month.”</div>`; },
+    "Ask finance for the fully loaded monthly cost so your number matches theirs.");
+}
+function calcFTE(root){
+  calc(root, "Capacity", [["vol","Contacts per month"],["aht","Average handle time (minutes)","Include after-call work"],["paid","Paid hours per agent per month","",160],["shr","Shrinkage (%)","Leave, training, meetings, breaks",30],["occ","Occupancy (%)","Share of logged-in time on contacts",85]],
+    g => { const v=g("vol"), a=g("aht"), p=g("paid"), s=g("shr"), o=g("occ"); if(!ok(v,a,p,o)||!(s>=0&&s<100)) return "";
+      const wl=v*a/60, ph=p*(1-s/100)*o/100, fte=wl/ph;
+      return `Workload <b>${Math.round(wl).toLocaleString("en-IN")} hours</b><br>Productive hours per agent <b>${ph.toFixed(1)}</b><br>Agents needed <b>${Math.ceil(fte)}</b> <span class="small muted">(${fte.toFixed(1)} before rounding up)</span>
+        <div class="small muted" style="margin-top:6px">Every minute of handle time is about ${(v/60/ph).toFixed(1)} agents. Every 10% fewer contacts is about ${(fte*0.1).toFixed(1)} agents.</div>`; },
+    "Defaults for shrinkage and occupancy are placeholders. Replace them with your workforce team's numbers.");
+}
+function calcROI(root){
+  calc(root, "ROI and payback", [["up","Upfront cost (₹)","One-time: build, licences, training"],["run","Running cost per month (₹)","",""],["ben","Benefit per month (₹)","Contacts avoided × cost per contact, overtime saved, revenue kept"],["mon","Months to evaluate","",12]],
+    g => { const u=g("up")||0, r=g("run")||0, b=g("ben"), m=g("mon"); if(!ok(b,m)||u<0) return "";
+      const net=b-r, cost=u+r*m, benefit=b*m, roi=cost>0?(benefit-cost)/cost*100:Infinity;
+      if (net<=0) return `Monthly benefit does not cover the running cost. <b>No payback.</b>`;
+      return `Net benefit <b>${money(net)}</b> a month<br>Payback <b>${u>0?(u/net).toFixed(1)+" months":"immediate"}</b><br>ROI over ${m} months <b>${isFinite(roi)?Math.round(roi)+"%":"–"}</b>
+        <div class="small muted" style="margin-top:6px">Conservative case (benefit −30%): payback ${u>0&&(b*0.7-r)>0?(u/(b*0.7-r)).toFixed(1)+" months":"none"}. If it still works here, lead with that.</div>`; });
+}
+function calcRet(root){
+  calc(root, "Retention value", [["cust","Customers"],["arpa","Revenue per customer per year (₹)"],["churn","Annual churn today (%)"],["pts","Churn reduction (points)","",1],["gm","Gross margin (%)","Optional",""]],
+    g => { const c=g("cust"), a=g("arpa"), ch=g("churn"), p=g("pts"), gm=g("gm"); if(!ok(c,a,ch,p)) return "";
+      const kept=c*p/100, rev=kept*a; let h=`Customers kept <b>${kept.toLocaleString("en-IN",{maximumFractionDigits:1})}</b> a year<br>Revenue kept <b>${money(rev)}</b> a year<br>Revenue lost to churn today <b>${money(c*ch/100*a)}</b> a year`;
+      if (ok(gm)&&ch>0) h+=`<br>Lifetime value per customer ≈ <b>${money(a*gm/100*(100/ch))}</b>`;
+      return h+`<div class="small muted" style="margin-top:6px">Say it: “Every point of churn is worth ${money(c/100*a)} a year.”</div>`; });
+}
+
+const PAGER_FIELDS = [
+  ["title","Title","e.g. Proposal: self-service for billing questions"],
+  ["bluf","Recommendation (bottom line up front)","One sentence: I recommend X so that Y."],
+  ["s","Situation","Context everyone agrees with."],
+  ["c","Complication","What changed or what is at risk. Put a number on it."],
+  ["q","Question","The decision needed."],
+  ["opts","Options considered","Do nothing / minimum / recommended, one line each."],
+  ["impact","Impact in numbers","Cost, savings, revenue kept, payback. State assumptions."],
+  ["risks","Risks and how you handle them",""],
+  ["ask","The ask","Who decides what, by when."]
+];
+function pagerText(p){
+  const L = k => (p[k]||"").trim();
+  return [L("title").toUpperCase(), "", "RECOMMENDATION", L("bluf"), "", "SITUATION", L("s"), "", "COMPLICATION", L("c"), "", "DECISION NEEDED", L("q"), "", "OPTIONS", L("opts"), "", "IMPACT", L("impact"), "", "RISKS", L("risks"), "", "ASK", L("ask")].join("\n").replace(/\n{3,}/g,"\n\n");
+}
+function viewPager(root, existing){
+  const p = existing || { id: Date.now(), date: today() };
+  const c = add(root, `<div class="card"><div class="kicker">One-pager builder</div><p class="small muted" style="margin:2px 0 0">If it does not fit on one page, the thinking is not finished. Drafts save on this phone.</p>
+    ${PAGER_FIELDS.map(([k,l,h]) => `<label class="f" for="p_${k}">${l}${h?`<span class="h">${h}</span>`:""}</label>${k==="title"?`<input type="text" id="p_${k}">`:`<textarea id="p_${k}"></textarea>`}`).join("")}
+    <div class="row" style="margin-top:14px"><button class="btn" id="sv">Save draft</button><button class="btn ghost" id="pv">Preview</button><button class="btn ghost" id="cp">Copy</button></div>
+    <div id="prev"></div></div>`);
+  PAGER_FIELDS.forEach(([k]) => c.querySelector("#p_"+k).value = p[k] || "");
+  const read = () => PAGER_FIELDS.forEach(([k]) => p[k] = c.querySelector("#p_"+k).value);
+  c.querySelector("#sv").onclick = () => { read(); if (!(p.title||"").trim()) return toast("Give it a title first"); p.date = today(); S.pagers = [p, ...S.pagers.filter(x => x.id !== p.id)]; save(); mark(); toast("Draft saved"); };
+  c.querySelector("#pv").onclick = () => { read(); c.querySelector("#prev").innerHTML = `<div class="page">${esc(pagerText(p))}</div>
+    <div class="small muted" style="margin-top:8px">Check: does the first line answer the question? Is every claim backed by a number? Is the ask specific, with a date?</div>`; };
+  c.querySelector("#cp").onclick = () => { read(); copy(pagerText(p)); };
+  if (S.pagers.length) {
+    const l = add(root, `<div class="card"><div class="kicker">Saved one-pagers</div><ul class="list"></ul></div>`);
+    S.pagers.forEach(x => { const li = add(l.querySelector("ul"), `<li><span style="flex:1">${esc(x.title)}<br><span class="small muted">${fmtDate(x.date)}</span></span><span class="muted">›</span></li>`); li.onclick = () => go(r => viewPager(r, x), "One-pager"); });
+  }
+}
+function copy(t){
+  if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ text: t }).catch(()=>{}); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Copied"), () => toast("Could not copy on this browser"));
+}
+function viewPrep(root){
+  const c = add(root, `<div class="card"><div class="kicker">Meeting prep · 2 minutes</div>
+    <label class="f" for="m">Meeting</label><input type="text" id="m" placeholder="e.g. Monday leadership review">
+    <label class="f" for="n">One number and its “so what”<span class="h">The metric, what it means in money, customers or risk</span></label><textarea id="n"></textarea>
+    <label class="f" for="r">One recommendation or point of view<span class="h">I recommend X because Y</span></label><textarea id="r"></textarea>
+    <label class="f" for="q">One business question<span class="h">e.g. What are we stopping in order to fund this?</span></label><textarea id="q"></textarea>
+    <div class="action small">Plan to speak in the first five minutes, even briefly. It gets the nerves out of the way early.</div>
+    <button class="btn block" id="sv">Save prep</button></div>`);
+  c.querySelector("#sv").onclick = () => { const v = id => c.querySelector("#"+id).value.trim();
+    if (!v("m") && !v("n")) return toast("Add the meeting and your number");
+    S.preps.unshift({ date: today(), m:v("m"), n:v("n"), r:v("r"), q:v("q"), spoke:null }); save(); mark(); toast("Saved. Good luck in there."); stack.pop(); go(viewPrep, "Meeting prep"); };
+  if (S.preps.length) {
+    const l = add(root, `<div class="card"><div class="kicker">Recent preps · did you speak early?</div></div>`);
+    S.preps.slice(0,15).forEach((p,i) => { const e = add(l, `<div class="entry"><b>${esc(p.m||"Meeting")}</b> <span class="small muted">${fmtDate(p.date)}</span>
+      ${p.n?`<div class="small">📊 ${esc(p.n)}</div>`:""}${p.r?`<div class="small">💬 ${esc(p.r)}</div>`:""}${p.q?`<div class="small">❓ ${esc(p.q)}</div>`:""}
+      <div class="row small" style="margin-top:6px"><button class="btn ${p.spoke===true?"":"ghost"}" data-v="1" style="min-height:34px;padding:4px 12px">Spoke early ✓</button><button class="btn ${p.spoke===false?"":"ghost"}" data-v="0" style="min-height:34px;padding:4px 12px">Not this time</button></div></div>`);
+      e.querySelectorAll("button").forEach(b => b.onclick = () => { S.preps[i].spoke = b.dataset.v === "1"; save(); stack.pop(); go(viewPrep, "Meeting prep"); }); });
+  }
+}
+
+// ---------- me ----------
+function viewMe(root){
+  const doneN = Object.keys(S.done).length, quizN = Object.keys(S.quiz).length, quizOk = Object.values(S.quiz).filter(Boolean).length;
+  const spokeL = S.preps.filter(p => p.spoke !== null), spokeY = spokeL.filter(p => p.spoke).length;
+  add(root, `<div class="card"><div class="kicker">At a glance</div><div class="grid2">
+    <div><div class="stat">${streak()}</div><div class="small muted">Day streak (${S.days.length} active days)</div></div>
+    <div><div class="stat">${doneN}/${LESSONS.length}</div><div class="small muted">Lessons done</div></div>
+    <div><div class="stat">${quizN ? Math.round(quizOk/quizN*100) : 0}%</div><div class="small muted">Lesson checks right first time</div></div>
+    <div><div class="stat">${spokeL.length ? spokeY+"/"+spokeL.length : "–"}</div><div class="small muted">Meetings where you spoke early</div></div></div></div>`);
+  const mc = add(root, `<div class="card"><div class="kicker">Modules</div></div>`);
+  MODULES.forEach(m => { const ls = LESSONS.filter(l => l.m === m.id), d = ls.filter(l => S.done[l.id]).length;
+    add(mc, `<div style="margin:8px 0"><div class="row small" style="justify-content:space-between"><span>${m.icon} ${esc(m.name)}</span><span class="muted">${d}/${ls.length}</span></div><div class="bar"><i style="width:${d/ls.length*100}%"></i></div></div>`); });
+  const g = add(root, `<div class="grid2"></div>`);
+  [["🪞","Self-assessment","Rate 8 business-leader skills monthly", viewAssess],["🗒️","Weekly reflection","Six questions, ten minutes", viewReflect],["🏆","Business wins","Evidence for your next appraisal", viewWins],["📓","Journal","Everything you have written", viewJournal]]
+    .forEach(([e,t,d,v]) => { const b = add(g, `<button class="tile"><div class="e">${e}</div><div class="t">${t}</div><div class="d">${d}</div></button>`); b.onclick = () => go(v, t); });
+  const bk = add(root, `<div class="card" style="margin-top:14px"><div class="kicker">Backup</div><p class="small muted" style="margin:2px 0 10px">Your data lives only on this phone. Save a backup file now and then, especially before changing phones.</p>
+    <div class="row"><button class="btn ghost" id="ex">Save backup</button><button class="btn ghost" id="im">Restore backup</button><input type="file" id="f" accept="application/json,.json" hidden></div></div>`);
+  bk.querySelector("#ex").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})); a.download = "leader-lab-backup-"+today()+".json"; a.click(); };
+  bk.querySelector("#im").onclick = () => bk.querySelector("#f").click();
+  bk.querySelector("#f").onchange = e => { const file = e.target.files[0]; if (!file) return; file.text().then(t => { try { const d = JSON.parse(t); if (!d || typeof d !== "object" || !("done" in d)) throw 0; S = Object.assign(blank(), d); save(); paintStreak(); toast("Backup restored"); setTab("me"); } catch(x) { toast("That file is not a Leader Lab backup"); } }); };
+}
+function viewAssess(root){
+  const last = S.assess[0], first = S.assess[S.assess.length-1];
+  const cur = last ? last.scores.slice() : COMPETENCIES.map(() => 0);
+  const c = add(root, `<div class="card"><div class="kicker">How do you rate yourself today?</div><p class="small muted" style="margin:2px 0 6px">1 = not yet, 3 = solid, 5 = a role model. Be honest; the point is to see change month by month.</p><div id="rows"></div><button class="btn block" id="sv" style="margin-top:8px">Save this month's rating</button></div>`);
+  COMPETENCIES.forEach((name,i) => { const r = add(c.querySelector("#rows"), `<div><div style="font-weight:600;font-size:14.5px;margin-top:8px">${esc(name)}</div><div class="rate">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${cur[i]===n?"on":""}">${n}</button>`).join("")}</div></div>`);
+    r.querySelectorAll("button").forEach(b => b.onclick = () => { cur[i] = +b.dataset.n; r.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }); });
+  c.querySelector("#sv").onclick = () => { if (cur.some(x => !x)) return toast("Rate all eight first");
+    if (S.assess[0] && S.assess[0].date.slice(0,7) === today().slice(0,7)) S.assess[0] = { date: today(), scores: cur.slice() }; else S.assess.unshift({ date: today(), scores: cur.slice() });
+    save(); mark(); toast("Saved"); stack.pop(); go(viewAssess, "Self-assessment"); };
+  if (last && first && last !== first) {
+    const h = add(root, `<div class="card"><div class="kicker">Change since ${fmtDate(first.date)}</div><div class="small muted">Grey: first rating · Teal: latest (${fmtDate(last.date)})</div></div>`);
+    COMPETENCIES.forEach((name,i) => add(h, `<div style="margin-top:10px"><div class="small" style="font-weight:600">${esc(name)}</div>
+      <div class="cmp"><div class="bar" style="background:transparent"><i style="width:${first.scores[i]*20}%;background:var(--line)"></i></div><span class="small muted">${first.scores[i]}</span>
+      <div class="bar" style="background:transparent"><i style="width:${last.scores[i]*20}%"></i></div><span class="small"><b>${last.scores[i]}</b></span></div></div>`));
+  } else if (last) add(root, `<p class="small muted">Rate again next month to see your change over time.</p>`);
+}
+function viewReflect(root){
+  const c = add(root, `<div class="card"><div class="kicker">Week of ${fmtDate(today())}</div>${REFLECT.map((q,i)=>`<label class="f" for="r${i}">${esc(q)}</label><textarea id="r${i}"></textarea>`).join("")}
+    <button class="btn block" id="sv" style="margin-top:12px">Save reflection</button></div>`);
+  c.querySelector("#sv").onclick = () => { const a = REFLECT.map((_,i) => c.querySelector("#r"+i).value.trim()); if (!a.some(Boolean)) return toast("Answer at least one question");
+    S.journal.unshift({ date: today(), kind:"weekly", qs: REFLECT.slice(), as: a }); save(); mark(); toast("Reflection saved"); stack.pop(); const p = stack[stack.length-1]; go(p.view, p.title, false); };
+}
+function viewWins(root){
+  const c = add(root, `<div class="card"><div class="kicker">Log a business win</div><p class="small muted" style="margin:2px 0 0">Write it as business impact: what you did, the result in money, customers or risk. This list is your appraisal evidence.</p>
+    <label class="f" for="w">What you did</label><textarea id="w" placeholder="e.g. Built the case to move billing FAQs to self-service; got product to ship it in 3 weeks"></textarea>
+    <label class="f" for="i">Business impact<span class="h">Use real figures from your reports</span></label><input type="text" id="i" placeholder="e.g. 2,100 fewer contacts a month">
+    <label class="f" for="d">Date</label><input type="date" id="d" value="${today()}">
+    <div class="row" style="margin-top:12px"><button class="btn" id="sv">Add win</button>${S.wins.length?`<button class="btn ghost" id="cp">Copy all for appraisal</button>`:""}</div></div>`);
+  c.querySelector("#sv").onclick = () => { const w = c.querySelector("#w").value.trim(); if (!w) return toast("Describe the win first");
+    S.wins.unshift({ date: c.querySelector("#d").value || today(), w, i: c.querySelector("#i").value.trim() }); S.wins.sort((a,b) => b.date.localeCompare(a.date)); save(); mark(); toast("Win logged"); stack.pop(); go(viewWins, "Business wins"); };
+  if (c.querySelector("#cp")) c.querySelector("#cp").onclick = () => copy("Business impact highlights\n\n" + S.wins.map(x => `• ${fmtDate(x.date)}: ${x.w}${x.i ? " (Impact: "+x.i+")" : ""}`).join("\n"));
+  if (S.wins.length) { const l = add(root, `<div class="card"><div class="kicker">${S.wins.length} win${S.wins.length>1?"s":""}</div></div>`);
+    S.wins.forEach((x,k) => { const e = add(l, `<div class="entry"><div class="small muted">${fmtDate(x.date)}</div><div>${esc(x.w)}</div>${x.i?`<div class="small"><b>Impact:</b> ${esc(x.i)}</div>`:""}<button class="btn ghost" style="min-height:30px;padding:2px 10px;margin-top:6px;font-size:13px">Delete</button></div>`);
+      e.querySelector("button").onclick = () => { if (confirmDel(e)) { S.wins.splice(k,1); save(); stack.pop(); go(viewWins, "Business wins"); } }; }); }
+}
+function confirmDel(e){ if (e.dataset.sure) return true; e.dataset.sure = 1; const b = e.querySelector("button"); b.textContent = "Tap again to delete"; b.style.color = "var(--bad)"; return false; }
+function viewJournal(root){
+  if (!S.journal.length) { add(root, `<div class="card"><p class="muted" style="margin:0">Nothing yet. Answer the daily “Think about it” prompt on Today, or do a weekly reflection.</p></div>`); return; }
+  const c = add(root, `<div class="card"><div class="row" style="justify-content:space-between"><div class="kicker" style="margin:0">${S.journal.length} entries</div><button class="btn ghost" id="cp" style="min-height:34px;padding:4px 12px">Copy all</button></div></div>`);
+  c.querySelector("#cp").onclick = () => copy(S.journal.map(j => j.kind === "weekly" ? `${j.date} · Weekly reflection\n` + j.qs.map((q,i)=> j.as[i] ? `${q}\n${j.as[i]}` : "").filter(Boolean).join("\n") : `${j.date} · ${j.q}\n${j.a}`).join("\n\n"));
+  S.journal.forEach((j,k) => { const e = add(c, `<div class="entry"><div class="small muted">${fmtDate(j.date)} · ${j.kind === "weekly" ? "Weekly reflection" : j.kind === "question" ? "Question to use" : "Thought"}</div>
+    ${j.kind === "weekly" ? j.qs.map((q,i) => j.as[i] ? `<div class="small" style="margin-top:4px"><b>${esc(q)}</b><br>${esc(j.as[i])}</div>` : "").join("") : `<div class="small"><b>${esc(j.q)}</b></div><div>${esc(j.a)}</div>`}
+    <button class="btn ghost" style="min-height:30px;padding:2px 10px;margin-top:6px;font-size:13px">Delete</button></div>`);
+    e.querySelector("button").onclick = () => { if (confirmDel(e)) { S.journal.splice(k,1); save(); stack.pop(); go(viewJournal, "Journal"); } }; });
+}
+
+// ---------- start ----------
+paintStreak();
+setTab(location.hash.slice(1) && ["today","learn","practice","tools","me"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today");
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
