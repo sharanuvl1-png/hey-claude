@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speak Up</title>
+<meta name="description" content="Practise speaking on the spot: timed hot-seat drills, opening frameworks, business framing, a calm-down routine, voice recording and progress.">
+<meta name="theme-color" content="#12324a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#14212b; --muted:#5b6b78; --line:#dde3e8;
+  --brand:#12324a; --accent:#e07a2e; --accent-ink:#fff; --good:#2f8f5b; --soft:#eaf1f6; --warn:#b5462b;
+  --seg:#d8e6f0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1820; --card:#18242e; --ink:#e7eef3; --muted:#9db0bf; --line:#2a3a47;
+    --brand:#9fc8e6; --accent:#f0934a; --accent-ink:#1a1206; --good:#5cc48a; --soft:#1f2f3b; --warn:#f08a6c; --seg:#26404f; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:12px 16px calc(12px) ;padding-top:calc(12px + env(safe-area-inset-top))}
+@media (prefers-color-scheme: dark){ header{background:#12324a} }
+header h1{margin:0;font-size:19px;letter-spacing:.2px}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px 16px}
+section.view{display:none} section.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card h3{margin:12px 0 4px;font-size:15px}
+.muted{color:var(--muted);font-size:14px}
+.small{font-size:13px}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--soft);color:var(--ink);cursor:pointer;min-height:44px}
+button.primary{background:var(--accent);color:var(--accent-ink);font-weight:600}
+button.ghost{background:transparent;border:1px solid var(--line)}
+button.big{width:100%;font-size:18px;padding:16px}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row > *{flex:1 1 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;min-height:36px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme: dark){ .chip.on{color:#0f1820} }
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border-radius:0;padding:8px 2px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+nav.tabs button span{font-size:20px;line-height:1}
+nav.tabs button.on{color:var(--accent);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--soft);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat small{color:var(--muted);font-size:12px}
+.prompt{font-size:20px;font-weight:600;line-height:1.35;margin:4px 0 8px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-right:4px}
+.timer{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.timer.prep{color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.segs{display:flex;gap:4px;margin:10px 0}
+.segs div{flex:1;background:var(--seg);border-radius:10px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.2;transition:all .2s}
+.segs div b{display:block;font-size:14px}
+.segs div.now{background:var(--accent);color:var(--accent-ink);transform:scale(1.04)}
+.cue{font-size:15px;background:var(--soft);border-radius:10px;padding:10px;margin-top:6px;min-height:44px}
+.fw{border-left:4px solid var(--accent);padding-left:10px;margin:10px 0}
+.fw ol{margin:4px 0;padding-left:20px}
+.fw li{margin:3px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;padding:4px 0;min-height:32px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:70px}
+.rate{display:flex;gap:6px}
+.rate button{flex:1;padding:8px 0;min-height:40px}
+.rate button.on{background:var(--brand);color:#fff}
+@media (prefers-color-scheme: dark){ .rate button.on{color:#0f1820} }
+.q{margin:8px 0 2px;font-size:14px}
+.breath{width:200px;height:200px;margin:14px auto;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;transform:scale(.55);transition:transform 4s ease-in-out}
+.breath span{background:var(--card);padding:6px 12px;border-radius:999px;font-size:16px}
+.step{display:flex;gap:10px;margin:8px 0}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+@media (prefers-color-scheme: dark){ .step .n{color:#0f1820} }
+.step.done .n{background:var(--good)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line);padding:10px 0}
+.list li:first-child{border-top:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-child{border-top:0}
+.chk input{width:22px;height:22px;margin-top:1px;flex:0 0 22px}
+.out{background:var(--soft);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:15px}
+.rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d33;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+svg.spark{width:100%;height:70px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.hide{display:none!important}
+audio{width:100%;margin-top:6px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kpi div{background:var(--soft);border-radius:10px;padding:8px;font-size:13px}
+.kpi b{display:block;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hdr">Speak Up</h1>
+  <p id="sub">Get past the first minute. Your confident self shows up sooner.</p>
+</header>
+<main>
+
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="card">
+    <h2 id="greet">Ready for a quick rep?</h2>
+    <p class="muted" id="insight">You said that after about five minutes you're confident. These drills train the first 60 seconds, so that five-minute version of you arrives on cue.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-streak">0</b><small>day streak</small></div>
+      <div class="stat"><b id="s-week">0</b><small>reps this week</small></div>
+      <div class="stat"><b id="s-min">0</b><small>minutes spoken</small></div>
+    </div>
+  </div>
+  <button class="primary big" data-go="drill" id="home-drill">🎯 Put me on the spot (60 s)</button>
+  <div style="height:8px"></div>
+  <div class="row">
+    <button data-go="calm">🌬 Calm in 90 s</button>
+    <button data-go="warm">🚀 Warm up for a meeting</button>
+  </div>
+  <div style="height:12px"></div>
+  <div class="card">
+    <h2>This week's speak-up challenges</h2>
+    <p class="muted small">Small moves for real meetings, so you speak even when there isn't a big point to make. Tick them as you do them.</p>
+    <div id="challenges"></div>
+  </div>
+  <div class="card">
+    <h2>Today's opener to try</h2>
+    <div id="tip"></div>
+  </div>
+</section>
+
+<!-- DRILL -->
+<section class="view" id="v-drill">
+  <div id="drill-setup">
+    <div class="card">
+      <h2>Hot seat</h2>
+      <p class="muted small">A question appears, you get a few seconds, then you talk. Like being called on in a meeting.</p>
+      <label>Kind of question</label>
+      <div class="chips" id="cat-chips"></div>
+      <label>Framework to lean on</label>
+      <div class="chips" id="fw-chips"></div>
+      <label>Thinking time</label>
+      <div class="chips" id="prep-chips"></div>
+      <label>Talk for</label>
+      <div class="chips" id="dur-chips"></div>
+      <label>Record my voice</label>
+      <div class="chips" id="rec-chips"></div>
+      <label>Live transcript (counts filler words and pace; uses Chrome's speech service)</label>
+      <div class="chips" id="stt-chips"></div>
+    </div>
+    <div class="card">
+      <p class="q">How nervous do you feel right now?</p>
+      <div class="rate" id="nerv-before"></div>
+      <p class="muted small" style="margin-top:4px">1 = calm, 5 = very nervous</p>
+    </div>
+    <button class="primary big" id="go-drill">Start</button>
+  </div>
+
+  <div id="drill-run" class="hide">
+    <div class="card">
+      <span class="tag" id="run-cat"></span><span class="tag" id="run-fw"></span>
+      <div class="prompt" id="run-prompt"></div>
+      <div class="timer" id="run-timer">0</div>
+      <div class="bar"><i id="run-bar"></i></div>
+      <div class="segs" id="run-segs"></div>
+      <div class="cue" id="run-cue"></div>
+      <p class="muted small" id="run-status" style="margin-top:8px"></p>
+      <div class="muted small hide" id="run-live" style="margin-top:6px"></div>
+    </div>
+    <div class="row">
+      <button id="run-new" class="ghost">↻ Different question</button>
+      <button id="run-stop" class="primary">I'm done</button>
+    </div>
+  </div>
+
+  <div id="drill-review" class="hide">
+    <div class="card">
+      <h2>Nice. That's a rep.</h2>
+      <p class="muted small" id="rev-prompt"></p>
+      <div id="rev-audio"></div>
+      <div class="kpi hide" id="rev-kpi" style="margin-top:8px"></div>
+      <div id="rev-transcript"></div>
+    </div>
+    <div class="card">
+      <h2>Quick self-review</h2>
+      <p class="muted small">Be kind and honest. 1 = not yet, 5 = nailed it.</p>
+      <div id="rev-rates"></div>
+      <p class="q">How nervous do you feel now?</p>
+      <div class="rate" id="nerv-after"></div>
+      <label>One thing to keep, one thing to try next time</label>
+      <textarea id="rev-note" placeholder="Keep: started with the headline. Try: add the cost impact."></textarea>
+    </div>
+    <div class="row">
+      <button id="rev-again" class="ghost">Retry same question</button>
+      <button id="rev-save" class="primary">Save and finish</button>
+    </div>
+  </div>
+</section>
+
+<!-- WARM UP -->
+<section class="view" id="v-warm">
+  <div class="card">
+    <h2>Warm up for a meeting</h2>
+    <p class="muted small">Your nerves fade after a few minutes of talking. So do those minutes before the meeting: plan your first line and say it out loud three times.</p>
+    <label>What's the meeting or topic?</label>
+    <input type="text" id="w-topic" placeholder="Quarterly business review with the VP">
+    <label>Your headline (the one thing you want them to remember)</label>
+    <input type="text" id="w-head" placeholder="Support is protecting renewals, and here's the proof">
+    <label>Why it matters to the business (revenue, cost, customers or risk)</label>
+    <input type="text" id="w-why" placeholder="Accounts with fast resolution renew more often">
+    <label>Your ask or next step</label>
+    <input type="text" id="w-ask" placeholder="Approve the pilot for next quarter">
+    <label>One point you'll add even if nobody asks</label>
+    <input type="text" id="w-add" placeholder="A customer trend I'm seeing in escalations">
+    <div style="height:10px"></div>
+    <button class="primary big" id="w-build">Build my opening</button>
+  </div>
+  <div class="card hide" id="w-out-card">
+    <h2>Your first 30 seconds</h2>
+    <div class="out" id="w-out"></div>
+    <p class="muted small">Say it out loud three times. Each time a little slower, with a pause after the headline.</p>
+    <div id="w-reps"></div>
+    <div class="row" style="margin-top:8px">
+      <button id="w-say" class="primary">🎙 Say it (rep <span id="w-n">1</span> of 3)</button>
+    </div>
+    <div id="w-audio"></div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section class="view" id="v-kit">
+  <div class="card">
+    <h2>Opening frameworks</h2>
+    <p class="muted small">Pick one before you speak. A structure gives your nerves something to hold on to.</p>
+    <div id="fw-list"></div>
+  </div>
+  <div class="card">
+    <h2>First-10-seconds lines</h2>
+    <p class="muted small">Starters you can say on autopilot while your brain catches up.</p>
+    <ul class="list" id="openers"></ul>
+  </div>
+  <div class="card">
+    <h2>Buying a few seconds, gracefully</h2>
+    <ul class="list" id="buytime"></ul>
+  </div>
+  <div class="card">
+    <h2>Business lens: say it like a business leader</h2>
+    <p class="muted small">Same work, framed in what leadership cares about: revenue, cost, customers, risk and strategy. Plug in your own numbers; this app never guesses them.</p>
+    <div id="lens"></div>
+  </div>
+  <div class="card">
+    <h2>Translate a people win into business impact</h2>
+    <label>What you or your team did</label>
+    <input type="text" id="t-did" placeholder="Cross-trained tier-1 on billing issues">
+    <label>Which metric moved (with your real number)</label>
+    <input type="text" id="t-metric" placeholder="Transfers down 18%">
+    <label>Business effect</label>
+    <select id="t-effect"></select>
+    <label>Your number for that effect (optional)</label>
+    <input type="text" id="t-num" placeholder="about 2,000 fewer contacts a month">
+    <label>What you'll do next</label>
+    <input type="text" id="t-next" placeholder="Roll it out to the APAC team">
+    <div style="height:10px"></div>
+    <button class="primary big" id="t-go">Translate</button>
+    <div class="out hide" id="t-out" style="margin-top:10px"></div>
+    <div class="row hide" id="t-actions" style="margin-top:8px"><button id="t-copy" class="ghost">Copy</button><button id="t-practice" class="primary">Practise saying it</button></div>
+  </div>
+</section>
+
+<!-- CALM -->
+<section class="view" id="v-calm">
+  <div class="card">
+    <h2>Calm in 90 seconds</h2>
+    <p class="muted small">Use this right before a talk, a meeting where you might be called on, or after a drill that felt shaky.</p>
+    <div class="breath" id="breath"><span id="breath-t">Ready</span></div>
+    <p class="muted small" id="calm-hint" style="text-align:center;min-height:38px"></p>
+    <div class="row">
+      <button class="primary" id="calm-go">Start routine</button>
+      <button class="ghost" id="calm-box">Box breathing only</button>
+    </div>
+    <div id="calm-steps" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h2>When you're put on the spot</h2>
+    <ol id="spot" style="padding-left:20px;margin:6px 0"></ol>
+  </div>
+  <div class="card">
+    <h2>Reframes that help</h2>
+    <ul class="list" id="reframes"></ul>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="view" id="v-prog">
+  <div class="card">
+    <h2>Your progress</h2>
+    <div class="stats">
+      <div class="stat"><b id="p-total">0</b><small>reps</small></div>
+      <div class="stat"><b id="p-calm">–</b><small>nerves eased</small></div>
+      <div class="stat"><b id="p-biz">–</b><small>business lens</small></div>
+    </div>
+    <h3>Nervousness before a rep (last 20)</h3>
+    <svg class="spark" id="sp-nerv" viewBox="0 0 300 70" preserveAspectRatio="none"></svg>
+    <h3>Self-rating average (last 20)</h3>
+    <svg class="spark" id="sp-score" viewBox="0 0 300 70" preserveAspectRatio="none"></svg>
+    <p class="muted small" id="p-note"></p>
+  </div>
+  <div class="card">
+    <h2>Your reps</h2>
+    <ul class="list" id="p-list"></ul>
+  </div>
+  <div class="card">
+    <h2>Your data</h2>
+    <p class="muted small">Everything (ratings, notes and recordings) stays on this phone. Nothing is uploaded. Keep work details general if you like.</p>
+    <div class="row">
+      <button class="ghost" id="d-export">Export notes</button>
+      <button class="ghost" id="d-import">Import</button>
+      <button class="ghost" id="d-clear">Clear all</button>
+    </div>
+    <input type="file" id="d-file" accept="application/json" class="hide">
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-go="home" class="on"><span>🏠</span>Home</button>
+  <button data-go="drill"><span>🎯</span>Drill</button>
+  <button data-go="kit"><span>🧰</span>Toolkit</button>
+  <button data-go="calm"><span>🌬</span>Calm</button>
+  <button data-go="prog"><span>📈</span>Progress</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove("on"), 2200); };
+
+/* ---------- content ---------- */
+const FW = {
+  prep: { name: "PREP", tag: "Point · Reason · Example · Point", segs: [
+    ["Point", "Say your answer in one sentence. \"My view is…\""],
+    ["Reason", "Why? \"Because…\" One or two reasons, not five."],
+    ["Example", "A real case, number or customer story. \"For example, last month…\""],
+    ["Point", "Land it again, plus the ask. \"So, my recommendation is…\""]],
+    when: "Opinions, \"what do you think?\", recommendations." },
+  wsn: { name: "What · So what · Now what", tag: "Fact · Meaning · Action", segs: [
+    ["What", "The fact or update. \"Here's what happened…\""],
+    ["So what", "Why it matters to customers, cost or revenue. \"This matters because…\""],
+    ["Now what", "What you're doing or asking. \"Next, we're going to…\""]],
+    when: "Status updates, incidents, metric changes." },
+  biz: { name: "Business lens", tag: "Customer · Cost · Revenue · Next", segs: [
+    ["Customer", "What customers feel. \"For customers, this means…\""],
+    ["Cost", "Effect on cost to serve, headcount or efficiency."],
+    ["Revenue", "Effect on retention, renewals, upsell or risk to revenue."],
+    ["Next", "Your decision or ask. \"So I'm proposing…\""]],
+    when: "Budget, headcount, investment and strategy questions." },
+  scr: { name: "Situation · Complication · Resolution", tag: "Context · Problem · Fix", segs: [
+    ["Situation", "Where things stand, briefly."],
+    ["Complication", "What changed or what's at risk."],
+    ["Resolution", "Your answer and the next step."]],
+    when: "Escalations, proposals, explaining a change." },
+  ppf: { name: "Past · Present · Future", tag: "Then · Now · Next", segs: [
+    ["Past", "Where we were."],
+    ["Present", "Where we are now, and what moved it."],
+    ["Future", "Where we're heading and what it takes."]],
+    when: "Introductions, team updates, \"tell us about your org\"." },
+  bluf: { name: "Headline first", tag: "Bottom line · Two supports · Ask", segs: [
+    ["Headline", "The bottom line in one sentence."],
+    ["Support 1", "First reason or proof."],
+    ["Support 2", "Second reason or proof."],
+    ["Ask", "What you need from them."]],
+    when: "Senior audiences who want the answer in 10 seconds." }
+};
+
+const CATS = {
+  biz: "Business leader",
+  exec: "Exec hot seat",
+  lead: "Leadership",
+  speak: "Speak up in meetings",
+  any: "Everyday impromptu"
+};
+const PROMPTS = [
+  // business leader
+  ["biz","biz","The CFO asks: why does support need more headcount next year?"],
+  ["biz","biz","In 60 seconds, what is the business value of your support organisation?"],
+  ["biz","prep","How does customer support help the company make money?"],
+  ["biz","biz","Pitch one initiative that would lower the cost per contact."],
+  ["biz","prep","Should we move most tier-1 support to AI self-service? Give your view."],
+  ["biz","scr","Leadership wants to cut the support budget by 10%. What's your response?"],
+  ["biz","biz","Make the case for investing in better support tooling."],
+  ["biz","prep","Which support metric should the leadership team watch, and why?"],
+  ["biz","biz","How would you show that support reduces churn?"],
+  ["biz","scr","Support is seen as a cost centre. Change that view in one minute."],
+  ["biz","bluf","You get one slide in the board deck. What's on it?"],
+  ["biz","biz","What would you do with an extra budget for support next year?"],
+  ["biz","prep","Should support own any part of renewals or upsell? Take a position."],
+  ["biz","scr","A product launch will double contact volume. How do you plan for it?"],
+  // exec hot seat
+  ["exec","wsn","CSAT dropped several points last month. The VP asks what happened."],
+  ["exec","wsn","A major customer escalated to the CEO. Brief the leadership team."],
+  ["exec","bluf","The VP stops you mid-update: \"So what's the bottom line?\""],
+  ["exec","prep","Someone challenges your data in a meeting. Respond calmly."],
+  ["exec","wsn","Give an unplanned two-minute update on your team in the staff meeting."],
+  ["exec","bluf","\"What's the biggest risk in your area right now?\""],
+  ["exec","scr","Backlog is up and a big release is next week. What's the plan?"],
+  ["exec","prep","\"Why should we not just outsource all of support?\""],
+  ["exec","bluf","You're asked for your top three priorities next quarter."],
+  ["exec","wsn","An outage hit customers this morning. Give the leadership update."],
+  ["exec","prep","\"What's one thing the product team should fix for customers?\""],
+  ["exec","ppf","A new senior leader asks you to introduce yourself and your team."],
+  // leadership
+  ["lead","prep","How do you develop leaders in your organisation?"],
+  ["lead","ppf","Tell us about a team turnaround you led."],
+  ["lead","scr","Tell a story about a decision you got wrong and what you learned."],
+  ["lead","prep","How do you keep a global team aligned across time zones?"],
+  ["lead","prep","What does great support leadership look like in two years?"],
+  ["lead","bluf","Explain how your people work links to business results."],
+  // speak up
+  ["speak","prep","The discussion is about a new pricing change. Add your view from the customer side."],
+  ["speak","wsn","Summarise what you've heard in this meeting and suggest a next step."],
+  ["speak","prep","Ask a smart question about another team's plan, and say why you're asking."],
+  ["speak","biz","Connect what was just said to support's numbers."],
+  ["speak","prep","Agree with someone and build on their point."],
+  ["speak","prep","Politely disagree with a proposal in the room."],
+  // everyday
+  ["any","prep","What's a trend in customer experience you're excited about?"],
+  ["any","ppf","Describe your career so far in one minute."],
+  ["any","prep","What's the best piece of advice you've received?"],
+  ["any","scr","Tell a short story about a customer you'll never forget."],
+  ["any","prep","Is remote work better for support teams? Pick a side."],
+  ["any","bluf","Explain what your team does to someone outside the company."]
+];
+
+const OPENERS = [
+  ["The short answer is…", "Then say it. The detail can follow."],
+  ["Here's how I see it, in three points.", "Even if you only get to two, it signals structure."],
+  ["Let me start with the bottom line.", "Great for senior audiences."],
+  ["From the customer's point of view…", "Your home turf. Starts you on strong ground."],
+  ["Two things matter here.", "Forces you to pick, and buys a breath."],
+  ["What I'm seeing in the data is…", "Leads with evidence, not opinion."],
+  ["I'd frame this as a cost and a revenue question.", "Instantly business-leader language."],
+  ["Building on what [name] said…", "The easiest way into a conversation already moving."]
+];
+const BUYTIME = [
+  ["Repeat or reframe the question.", "\"So the question is whether we can do this with less. Let me take that.\""],
+  ["Name the pause.", "\"Let me think about that for a second.\" A two-second pause looks thoughtful, not nervous."],
+  ["Ask one clarifying question.", "\"Are you asking about cost this quarter, or the longer term?\""],
+  ["Give the frame before the answer.", "\"I'll answer in two parts: what's happening, and what we're doing.\""],
+  ["Bridge to what you know.", "\"I don't have that exact figure with me. What I can tell you is…\" and follow up later."]
+];
+const LENS = [
+  ["CSAT / NPS", "Customer loyalty and renewal likelihood.", "\"Higher satisfaction in our top accounts protects renewals worth [your number].\""],
+  ["First contact resolution", "Fewer repeat contacts, lower cost to serve, happier customers.", "\"Solving it the first time removes [x] repeat contacts a month, about [cost] saved.\""],
+  ["Average handle time", "Capacity and cost per contact, but never at the expense of quality.", "\"We freed [x] hours a month, the same as [n] people, without hiring.\""],
+  ["Backlog / SLA", "Revenue risk and churn signals, especially for big accounts.", "\"Accounts waiting more than [x] days are the ones most likely to churn.\""],
+  ["Self-service / deflection", "Lower cost, faster answers, scale without headcount.", "\"Each deflected contact saves about [cost]; at [volume] that's [total] a year.\""],
+  ["Escalations", "Executive attention, brand risk, product quality signal.", "\"Escalations point to [product issue]; fixing it reduces [x] contacts and protects [account]."],
+  ["Headcount / attrition", "Operating cost and the hidden cost of rehiring and training.", "\"Each regretted exit costs us about [x] weeks of ramp time.\""],
+  ["Voice of the customer", "Product roadmap input, upsell and retention insight.", "\"Our contacts told us [insight] before any survey did. That's product strategy input.\""],
+  ["Automation / AI", "Cost curve, capacity for growth, quality consistency.", "\"Automation lets us absorb [x]% more volume next year with the same team.\""]
+];
+const EFFECTS = [
+  ["cost", "lowers our cost to serve"],
+  ["rev", "protects revenue and renewals"],
+  ["cx", "makes customers happier and more loyal"],
+  ["risk", "reduces risk to the business"],
+  ["scale", "lets us grow without adding headcount"],
+  ["strat", "gives the business insight for product and strategy"]
+];
+const CHALLENGES = [
+  ["early", "Speak in the first 5 minutes of a meeting, even just a question."],
+  ["summ", "Summarise a discussion out loud and propose the next step."],
+  ["biz", "Frame one support update in revenue, cost or customer terms."],
+  ["build", "Build on someone else's point: \"Adding to that…\""],
+  ["ask", "Ask a question in a meeting outside your own area."],
+  ["view", "Share a view when you're 70% sure, not only when you're 100% sure."],
+  ["num", "Use one real number to back up a point."]
+];
+const SPOT = [
+  "Breathe out slowly first. A long exhale calms your body faster than a deep inhale.",
+  "Repeat or reframe the question. It buys three seconds and shows you listened.",
+  "Pick a frame: PREP for opinions, What · So what · Now what for updates.",
+  "Say your headline in one sentence. Stop. Let it land.",
+  "Add one reason or example, ideally with a business number.",
+  "Close with a next step or an ask. Then stop talking; silence is fine."
+];
+const REFRAMES = [
+  ["\"I'm nervous\" → \"I'm excited.\"", "Same racing heart. Calling it excitement helps people perform better than trying to calm down."],
+  ["\"I have nothing big to say.\"", "Leaders also speak to connect, summarise and ask. A good question counts."],
+  ["\"They'll see I'm nervous.\"", "Others notice far less than you feel. A pause reads as thoughtful."],
+  ["\"I need to be perfect.\"", "Aim to be useful, not perfect. Clear beats clever."],
+  ["\"I'm a people leader, not a business leader.\"", "Your people results are business results. You just need to say the second half of the sentence."]
+];
+const CALM = [
+  ["Breathe out", "Two quick inhales through the nose, then one long, slow exhale. Three times.", 20],
+  ["Box breathe", "In 4, hold 4, out 4, hold 4. Follow the circle.", 32],
+  ["Ground", "Feet flat. Notice three things you can see and one thing you can hear.", 12],
+  ["Open up", "Shoulders back and down, chin level, unclench your jaw.", 8],
+  ["Say your first line", "Say your opening line out loud, slowly, with a pause after it.", 12],
+  ["Reframe", "Tell yourself: \"I'm excited, and I know this topic better than most people in the room.\"", 6]
+];
+const RATES = [
+  ["start", "Started within 10 seconds, without apologising"],
+  ["struct", "Followed the framework"],
+  ["biz", "Linked it to customers, cost or revenue"],
+  ["close", "Ended with a clear point or ask"],
+  ["calm", "Steady pace, used pauses"]
+];
+const FILLERS = ["um","umm","uh","uhh","er","like","basically","actually","you know","sort of","kind of","i mean","so yeah","right"];
+
+/* ---------- storage ---------- */
+const KEY = "speakup.v1";
+let S;
+function load(){
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
+  S.sessions ||= []; S.ch ||= {}; S.prefs ||= { cat: "biz", fw: "auto", prep: 10, dur: 60, rec: true, stt: false }; S.warm ||= {};
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast("Couldn't save on this phone"); } }
+load();
+
+// Recordings live in IndexedDB, on this phone only.
+const DB = (() => {
+  let p;
+  const open = () => p ||= new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open("speakup-audio", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("a");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch(e){ rej(e); }
+  });
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction("a", mode); const st = t.objectStore("a"); const q = fn(st);
+    t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error);
+  }));
+  return {
+    put: (k, v) => tx("readwrite", s => s.put(v, k)).catch(() => {}),
+    get: k => tx("readonly", s => s.get(k)).catch(() => null),
+    del: k => tx("readwrite", s => s.delete(k)).catch(() => {}),
+    clear: () => tx("readwrite", s => s.clear()).catch(() => {})
+  };
+})();
+
+/* ---------- helpers ---------- */
+const dayKey = d => { const x = new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+function weekKey(d = new Date()){ const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return dayKey(x); }
+function streak(){
+  const days = new Set(S.sessions.map(s => dayKey(s.t)));
+  let n = 0; const d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate()-1);
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function rateRow(el, val, on){
+  el.innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-v="${n}" class="${val===n?"on":""}">${n}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if(!b) return; $$("#"+el.id+" button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); on(+b.dataset.v); };
+}
+function chips(el, opts, val, on){
+  el.innerHTML = opts.map(([v,l]) => `<button type="button" class="chip ${String(v)===String(val)?"on":""}" data-v="${esc(v)}">${esc(l)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if(!b) return; el.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); b.classList.add("on"); on(b.dataset.v); };
+}
+
+/* ---------- navigation ---------- */
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."] };
+function go(v){
+  if (v !== "drill" && run.active) stopRun(true);
+  $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || (v==="warm" && b.dataset.go==="home")));
+  $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
+  if (v === "home") renderHome();
+  if (v === "prog") renderProg();
+  if (v === "drill") showDrill("setup");
+  window.scrollTo(0,0);
+  try { history.replaceState(null, "", "#"+v); } catch {}
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+
+/* ---------- home ---------- */
+function renderHome(){
+  const wk = weekKey();
+  $("#s-streak").textContent = streak();
+  $("#s-week").textContent = S.sessions.filter(s => weekKey(s.t) === wk).length;
+  $("#s-min").textContent = Math.round(S.sessions.reduce((a,s)=>a+(s.spoken||0),0)/60);
+  const h = new Date().getHours();
+  $("#greet").textContent = (h<12?"Good morning":h<17?"Good afternoon":"Good evening") + ". Ready for a quick rep?";
+  const done = S.ch[wk] || {};
+  $("#challenges").innerHTML = CHALLENGES.map(([id,t]) => `<label class="chk"><input type="checkbox" data-c="${id}" ${done[id]?"checked":""}><span>${esc(t)}</span></label>`).join("")
+    + `<p class="muted small" style="margin:8px 0 0">${Object.values(done).filter(Boolean).length} of ${CHALLENGES.length} this week. They reset every Monday.</p>`;
+  $$("#challenges input").forEach(i => i.onchange = () => { S.ch[wk] ||= {}; S.ch[wk][i.dataset.c] = i.checked; save(); renderHome(); if(i.checked) toast("Nice one. That counts."); });
+  const o = OPENERS[(new Date().getDate()) % OPENERS.length];
+  $("#tip").innerHTML = `<div class="prompt" style="font-size:18px">"${esc(o[0])}"</div><p class="muted small">${esc(o[1])}</p>`;
+}
+
+/* ---------- drill ---------- */
+let nervBefore = null, nervAfter = null, ratings = {};
+function showDrill(which){
+  ["setup","run","review"].forEach(w => $("#drill-"+w).classList.toggle("hide", w!==which));
+  if (which === "setup") setupDrill();
+}
+function setupDrill(){
+  const P = S.prefs;
+  chips($("#cat-chips"), [["mix","Mix"], ...Object.entries(CATS)], P.cat, v => { P.cat = v; save(); });
+  chips($("#fw-chips"), [["auto","Best fit"], ...Object.entries(FW).map(([k,f])=>[k,f.name])], P.fw, v => { P.fw = v; save(); });
+  chips($("#prep-chips"), [[0,"None (real hot seat)"],[5,"5 s"],[10,"10 s"],[30,"30 s"]], P.prep, v => { P.prep = +v; save(); });
+  chips($("#dur-chips"), [[30,"30 s"],[60,"60 s"],[90,"90 s"],[120,"2 min"],[300,"5 min"]], P.dur, v => { P.dur = +v; save(); });
+  chips($("#rec-chips"), [["1","Yes"],["0","No"]], P.rec?"1":"0", v => { P.rec = v==="1"; save(); });
+  chips($("#stt-chips"), [["1","On"],["0","Off"]], P.stt?"1":"0", v => { P.stt = v==="1"; save(); });
+  nervBefore = null;
+  rateRow($("#nerv-before"), null, v => nervBefore = v);
+}
+
+const run = { active:false };
+function choosePrompt(exclude){
+  const cat = S.prefs.cat;
+  let pool = PROMPTS.filter(p => cat==="mix" || p[0]===cat);
+  // Prefer questions not done recently.
+  const recent = new Set(S.sessions.slice(-15).map(s => s.prompt));
+  const fresh = pool.filter(p => !recent.has(p[2]) && p[2]!==exclude);
+  return pick(fresh.length ? fresh : pool.filter(p => p[2]!==exclude).length ? pool.filter(p => p[2]!==exclude) : pool);
+}
+function startRun(prompt){
+  const P = S.prefs;
+  const p = prompt || choosePrompt();
+  const fwKey = P.fw === "auto" ? p[1] : P.fw;
+  Object.assign(run, { active:true, prompt:p, fw:fwKey, dur:P.dur, prep:P.prep, phase:"prep", t0:0, chunks:[], blob:null, transcript:"", spoken:0, stream:null, rec:null, stt:null });
+  $("#run-cat").textContent = CATS[p[0]]; $("#run-fw").textContent = FW[fwKey].name;
+  $("#run-prompt").textContent = p[2];
+  $("#run-segs").innerHTML = FW[fwKey].segs.map(s => `<div><b>${esc(s[0])}</b></div>`).join("");
+  $("#run-live").classList.add("hide"); $("#run-live").textContent = "";
+  showDrill("run");
+  $("#run-stop").textContent = "I'm done";
+  if (P.rec || P.stt) prepMic().then(tick0); else tick0();
+}
+async function prepMic(){
+  if (!S.prefs.rec) return;
+  try {
+    run.stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
+  } catch(e){ run.stream = null; $("#run-status").textContent = "Microphone not allowed, so this rep won't be recorded. You can still practise."; }
+}
+function tick0(){
+  run.t0 = performance.now();
+  if (run.prep > 0) { run.phase = "prep"; $("#run-cue").textContent = "Think: what's your headline? Which frame? " + FW[run.fw].tag; }
+  else beginSpeaking();
+  clearInterval(run.iv); run.iv = setInterval(tick, 200); tick();
+}
+function beginSpeaking(){
+  run.phase = "talk"; run.t0 = performance.now(); $("#run-stop").textContent = "I'm done";
+  if (navigator.vibrate) try { navigator.vibrate(80); } catch {}
+  if (run.stream && window.MediaRecorder){
+    try {
+      const mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+      run.rec = new MediaRecorder(run.stream, mime ? { mimeType: mime } : undefined);
+      run.rec.ondataavailable = e => e.data && e.data.size && run.chunks.push(e.data);
+      run.rec.start(1000);
+      $("#run-status").innerHTML = `<span class="rec"></span>Recording on this phone only`;
+    } catch(e){ $("#run-status").textContent = "Recording isn't available here. Keep going anyway."; }
+  } else if (!S.prefs.rec) $("#run-status").textContent = "Not recording. Speak out loud anyway, it's what builds the habit.";
+  if (S.prefs.stt) startSTT();
+}
+function startSTT(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ $("#run-live").classList.remove("hide"); $("#run-live").textContent = "Live transcript isn't supported in this browser."; return; }
+  try {
+    const r = new SR(); r.continuous = true; r.interimResults = true; r.lang = navigator.language || "en-IN";
+    let finalText = "";
+    r.onresult = e => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++){ const t = e.results[i][0].transcript; if (e.results[i].isFinal) finalText += t + " "; else interim += t; }
+      run.transcript = finalText;
+      $("#run-live").classList.remove("hide"); $("#run-live").textContent = "🗒 " + (finalText + interim).slice(-160);
+    };
+    r.onend = () => { if (run.active && run.phase === "talk") try { r.start(); } catch {} };
+    r.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed"){ run.sttOff = true; $("#run-live").classList.remove("hide"); $("#run-live").textContent = "Live transcript isn't allowed here."; } };
+    r.start(); run.stt = r;
+  } catch(e){}
+}
+function tick(){
+  const el = (performance.now() - run.t0)/1000;
+  if (run.phase === "prep"){
+    const left = Math.max(0, Math.ceil(run.prep - el));
+    const t = $("#run-timer"); t.textContent = left; t.classList.add("prep");
+    $("#run-bar").style.width = Math.min(100, el/run.prep*100) + "%";
+    $("#run-stop").textContent = "Start talking now";
+    if (el >= run.prep) beginSpeaking();
+    return;
+  }
+  const t = $("#run-timer"); t.classList.remove("prep");
+  const left = Math.max(0, run.dur - el);
+  t.textContent = left >= 60 ? Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0") : Math.ceil(left);
+  $("#run-bar").style.width = Math.min(100, el/run.dur*100) + "%";
+  const segs = FW[run.fw].segs; const i = Math.min(segs.length-1, Math.floor(el/run.dur*segs.length));
+  $$("#run-segs div").forEach((d,k) => d.classList.toggle("now", k===i));
+  $("#run-cue").textContent = segs[i][0] + ": " + segs[i][1];
+  run.spoken = el;
+  if (el >= run.dur) stopRun();
+}
+function stopRun(silent){
+  if (!run.active) return;
+  run.active = false; clearInterval(run.iv);
+  const spoken = run.phase === "talk" ? Math.min(run.dur, (performance.now()-run.t0)/1000) : 0;
+  run.spoken = spoken;
+  if (run.stt) try { run.stt.onend = null; run.stt.stop(); } catch {}
+  const finish = () => {
+    if (run.stream) run.stream.getTracks().forEach(t => t.stop());
+    if (!silent) review();
+  };
+  if (run.rec && run.rec.state !== "inactive"){
+    run.rec.onstop = () => { run.blob = run.chunks.length ? new Blob(run.chunks, { type: run.rec.mimeType || "audio/webm" }) : null; finish(); };
+    try { run.rec.stop(); } catch { finish(); }
+  } else finish();
+  if (navigator.vibrate) try { navigator.vibrate([60,60,60]); } catch {}
+}
+$("#go-drill").onclick = () => startRun();
+$("#run-stop").onclick = () => { if (run.phase === "prep") { beginSpeaking(); return; } stopRun(); };
+$("#run-new").onclick = () => { const old = run.prompt && run.prompt[2]; stopRun(true); startRun(choosePrompt(old)); };
+
+function analyse(text, secs){
+  const words = (text.toLowerCase().match(/[a-z']+/g) || []);
+  const joined = " " + words.join(" ") + " ";
+  let fill = 0; const hits = {};
+  FILLERS.forEach(f => { const m = joined.split(" "+f+" ").length - 1; if (m){ fill += m; hits[f] = m; } });
+  return { words: words.length, wpm: secs > 5 ? Math.round(words.length / (secs/60)) : null, fill, hits };
+}
+let lastAudioUrl;
+function review(){
+  showDrill("review");
+  ratings = {}; nervAfter = null;
+  $("#rev-prompt").textContent = run.prompt[2] + " · spoke for " + Math.round(run.spoken) + " s";
+  if (lastAudioUrl) URL.revokeObjectURL(lastAudioUrl);
+  if (run.blob){ lastAudioUrl = URL.createObjectURL(run.blob); $("#rev-audio").innerHTML = `<p class="q">Listen back once. Notice what went well first.</p><audio controls src="${lastAudioUrl}"></audio>`; }
+  else $("#rev-audio").innerHTML = "";
+  const kpi = $("#rev-kpi");
+  if (run.transcript.trim()){
+    const a = analyse(run.transcript, run.spoken); run.analysis = a;
+    const top = Object.entries(a.hits).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([w,n])=>`"${w}" ×${n}`).join(", ");
+    kpi.innerHTML = `<div><b>${a.wpm ?? "–"} words/min</b>${a.wpm ? (a.wpm>170?"A bit fast; try a pause after each point.":a.wpm<110?"Slow and steady. Fine for big points.":"Good conversational pace.") : ""}</div><div><b>${a.fill} filler words</b>${top || "Clean."}</div>`;
+    kpi.classList.remove("hide");
+    $("#rev-transcript").innerHTML = `<details><summary>What you said (rough transcript)</summary><p class="small">${esc(run.transcript)}</p></details>`;
+  } else { run.analysis = null; kpi.classList.add("hide"); $("#rev-transcript").innerHTML = ""; }
+  $("#rev-rates").innerHTML = RATES.map(([k,l]) => `<p class="q">${esc(l)}</p><div class="rate" id="r-${k}"></div>`).join("");
+  RATES.forEach(([k]) => rateRow($("#r-"+k), null, v => ratings[k] = v));
+  rateRow($("#nerv-after"), null, v => nervAfter = v);
+  $("#rev-note").value = "";
+}
+$("#rev-again").onclick = () => { const p = run.prompt; saveRep(false); startRun(p); };
+$("#rev-save").onclick = () => { saveRep(true); };
+function saveRep(toProgress){
+  const id = Date.now().toString(36);
+  const rep = { id, t: Date.now(), prompt: run.prompt[2], cat: run.prompt[0], fw: run.fw, dur: run.dur, spoken: Math.round(run.spoken),
+    nb: nervBefore, na: nervAfter, r: { ...ratings }, note: $("#rev-note").value.trim(), audio: !!run.blob,
+    wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null };
+  if (run.spoken < 3 && !Object.keys(ratings).length){ if (toProgress) go("home"); return; }
+  S.sessions.push(rep); save();
+  if (run.blob) DB.put(id, run.blob);
+  run.blob = null;
+  if (toProgress){ toast(streak() > 1 ? `Saved. ${streak()}-day streak!` : "Saved. Well done."); go("prog"); }
+}
+
+/* ---------- warm up ---------- */
+let warmRep = 1;
+["topic","head","why","ask","add"].forEach(k => { const el = $("#w-"+k); el.value = S.warm[k] || ""; el.oninput = () => { S.warm[k] = el.value; save(); }; });
+$("#w-build").onclick = () => {
+  const w = S.warm; const t = s => (s||"").trim().replace(/[.!]+$/,"");
+  if (!t(w.head)){ toast("Add your headline first"); $("#w-head").focus(); return; }
+  let s = t(w.head).length > 110 ? `"${t(w.head)}.\n\n` : `"Here's the headline: ${t(w.head)}.\n\n`;
+  if (t(w.why)) s += `This matters because ${t(w.why).replace(/^because\s+/i,"")}.\n\n`;
+  if (t(w.ask)) s += `So what I'd like from this group is: ${t(w.ask)}."`;
+  else s = s.trimEnd() + `"`;
+  if (t(w.add)) s += `\n\nLater, add: "One more thing I'm seeing: ${t(w.add)}."`;
+  $("#w-out").textContent = s;
+  $("#w-out-card").classList.remove("hide"); warmRep = 1; $("#w-say").disabled = false; $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">1</span> of 3)`; $("#w-reps").innerHTML = ""; $("#w-audio").innerHTML = "";
+  $("#w-out-card").scrollIntoView({ behavior: "smooth" });
+};
+let wRec = null;
+$("#w-say").onclick = async () => {
+  if (wRec && wRec.state === "recording"){ wRec.stop(); return; }
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ch = []; wRec = new MediaRecorder(st);
+    wRec.ondataavailable = e => e.data.size && ch.push(e.data);
+    wRec.onstop = () => {
+      st.getTracks().forEach(t => t.stop());
+      const url = URL.createObjectURL(new Blob(ch, { type: wRec.mimeType || "audio/webm" }));
+      $("#w-audio").insertAdjacentHTML("beforeend", `<p class="q">Rep ${warmRep}</p><audio controls src="${url}"></audio>`);
+      $("#w-reps").innerHTML = [1,2,3].map(n => `<div class="step ${n<=warmRep?"done":""}"><div class="n">${n<=warmRep?"✓":n}</div><div>${n===1?"Normal pace":n===2?"Slower, pause after the headline":"Like you already believe it"}</div></div>`).join("");
+      warmRep++;
+      if (warmRep > 3){ $("#w-say").innerHTML = "Done. You're warmed up 💪"; $("#w-say").disabled = true; toast("Warmed up. Go get them."); }
+      else $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">${warmRep}</span> of 3)`;
+    };
+    wRec.start(); $("#w-say").innerHTML = `<span class="rec"></span>Recording… tap to stop`;
+  } catch(e){
+    // No microphone: still count the rep.
+    $("#w-reps").innerHTML = [1,2,3].map(n => `<div class="step ${n<=warmRep?"done":""}"><div class="n">${n<=warmRep?"✓":n}</div><div>Rep ${n}</div></div>`).join("");
+    warmRep++; toast("No microphone, but say it out loud anyway");
+    if (warmRep > 3){ $("#w-say").textContent = "Done. You're warmed up 💪"; $("#w-say").disabled = true; }
+    else $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">${warmRep}</span> of 3)`;
+  }
+};
+
+/* ---------- toolkit ---------- */
+$("#fw-list").innerHTML = Object.entries(FW).map(([k,f]) => `<details><summary>${esc(f.name)} <span class="muted small">· ${esc(f.tag)}</span></summary><div class="fw"><p class="muted small">Use for: ${esc(f.when)}</p><ol>${f.segs.map(s=>`<li><b>${esc(s[0])}.</b> ${esc(s[1])}</li>`).join("")}</ol><button class="ghost" data-fw="${k}">Practise with this</button></div></details>`).join("");
+$("#fw-list").addEventListener("click", e => { const b = e.target.closest("[data-fw]"); if (!b) return; S.prefs.fw = b.dataset.fw; save(); go("drill"); });
+$("#openers").innerHTML = OPENERS.map(o => `<li><b>"${esc(o[0])}"</b><div class="muted small">${esc(o[1])}</div></li>`).join("");
+$("#buytime").innerHTML = BUYTIME.map(o => `<li><b>${esc(o[0])}</b><div class="muted small">${esc(o[1])}</div></li>`).join("");
+$("#lens").innerHTML = LENS.map(l => `<details><summary>${esc(l[0])}</summary><p class="small"><b>What leadership hears:</b> ${esc(l[1])}</p><p class="small muted">${esc(l[2])}</p></details>`).join("");
+$("#t-effect").innerHTML = EFFECTS.map(e => `<option value="${e[0]}">${esc(e[1][0].toUpperCase()+e[1].slice(1))}</option>`).join("");
+$("#t-go").onclick = () => {
+  const v = k => $("#t-"+k).value.trim().replace(/[.!]+$/,"");
+  if (!v("did")){ toast("Say what you did first"); return; }
+  const eff = EFFECTS.find(e => e[0] === $("#t-effect").value)[1];
+  let s = `We ${v("did").replace(/^we\s+/i,"")}`;
+  s += v("metric") ? `. The result: ${v("metric").charAt(0).toLowerCase()+v("metric").slice(1)}.` : ".";
+  s += ` For the business, that ${eff}` + (v("num") ? `: ${v("num")}.` : ".");
+  if (v("next")) s += ` Next, we'll ${v("next").replace(/^we('ll| will)?\s+/i,"").replace(/^./, c=>c.toLowerCase())}.`;
+  if (!v("metric") && !v("num")) s += `\n\nTip: add one real number. Numbers are what make a people update sound like a business update.`;
+  $("#t-out").textContent = s; $("#t-out").classList.remove("hide"); $("#t-actions").classList.remove("hide");
+};
+$("#t-copy").onclick = () => { navigator.clipboard?.writeText($("#t-out").textContent.split("\n\nTip")[0]).then(() => toast("Copied"), () => toast("Couldn't copy")); };
+$("#t-practice").onclick = () => {
+  S.warm.head = $("#t-out").textContent.split("\n\nTip")[0]; S.warm.why = ""; S.warm.ask = ""; save();
+  ["topic","head","why","ask","add"].forEach(k => $("#w-"+k).value = S.warm[k] || "");
+  go("warm"); $("#w-build").click();
+};
+
+/* ---------- calm ---------- */
+$("#calm-steps").innerHTML = CALM.map((c,i) => `<div class="step" id="cs-${i}"><div class="n">${i+1}</div><div><b>${esc(c[0])}</b><div class="muted small">${esc(c[1])}</div></div></div>`).join("");
+$("#spot").innerHTML = SPOT.map(s => `<li style="margin:6px 0">${esc(s)}</li>`).join("");
+$("#reframes").innerHTML = REFRAMES.map(r => `<li><b>${esc(r[0])}</b><div class="muted small">${esc(r[1])}</div></li>`).join("");
+let calmT = []; let calmOn = false;
+function clearCalm(){ calmT.forEach(clearTimeout); calmT = []; calmOn = false; const b = $("#breath"); b.style.transition = "transform 1s"; b.style.transform = "scale(.55)"; $("#breath-t").textContent = "Ready"; $("#calm-hint").textContent = ""; $$("#calm-steps .step").forEach(s => s.classList.remove("done")); $("#calm-go").textContent = "Start routine"; $("#calm-box").textContent = "Box breathing only"; }
+function boxCycle(at, cycles){
+  const b = $("#breath"), t = $("#breath-t");
+  const steps = [["Breathe in", 1], ["Hold", 1], ["Breathe out", .55], ["Hold", .55]];
+  for (let c = 0; c < cycles; c++) steps.forEach(([lbl, sc], j) => calmT.push(setTimeout(() => { b.style.transition = "transform 4s ease-in-out"; b.style.transform = `scale(${sc})`; t.textContent = lbl; }, at + (c*4 + j)*4000)));
+  return at + cycles*16000;
+}
+function sighCycle(at, n){
+  const b = $("#breath"), t = $("#breath-t");
+  for (let i = 0; i < n; i++){
+    const s = at + i*7000;
+    calmT.push(setTimeout(() => { b.style.transition = "transform 1.2s"; b.style.transform = "scale(.85)"; t.textContent = "Inhale"; }, s));
+    calmT.push(setTimeout(() => { b.style.transition = "transform .6s"; b.style.transform = "scale(1)"; t.textContent = "Sip more"; }, s+1300));
+    calmT.push(setTimeout(() => { b.style.transition = "transform 5s ease-out"; b.style.transform = "scale(.5)"; t.textContent = "Long exhale…"; }, s+2000));
+  }
+  return at + n*7000;
+}
+$("#calm-go").onclick = () => {
+  if (calmOn){ clearCalm(); return; }
+  clearCalm(); calmOn = true; $("#calm-go").textContent = "Stop";
+  let at = 0;
+  const mark = (i, hint) => calmT.push(setTimeout(() => { $$("#calm-steps .step").forEach((s,k) => s.classList.toggle("done", k < i)); $("#calm-hint").textContent = hint; }, at));
+  mark(0, CALM[0][1]); at = sighCycle(at, 3);
+  mark(1, CALM[1][1]); at = boxCycle(at, 2);
+  const still = (i, label) => { mark(i, CALM[i][1]); calmT.push(setTimeout(() => { const b=$("#breath"); b.style.transition="transform 1s"; b.style.transform="scale(.7)"; $("#breath-t").textContent = label; }, at)); at += CALM[i][2]*1000; };
+  still(2, "Look around"); still(3, "Open up");
+  const line = (S.warm.head || "").trim();
+  CALM[4][1] = line ? `Say out loud: "${line}"` : CALM[4][1];
+  still(4, "Say it"); still(5, "You're ready");
+  calmT.push(setTimeout(() => { $$("#calm-steps .step").forEach(s => s.classList.add("done")); $("#breath-t").textContent = "Done 💪"; $("#calm-hint").textContent = "You're ready. Lead with your headline."; $("#calm-go").textContent = "Start again"; calmOn = false; }, at));
+};
+$("#calm-box").onclick = () => {
+  if (calmOn){ clearCalm(); return; }
+  clearCalm(); calmOn = true; $("#calm-box").textContent = "Stop";
+  $("#calm-hint").textContent = "In 4, hold 4, out 4, hold 4. Four rounds.";
+  const end = boxCycle(0, 4);
+  calmT.push(setTimeout(() => { clearCalm(); $("#breath-t").textContent = "Done"; }, end));
+};
+
+/* ---------- progress ---------- */
+function spark(el, vals, lo, hi, invert){
+  const pts = vals.map((v,i) => v==null ? null : [vals.length===1?150:i/(vals.length-1)*290+5, 65 - (v-lo)/(hi-lo)*60]).filter(Boolean);
+  if (!pts.length){ el.innerHTML = `<text x="150" y="40" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">Do a few reps to see a trend</text>`; return; }
+  el.innerHTML = `<polyline fill="none" stroke="${invert?"var(--good)":"var(--accent)"}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${invert?"var(--good)":"var(--accent)"}"/>`).join("");
+}
+function repScore(s){ const v = Object.values(s.r||{}).filter(Number.isFinite); return v.length ? avg(v) : null; }
+function renderProg(){
+  const ss = S.sessions; const last = ss.slice(-20);
+  $("#p-total").textContent = ss.length;
+  const pairs = ss.filter(s => s.nb && s.na);
+  $("#p-calm").textContent = pairs.length ? Math.round(pairs.filter(s => s.na < s.nb).length / pairs.length * 100) + "%" : "–";
+  const bz = ss.map(s => s.r?.biz).filter(Number.isFinite);
+  $("#p-biz").textContent = bz.length ? avg(bz.slice(-10)).toFixed(1) + "/5" : "–";
+  spark($("#sp-nerv"), last.map(s => s.nb ?? null), 1, 5, true);
+  spark($("#sp-score"), last.map(repScore), 1, 5);
+  let note = "";
+  if (ss.length >= 6){
+    const a = avg(ss.slice(0,3).map(s=>s.nb).filter(Number.isFinite)), b = avg(ss.slice(-3).map(s=>s.nb).filter(Number.isFinite));
+    if (a!=null && b!=null) note = b < a ? `Your nerves before a rep have eased from ${a.toFixed(1)} to ${b.toFixed(1)}. That's the work paying off.` : `Nerves go up and down; that's normal. Keep the reps short and frequent.`;
+  } else note = ss.length ? "A few more reps and you'll start to see trends here." : "Your first rep will show up here.";
+  if (pairs.length) note += ` After a rep you felt calmer than before ${pairs.filter(s => s.na < s.nb).length} of ${pairs.length} times.`;
+  $("#p-note").textContent = note;
+  $("#p-list").innerHTML = ss.length ? ss.slice().reverse().map(s => {
+    const sc = repScore(s);
+    return `<li data-id="${s.id}"><div class="small muted">${new Date(s.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${esc(FW[s.fw]?.name||"")} · ${s.spoken}s${sc?` · ${sc.toFixed(1)}/5`:""}${s.nb?` · nerves ${s.nb}${s.na?"→"+s.na:""}`:""}${s.wpm?` · ${s.wpm} wpm`:""}${s.fill!=null?` · ${s.fill} fillers`:""}</div><div>${esc(s.prompt)}</div>${s.note?`<div class="small muted" style="margin-top:2px">📝 ${esc(s.note)}</div>`:""}<div class="row" style="margin-top:6px">${s.audio?`<button class="ghost small" data-play="${s.id}">▶ Listen</button>`:""}<button class="ghost small" data-redo="${s.id}">↻ Redo</button><button class="ghost small" data-del="${s.id}">Delete</button></div><div class="pl"></div></li>`;
+  }).join("") : `<li class="muted">No reps yet. Start with a 30-second one: it only takes a minute.</li>`;
+}
+$("#p-list").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.play){ const blob = await DB.get(b.dataset.play); const pl = b.closest("li").querySelector(".pl"); if (!blob){ pl.innerHTML = `<p class="muted small">Recording not found on this phone.</p>`; return; } pl.innerHTML = `<audio controls autoplay src="${URL.createObjectURL(blob)}"></audio>`; }
+  if (b.dataset.redo){ const s = S.sessions.find(x => x.id === b.dataset.redo); const p = PROMPTS.find(x => x[2] === s.prompt) || [s.cat, s.fw, s.prompt]; go("drill"); startRun(p); }
+  if (b.dataset.del){ if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = "Tap again to delete"; return; } S.sessions = S.sessions.filter(x => x.id !== b.dataset.del); DB.del(b.dataset.del); save(); renderProg(); }
+});
+$("#d-export").onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: "speak-up", v: 1, exported: new Date().toISOString(), data: S }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "speak-up-notes-" + dayKey(Date.now()) + ".json"; a.click();
+  toast("Exported ratings and notes (not the recordings)");
+};
+$("#d-import").onclick = () => $("#d-file").click();
+$("#d-file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!j.data || !Array.isArray(j.data.sessions)) throw 0;
+    const have = new Set(S.sessions.map(s => s.id)); j.data.sessions.forEach(s => { if (!have.has(s.id)) S.sessions.push({ ...s, audio: false }); });
+    S.sessions.sort((a,b) => a.t - b.t); save(); renderProg(); toast("Imported");
+  } catch { toast("That file doesn't look like a Speak Up export"); }
+  e.target.value = "";
+};
+$("#d-clear").onclick = function(){
+  if (this.dataset.sure !== "1"){ this.dataset.sure = "1"; this.textContent = "Tap again to clear everything"; setTimeout(() => { this.dataset.sure = ""; this.textContent = "Clear all"; }, 4000); return; }
+  S = {}; load(); save(); DB.clear(); renderProg(); this.dataset.sure = ""; this.textContent = "Clear all"; toast("Cleared");
+};
+
+/* ---------- start ---------- */
+const start = (location.hash || "").slice(1);
+go(TITLES[start] ? start : "home");
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
