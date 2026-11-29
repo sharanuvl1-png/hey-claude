@@ -37,6 +37,16 @@ Optional phone notifications for your watchlist: add a `WATCHLIST` secret (comma
 - The **Nifty 100 swing board** action rebuilds it at 11:15 AM, 1:45 PM and 4:20 PM IST on weekdays, or any time from **Actions → Nifty 100 swing board → Run workflow**. Each scan takes about 10 minutes.
 - Code: `tools/techchart/dashboard.py` (analysis) and `tools/techchart/site/index.html` (page). Prices come from Yahoo Finance and can be about 15 minutes behind NSE. Analysis only: nothing here places an order.
 
+## Tiki's Learning Island (kids app)
+
+A learning app for a 4-year-old, built from the Turtles Play Home Nursery Syllabus 2026-27, with a harder "Big Explorer" level for age 5. Tiki the turtle speaks every question aloud (the phone's own text-to-speech), so no reading is needed. Stars and stickers reward progress; nothing leaves the phone.
+
+- **Little Learner (nursery):** pre-writing lines, A–Z, sentences, family words, numbers 1–20, pre-math (big/small, tall/short, more/less, heavy/light, full/empty, same/different), shapes, colours, myself, home and school, seasons, transport, fruits, vegetables, animals, healthy food, hygiene, road safety, planting trees, dustbins, manners, living and non-living. Letters, strokes and numbers can be traced with a finger.
+- **Big Explorer (age 5):** small letters, first sounds, 3-letter words, missing letters, numbers to 50, adding and taking away, patterns, odd one out, opposites, community helpers, more shapes and colours.
+- **Rhymes & Prayers:** nursery rhymes (one in Hindi) and slokas with Devanagari, transliteration, meaning, sing-along and "repeat after me".
+- Address: `https://sharanuvl1-png.github.io/hey-claude/kids/`. In Chrome on Android tap **⋮ → Add to Home screen → Install** to get it as an app that also works offline.
+- Code: `kids/index.html` (the whole app), `kids/sw.js` (offline), `kids/manifest.webmanifest` and icons. The **Nifty 100 swing board** action publishes it with the site, so a change goes live on that action's next run.
+
 ## Ghumakkad travel site
 
 Moved to its own repository, [ghumakkad](https://github.com/sharanuvl1-png/ghumakkad), at `https://sharanuvl1-png.github.io/ghumakkad/`, so it installs as its own phone app. `travel/index.html` here only redirects the old address.
