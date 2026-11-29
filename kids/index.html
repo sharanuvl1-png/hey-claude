@@ -182,6 +182,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .meaning{background:#F1EDFF;border-radius:18px;padding:12px 14px;font:500 1.02rem/1.45 var(--f-body)}
 .meaning b{font-family:var(--f-display)}
 .ctrls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grouph{margin:6px 0 -4px;font:700 1.25rem var(--f-display)}
 .syl{border-radius:8px;transition:background .1s}
 .syl.now{background:var(--tomato);color:#fff;box-shadow:0 0 0 3px var(--tomato)}
 .recbox{display:flex;flex-direction:column;gap:8px;background:#FFF0F7;border:3px dashed var(--bubble);border-radius:22px;padding:12px}
@@ -716,22 +717,57 @@ const RHYMES=[
   meaning:'The fish is the queen of the water. Water is her life. Touch her and she gets scared; take her out of the water and she cannot live.'}
 ];
 const SLOKAS=[
- {t:'Vakratunda Mahakaya',sub:'Ganesha prayer · before starting anything',e:'🐘🪔',lines:[['वक्रतुण्ड महाकाय','Vakratuṇḍa mahākāya'],['सूर्यकोटि समप्रभ ।','sūryakoṭi samaprabha'],['निर्विघ्नं कुरु मे देव','nirvighnaṁ kuru me deva'],['सर्वकार्येषु सर्वदा ॥','sarvakāryeṣu sarvadā']],
+ {t:'Vakratunda Mahakaya',cat:'Ganesha',sub:'Ganesha prayer · before starting anything',e:'🐘🪔',lines:[['वक्रतुण्ड महाकाय','Vakratuṇḍa mahākāya'],['सूर्यकोटि समप्रभ ।','sūryakoṭi samaprabha'],['निर्विघ्नं कुरु मे देव','nirvighnaṁ kuru me deva'],['सर्वकार्येषु सर्वदा ॥','sarvakāryeṣu sarvadā']],
   meaning:'O Lord Ganesha, with the curved trunk and big body, shining like a crore suns, please remove all obstacles from my work, always.'},
- {t:'Saraswati Namastubhyam',sub:'Before studies',e:'🦢📚',lines:[['सरस्वति नमस्तुभ्यं','Sarasvati namastubhyaṁ'],['वरदे कामरूपिणि ।','varade kāmarūpiṇi'],['विद्यारम्भं करिष्यामि','vidyārambhaṁ kariṣyāmi'],['सिद्धिर्भवतु मे सदा ॥','siddhirbhavatu me sadā']],
+ {t:'Saraswati Namastubhyam',cat:'Before studies',sub:'Before studies',e:'🦢📚',lines:[['सरस्वति नमस्तुभ्यं','Sarasvati namastubhyaṁ'],['वरदे कामरूपिणि ।','varade kāmarūpiṇi'],['विद्यारम्भं करिष्यामि','vidyārambhaṁ kariṣyāmi'],['सिद्धिर्भवतु मे सदा ॥','siddhirbhavatu me sadā']],
   meaning:'Goddess Saraswati, giver of blessings, I bow to you. I am starting my studies. Please help me always learn well.'},
- {t:'Karagre Vasate Lakshmi',sub:'Morning prayer · look at your palms',e:'🙌🌅',lines:[['कराग्रे वसते लक्ष्मीः','Karāgre vasate Lakṣmīḥ'],['करमध्ये सरस्वती ।','karamadhye Sarasvatī'],['करमूले तु गोविन्दः','karamūle tu Govindaḥ'],['प्रभाते करदर्शनम् ॥','prabhāte karadarśanam']],
+ {t:'Karagre Vasate Lakshmi',cat:'Morning',sub:'Morning prayer · look at your palms',e:'🙌🌅',lines:[['कराग्रे वसते लक्ष्मीः','Karāgre vasate Lakṣmīḥ'],['करमध्ये सरस्वती ।','karamadhye Sarasvatī'],['करमूले तु गोविन्दः','karamūle tu Govindaḥ'],['प्रभाते करदर्शनम् ॥','prabhāte karadarśanam']],
   meaning:'Lakshmi lives at the tips of my fingers, Saraswati in the middle of my palm, and Govinda at its base. So in the morning, I look at my hands.'},
- {t:'Guru Brahma',sub:'Thanking our teachers',e:'👩‍🏫🙏',lines:[['गुरुर्ब्रह्मा गुरुर्विष्णुः','Gurur Brahmā Gurur Viṣṇuḥ'],['गुरुर्देवो महेश्वरः ।','Gurur Devo Maheśvaraḥ'],['गुरुः साक्षात् परब्रह्म','Guruḥ sākṣāt Parabrahma'],['तस्मै श्री गुरवे नमः ॥','tasmai śrī gurave namaḥ']],
+ {t:'Guru Brahma',cat:'Before studies',sub:'Thanking our teachers',e:'👩‍🏫🙏',lines:[['गुरुर्ब्रह्मा गुरुर्विष्णुः','Gurur Brahmā Gurur Viṣṇuḥ'],['गुरुर्देवो महेश्वरः ।','Gurur Devo Maheśvaraḥ'],['गुरुः साक्षात् परब्रह्म','Guruḥ sākṣāt Parabrahma'],['तस्मै श्री गुरवे नमः ॥','tasmai śrī gurave namaḥ']],
   meaning:'The teacher is like Brahma, Vishnu and Shiva. The teacher is truly the highest. I bow to my teacher.'},
- {t:'Shubham Karoti',sub:'Evening prayer · when the lamp is lit',e:'🪔✨',lines:[['शुभं करोति कल्याणम्','Śubhaṁ karoti kalyāṇam'],['आरोग्यं धनसम्पदा ।','ārogyaṁ dhanasampadā'],['शत्रुबुद्धिविनाशाय','śatrubuddhi vināśāya'],['दीपज्योतिर्नमोऽस्तु ते ॥','dīpajyotir namo\'stu te']],
+ {t:'Shubham Karoti',cat:'Evening',sub:'Evening prayer · when the lamp is lit',e:'🪔✨',lines:[['शुभं करोति कल्याणम्','Śubhaṁ karoti kalyāṇam'],['आरोग्यं धनसम्पदा ।','ārogyaṁ dhanasampadā'],['शत्रुबुद्धिविनाशाय','śatrubuddhi vināśāya'],['दीपज्योतिर्नमोऽस्तु ते ॥','dīpajyotir namo\'stu te']],
   meaning:'O light of the lamp, you bring goodness, good health and plenty, and you take away bad thoughts. I bow to you.'},
- {t:'Asato Ma Sadgamaya',sub:'A peace prayer',e:'🌄🕊️',lines:[['ॐ असतो मा सद्गमय ।','Om asato mā sadgamaya'],['तमसो मा ज्योतिर्गमय ।','tamaso mā jyotirgamaya'],['मृत्योर्मा अमृतं गमय ।','mṛtyormā amṛtaṁ gamaya'],['ॐ शान्तिः शान्तिः शान्तिः ॥','Om śāntiḥ śāntiḥ śāntiḥ']],
+ {t:'Asato Ma Sadgamaya',cat:'Peace',sub:'A peace prayer',e:'🌄🕊️',lines:[['ॐ असतो मा सद्गमय ।','Om asato mā sadgamaya'],['तमसो मा ज्योतिर्गमय ।','tamaso mā jyotirgamaya'],['मृत्योर्मा अमृतं गमय ।','mṛtyormā amṛtaṁ gamaya'],['ॐ शान्तिः शान्तिः शान्तिः ॥','Om śāntiḥ śāntiḥ śāntiḥ']],
   meaning:'Lead me from what is not true to what is true. Lead me from darkness to light. Lead me from death to forever. Peace, peace, peace.'},
- {t:'Om Saha Navavatu',sub:'Before class with friends',e:'🧒👧',lines:[['ॐ सह नाववतु ।','Om saha nāvavatu'],['सह नौ भुनक्तु ।','saha nau bhunaktu'],['सह वीर्यं करवावहै ।','saha vīryaṁ karavāvahai'],['तेजस्वि नावधीतमस्तु','tejasvi nāvadhītamastu'],['मा विद्विषावहै ।','mā vidviṣāvahai'],['ॐ शान्तिः शान्तिः शान्तिः ॥','Om śāntiḥ śāntiḥ śāntiḥ']],
+ {t:'Om Saha Navavatu',cat:'Peace',sub:'Before class with friends',e:'🧒👧',lines:[['ॐ सह नाववतु ।','Om saha nāvavatu'],['सह नौ भुनक्तु ।','saha nau bhunaktu'],['सह वीर्यं करवावहै ।','saha vīryaṁ karavāvahai'],['तेजस्वि नावधीतमस्तु','tejasvi nāvadhītamastu'],['मा विद्विषावहै ।','mā vidviṣāvahai'],['ॐ शान्तिः शान्तिः शान्तिः ॥','Om śāntiḥ śāntiḥ śāntiḥ']],
   meaning:'May we be protected together. May we learn together. May we work hard together. May our learning shine. May we never fight. Peace, peace, peace.'},
- {t:'Gayatri Mantra',sub:'A prayer for a bright mind',e:'☀️🙏',lines:[['ॐ भूर्भुवः स्वः','Om bhūr bhuvaḥ svaḥ'],['तत्सवितुर्वरेण्यं','tat savitur vareṇyaṁ'],['भर्गो देवस्य धीमहि','bhargo devasya dhīmahi'],['धियो यो नः प्रचोदयात् ॥','dhiyo yo naḥ pracodayāt']],
-  meaning:'We think of the bright, divine light of the Sun. May it light up our minds and help us think well.'}
+ {t:'Gayatri Mantra',cat:'Morning',sub:'A prayer for a bright mind',e:'☀️🙏',lines:[['ॐ भूर्भुवः स्वः','Om bhūr bhuvaḥ svaḥ'],['तत्सवितुर्वरेण्यं','tat savitur vareṇyaṁ'],['भर्गो देवस्य धीमहि','bhargo devasya dhīmahi'],['धियो यो नः प्रचोदयात् ॥','dhiyo yo naḥ pracodayāt']],
+  meaning:'We think of the bright, divine light of the Sun. May it light up our minds and help us think well.'},
+ {t:'Samudra Vasane Devi',cat:'Morning',sub:'Morning · before your feet touch the ground',e:'🌍🙏',lines:[['समुद्रवसने देवि','Samudravasane devi'],['पर्वतस्तनमण्डिते ।','parvatastanamaṇḍite'],['विष्णुपत्नि नमस्तुभ्यं','Viṣṇupatni namastubhyaṁ'],['पादस्पर्शं क्षमस्व मे ॥','pādasparśaṁ kṣamasva me']],
+  meaning:'Mother Earth, dressed in oceans and mountains, I bow to you. Please forgive me for touching you with my feet.'},
+ {t:'Ya Kundendu',cat:'Before studies',sub:'Saraswati Vandana',e:'🦢🎶',lines:[['या कुन्देन्दुतुषारहारधवला','Yā kundendutuṣārahāradhavalā'],['या शुभ्रवस्त्रावृता ।','yā śubhravastrāvṛtā'],['या वीणावरदण्डमण्डितकरा','yā vīṇāvaradaṇḍamaṇḍitakarā'],['या श्वेतपद्मासना ॥','yā śvetapadmāsanā'],['या ब्रह्माच्युतशङ्करप्रभृतिभिर्','yā brahmācyutaśaṅkaraprabhṛtibhir'],['देवैः सदा वन्दिता ।','devaiḥ sadā vanditā'],['सा मां पातु सरस्वती भगवती','sā māṁ pātu Sarasvatī bhagavatī'],['निःशेषजाड्यापहा ॥','niḥśeṣajāḍyāpahā']],
+  meaning:'Goddess Saraswati, white like jasmine, the moon and snow, dressed in white, holding the veena and sitting on a white lotus, whom all the gods pray to: please protect me and take away all my dullness.'},
+ {t:'Brahmarpanam',cat:'Before eating',sub:'Before meals',e:'🍛🙏',lines:[['ब्रह्मार्पणं ब्रह्म हविर्','Brahmārpaṇaṁ brahma havir'],['ब्रह्माग्नौ ब्रह्मणा हुतम् ।','brahmāgnau brahmaṇā hutam'],['ब्रह्मैव तेन गन्तव्यं','brahmaiva tena gantavyaṁ'],['ब्रह्मकर्मसमाधिना ॥','brahmakarmasamādhinā']],
+  meaning:'The offering is God, the food is God, the fire is God, and the one who offers is God. When we do everything thinking of God, we reach God. (Bhagavad Gita 4.24)'},
+ {t:'Twameva Mata',cat:'Evening',sub:'Evening prayer',e:'👨‍👩‍👧🙏',lines:[['त्वमेव माता च पिता त्वमेव','Tvameva mātā ca pitā tvameva'],['त्वमेव बन्धुश्च सखा त्वमेव ।','tvameva bandhuśca sakhā tvameva'],['त्वमेव विद्या द्रविणं त्वमेव','tvameva vidyā draviṇaṁ tvameva'],['त्वमेव सर्वं मम देव देव ॥','tvameva sarvaṁ mama deva deva']],
+  meaning:'You are my mother and my father, my family and my friend, my learning and my wealth. O God, you are everything to me.'},
+ {t:'Ramaskandam Hanumantam',cat:'Bedtime',sub:'Bedtime · for sweet dreams',e:'🌙😴',lines:[['रामस्कन्दं हनूमन्तं','Rāmaskandaṁ hanūmantaṁ'],['वैनतेयं वृकोदरम् ।','vainateyaṁ vṛkodaram'],['शयने यः स्मरेन्नित्यं','śayane yaḥ smarennityaṁ'],['दुःस्वप्नं तस्य नश्यति ॥','duḥsvapnaṁ tasya naśyati']],
+  meaning:'Whoever remembers Rama, Skanda, Hanuman, Garuda and Bhima at bedtime will not have bad dreams.'},
+ {t:'Gajananam Bhutaganadi',cat:'Ganesha',sub:'Ganesha',e:'🐘🌺',lines:[['गजाननं भूतगणादिसेवितं','Gajānanaṁ bhūtagaṇādisevitaṁ'],['कपित्थजम्बूफलचारुभक्षणम् ।','kapitthajambūphalacārubhakṣaṇam'],['उमासुतं शोकविनाशकारकं','Umāsutaṁ śokavināśakārakaṁ'],['नमामि विघ्नेश्वरपादपङ्कजम् ॥','namāmi vighneśvarapādapaṅkajam']],
+  meaning:'I bow at the lotus feet of Ganesha, the elephant-faced one, who loves wood-apple and jamun fruit, the son of Uma, who takes away sadness and removes obstacles.'},
+ {t:'Karpura Gauram',cat:'Shiva',sub:'Shiva',e:'🔱🐍',lines:[['कर्पूरगौरं करुणावतारं','Karpūragauraṁ karuṇāvatāraṁ'],['संसारसारं भुजगेन्द्रहारम् ।','saṁsārasāraṁ bhujagendrahāram'],['सदा वसन्तं हृदयारविन्दे','sadā vasantaṁ hṛdayāravinde'],['भवं भवानीसहितं नमामि ॥','bhavaṁ Bhavānīsahitaṁ namāmi']],
+  meaning:'I bow to Shiva, white as camphor, full of kindness, who wears a snake as a garland and always lives in the lotus of our heart, together with Mother Parvati.'},
+ {t:'Mahamrityunjaya Mantra',cat:'Shiva',sub:'Shiva · for good health',e:'🔱🌿',lines:[['ॐ त्र्यम्बकं यजामहे','Om tryambakaṁ yajāmahe'],['सुगन्धिं पुष्टिवर्धनम् ।','sugandhiṁ puṣṭivardhanam'],['उर्वारुकमिव बन्धनान्','urvārukamiva bandhanān'],['मृत्योर्मुक्षीय माऽमृतात् ॥','mṛtyormukṣīya mā\'mṛtāt']],
+  meaning:'We pray to three-eyed Shiva, who is sweet like a fragrance and makes us strong. Like a ripe cucumber that comes off its vine easily, may we be set free from fear and sickness.'},
+ {t:'Vasudeva Sutam Devam',cat:'Krishna',sub:'Krishna',e:'🦚🪈',lines:[['वसुदेवसुतं देवं','Vasudevasutaṁ devaṁ'],['कंसचाणूरमर्दनम् ।','kaṁsacāṇūramardanam'],['देवकीपरमानन्दं','Devakīparamānandaṁ'],['कृष्णं वन्दे जगद्गुरुम् ॥','Kṛṣṇaṁ vande jagadgurum']],
+  meaning:'I bow to Krishna, son of Vasudeva, who defeated Kamsa and Chanura, the greatest joy of mother Devaki, and the teacher of the whole world.'},
+ {t:'Yada Yada Hi Dharmasya',cat:'Krishna',sub:'Krishna · Bhagavad Gita 4.7',e:'📜🦚',lines:[['यदा यदा हि धर्मस्य','Yadā yadā hi dharmasya'],['ग्लानिर्भवति भारत ।','glānirbhavati Bhārata'],['अभ्युत्थानमधर्मस्य','abhyutthānamadharmasya'],['तदात्मानं सृजाम्यहम् ॥','tadātmānaṁ sṛjāmyaham']],
+  meaning:'Krishna says: whenever goodness becomes weak and badness grows, I come to the world myself.'},
+ {t:'Shri Rama Rama Rameti',cat:'Rama',sub:'Rama',e:'🏹🙏',lines:[['श्री राम राम रामेति','Śrī Rāma Rāma Rāmeti'],['रमे रामे मनोरमे ।','rame Rāme manorame'],['सहस्रनाम तत्तुल्यं','sahasranāma tattulyaṁ'],['रामनाम वरानने ॥','Rāmanāma varānane']],
+  meaning:'Saying "Rama, Rama, Rama" with love is as good as saying a thousand names of God.'},
+ {t:'Manojavam Marutatulya',cat:'Hanuman',sub:'Hanuman',e:'🐒💪',lines:[['मनोजवं मारुततुल्यवेगं','Manojavaṁ mārutatulyavegaṁ'],['जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।','jitendriyaṁ buddhimatāṁ variṣṭham'],['वातात्मजं वानरयूथमुख्यं','vātātmajaṁ vānarayūthamukhyaṁ'],['श्रीरामदूतं शरणं प्रपद्ये ॥','Śrīrāmadūtaṁ śaraṇaṁ prapadye']],
+  meaning:'I go to Hanuman for help: fast as the mind and the wind, strong and wise, son of the wind god, leader of the monkey army and messenger of Shri Rama.'},
+ {t:'Sarva Mangala Mangalye',cat:'Durga',sub:'Durga',e:'🦁🌺',lines:[['सर्वमङ्गलमाङ्गल्ये','Sarvamaṅgalamāṅgalye'],['शिवे सर्वार्थसाधिके ।','śive sarvārthasādhike'],['शरण्ये त्र्यम्बके गौरि','śaraṇye tryambake Gauri'],['नारायणि नमोऽस्तु ते ॥','Nārāyaṇi namo\'stu te']],
+  meaning:'Mother Durga, you are the most auspicious of all, you make every good wish come true and you protect us. I bow to you.'},
+ {t:'Om Purnamadah',cat:'Peace',sub:'Peace mantra',e:'⭕✨',lines:[['ॐ पूर्णमदः पूर्णमिदं','Om pūrṇamadaḥ pūrṇamidaṁ'],['पूर्णात्पूर्णमुदच्यते ।','pūrṇātpūrṇamudacyate'],['पूर्णस्य पूर्णमादाय','pūrṇasya pūrṇamādāya'],['पूर्णमेवावशिष्यते ॥','pūrṇamevāvaśiṣyate'],['ॐ शान्तिः शान्तिः शान्तिः ॥','Om śāntiḥ śāntiḥ śāntiḥ']],
+  meaning:'That is whole, and this is whole. From the whole comes the whole, and the whole still stays whole. Peace, peace, peace.'},
+ {t:'Sarve Bhavantu Sukhinah',cat:'Peace',sub:'Peace mantra · for everyone',e:'🌏💛',lines:[['सर्वे भवन्तु सुखिनः','Sarve bhavantu sukhinaḥ'],['सर्वे सन्तु निरामयाः ।','sarve santu nirāmayāḥ'],['सर्वे भद्राणि पश्यन्तु','sarve bhadrāṇi paśyantu'],['मा कश्चिद्दुःखभाग्भवेत् ॥','mā kaścidduḥkhabhāgbhavet'],['ॐ शान्तिः शान्तिः शान्तिः ॥','Om śāntiḥ śāntiḥ śāntiḥ']],
+  meaning:'May everyone be happy. May everyone be healthy. May everyone see only good things. May nobody be sad. Peace, peace, peace.'},
+ {t:'Hare Krishna Mahamantra',cat:'Short chants',sub:'Short chant',e:'🪈📿',lines:[['हरे कृष्ण हरे कृष्ण','Hare Kṛṣṇa Hare Kṛṣṇa'],['कृष्ण कृष्ण हरे हरे ।','Kṛṣṇa Kṛṣṇa Hare Hare'],['हरे राम हरे राम','Hare Rāma Hare Rāma'],['राम राम हरे हरे ॥','Rāma Rāma Hare Hare']],
+  meaning:'A happy chant of the names of Krishna and Rama.'},
+ {t:'Om Namah Shivaya',cat:'Short chants',sub:'Short chant',e:'🔱📿',lines:[['ॐ नमः शिवाय','Om namaḥ Śivāya'],['ॐ नमः शिवाय','Om namaḥ Śivāya'],['ॐ नमः शिवाय','Om namaḥ Śivāya']],meaning:'I bow to Lord Shiva.'},
+ {t:'Om Gam Ganapataye Namah',cat:'Short chants',sub:'Short chant',e:'🐘📿',lines:[['ॐ गं गणपतये नमः','Om gaṁ Gaṇapataye namaḥ'],['ॐ गं गणपतये नमः','Om gaṁ Gaṇapataye namaḥ'],['ॐ गं गणपतये नमः','Om gaṁ Gaṇapataye namaḥ']],meaning:'I bow to Lord Ganesha.'},
+ {t:'Om Namo Bhagavate Vasudevaya',cat:'Short chants',sub:'Short chant',e:'🦚📿',lines:[['ॐ नमो भगवते वासुदेवाय','Om namo bhagavate Vāsudevāya'],['ॐ नमो भगवते वासुदेवाय','Om namo bhagavate Vāsudevāya'],['ॐ नमो भगवते वासुदेवाय','Om namo bhagavate Vāsudevāya']],meaning:'I bow to Lord Krishna (Vasudeva).'},
 ];
 const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/'/g,'');
 const TUNES={
@@ -819,9 +855,11 @@ function songView(w,song,isSloka){setTitle(song.t);if(songStop)songStop();
     sp.onclick=()=>mr.state!=='inactive'&&mr.stop();mr.start()}
   drawRec();
   if(deva&&!voiceHi)w.append(E('p','count','Tip: for better Sanskrit and Hindi pronunciation, install a Hindi voice in your phone’s text-to-speech settings.'))}
-function songList(w,title,list,isSloka){setTitle(title);const g=E('div','grid');const cols=['--sun','--bubble','--mint','--peach','--ocean','--grape','--leaf','--tomato'];
-  list.forEach((s,i)=>{const b=E('button','tile',`<span class="emo">${s.e}</span>${s.t}${s.sub?`<small>${s.sub}</small>`:''}`);b.style.setProperty('--c',`var(${cols[i%cols.length]})`);b.onclick=()=>{sfx.pop();go(x=>songView(x,s,isSloka))};g.append(b)});
-  w.append(g);say(isSloka?'Pick a prayer to learn.':'Pick a rhyme to sing!')}
+function songList(w,title,list,isSloka){setTitle(title);const cols=['--sun','--bubble','--mint','--peach','--ocean','--grape','--leaf','--tomato'];let n=0;
+  const groups=isSloka?['Morning','Before studies','Before eating','Evening','Bedtime','Ganesha','Shiva','Krishna','Rama','Hanuman','Durga','Peace','Short chants'].map(c=>[c,list.filter(s=>s.cat===c)]).filter(g=>g[1].length):[['',list]];
+  groups.forEach(([c,items])=>{if(c)w.append(E('h2','grouph',c));const g=E('div','grid');
+    items.forEach(s=>{const b=E('button','tile',`<span class="emo">${s.e}</span>${s.t}${s.sub?`<small>${s.sub}</small>`:''}`);b.style.setProperty('--c',`var(${cols[n++%cols.length]})`);b.onclick=()=>{sfx.pop();go(x=>songView(x,s,isSloka))};g.append(b)});w.append(g)});
+  say(isSloka?'Pick a prayer to learn.':'Pick a rhyme to sing!')}
 
 /* ---------------- drag-and-drop sorting ---------------- */
 function dragSort(w,title,k,n=8){setTitle(title);const bins=SB[k],keys=Object.keys(bins),all=[];keys.forEach(kk=>bins[kk].items.forEach(it=>all.push({it,k:kk})));
@@ -1011,7 +1049,7 @@ function Grownups(w){setTitle('For grown-ups');const p=E('div','panel');
   <li><b>Little Learner (Nursery 2026-27 syllabus):</b> pre-writing strokes, A–Z with pictures and tracing, sentences, family words, numbers 1–20 (trace, count, match, circle, sequence), big/small, tall/short, more/less, heavy/light, full/empty, same/different, 4 shapes, 9 colours, myself and body parts, home and school, seasons, transport, fruits, vegetables, wild and domestic animals, healthy food, hygiene, road safety, greenery, dustbins, kindness to animals, magic words, living and non-living.</li>
   <li><b>Big Explorer (age 5):</b> small letters a–z, big/small letter matching, first sounds, 3-letter words, missing letters, numbers to 50, before/after, bigger/smaller, adding and taking away to 10, patterns, odd one out, opposites, community helpers, 8 shapes, 11 colours, road/rail/water/air.</li>
   <li><b>Learns on her own:</b> Today's Adventure (a new 5-step path each day), "watch me" demos before tracing, glowing hints after two wrong tries, drag-and-drop sorting, tap-to-explore letter and number boards, and a colour-mixing lab.</li>
-  <li><b>Rhymes & Prayers:</b> 10 rhymes (5 with real tunes and word-by-word karaoke, including the ABC song) and 8 slokas chanted with a tanpura drone, with Devanagari, transliteration and meaning. You can record yourself singing any of them; recordings stay on this phone.</li></ul>
+  <li><b>Rhymes & Prayers:</b> 10 rhymes (5 with real tunes and word-by-word karaoke, including the ABC song) and 27 slokas and mantras (morning, study, meals, evening, bedtime, Ganesha, Shiva, Krishna, Rama, Hanuman, Durga, peace mantras and short chants) chanted with a tanpura drone, with Devanagari, transliteration and meaning. You can record yourself singing any of them; recordings stay on this phone.</li></ul>
   <p>No ads, no links out, no purchases. Progress stays on this phone only.</p>
   <h2>Progress</h2><p>⭐ ${S.stars} stars · ${S.stickers.length} of ${STICKERS.length} stickers</p><div id="resetBox"><button class="btn danger" id="reset">Reset stars and stickers</button></div>`;
   w.append(p);
