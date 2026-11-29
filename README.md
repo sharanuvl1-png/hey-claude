@@ -37,17 +37,6 @@ Optional phone notifications for your watchlist: add a `WATCHLIST` secret (comma
 - The **Nifty 100 swing board** action rebuilds it at 11:15 AM, 1:45 PM and 4:20 PM IST on weekdays, or any time from **Actions → Nifty 100 swing board → Run workflow**. Each scan takes about 10 minutes.
 - Code: `tools/techchart/dashboard.py` (analysis) and `tools/techchart/site/index.html` (page). Prices come from Yahoo Finance and can be about 15 minutes behind NSE. Analysis only: nothing here places an order.
 
-## Leader Lab (business leader coach)
-
-A phone app to grow from people leader to business leader in support operations: about three minutes a day.
-
-- **Learn:** 28 short lessons in nine modules: the shift to business leader, support economics (cost per contact, contact rate, capacity, automation value), CSAT to revenue, P&L basics, business cases and ROI, strategic thinking, executive communication, stakeholders and influence, and voice in the room. Each has a support-ops example (illustrative numbers), a quick check and a "use it this week" action. Lessons can be read aloud.
-- **Practice:** On the spot (an executive question, 10 seconds to think, 60 to answer, then a self-score), So what? (turn an ops metric into business impact), Number sense (support-economics sums) and a bank of business questions.
-- **Tools:** one-pager builder (SCQA), meeting prep (one number, one question, speak early), and calculators for cost per contact, capacity, ROI and payback, and retention value.
-- **Me:** streak, module progress, monthly self-assessment on eight business-leader skills, weekly reflection, a business-wins log for appraisals, journal, and backup or restore.
-- Address: `https://sharanuvl1-png.github.io/hey-claude/lead/`. In Chrome on Android tap **⋮ → Add to Home screen → Install**. Everything stays on the phone.
-- Code: `lead/index.html` (app), `lead/content.js` (lessons, drills and prompts), `lead/sw.js` (offline), manifest and icons. The **Nifty 100 swing board** action publishes it with the site.
-
 ## Ghumakkad travel site
 
 Moved to its own repository, [ghumakkad](https://github.com/sharanuvl1-png/ghumakkad), at `https://sharanuvl1-png.github.io/ghumakkad/`, so it installs as its own phone app. `travel/index.html` here only redirects the old address.
@@ -76,3 +65,14 @@ The app can copy phone data into a private Dropbox **App folder** (`/Apps/<your 
 | `requests/NAME.txt` → `requested/` | Put a phone path or part of a file name in a request file; the phone uploads that file (up to 140 MB) within a few minutes (longer while the phone is asleep) | every ~3 min |
 
 Setup: create a Dropbox app (Scoped access → App folder) with `files.content.write`, `files.content.read` and `files.metadata.read`, paste its App key in Mehitha Settings, approve, paste the code back, then grant SMS, all-files and notification access. WhatsApp has no API for chat history, so older chats need **Export chat** into Dropbox.
+
+## Leader Lab (business leader coach)
+
+A phone app to grow from people leader to business leader in support operations: about three minutes a day.
+
+- **Learn:** 28 short lessons in nine modules: the shift to business leader, support economics (cost per contact, contact rate, capacity, automation value), CSAT to revenue, P&L basics, business cases and ROI, strategic thinking, executive communication, stakeholders and influence, and voice in the room. Each has a support-ops example (illustrative numbers), a quick check and a "use it this week" action. Lessons can be read aloud.
+- **Practice:** On the spot (an executive question, 10 seconds to think, 60 to answer, then a self-score), So what? (turn an ops metric into business impact), Number sense (support-economics sums) and a bank of business questions.
+- **Tools:** one-pager builder (SCQA), meeting prep (one number, one question, speak early), and calculators for cost per contact, capacity, ROI and payback, and retention value.
+- **Me:** streak, module progress, monthly self-assessment on eight business-leader skills, weekly reflection, a business-wins log for appraisals, journal, and backup or restore.
+- Address: `https://sharanuvl1-png.github.io/hey-claude/lead/`. In Chrome on Android tap **⋮ → Add to Home screen → Install**. Everything stays on the phone.
+- Code: `lead/index.html` (app), `lead/content.js` (lessons, drills and prompts), `lead/sw.js` (offline), manifest and icons. The **Nifty 100 swing board** action publishes it with the site.
