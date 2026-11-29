@@ -182,6 +182,11 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;p
 .meaning{background:#F1EDFF;border-radius:18px;padding:12px 14px;font:500 1.02rem/1.45 var(--f-body)}
 .meaning b{font-family:var(--f-display)}
 .ctrls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.syl{border-radius:8px;transition:background .1s}
+.syl.now{background:var(--tomato);color:#fff;box-shadow:0 0 0 3px var(--tomato)}
+.recbox{display:flex;flex-direction:column;gap:8px;background:#FFF0F7;border:3px dashed var(--bubble);border-radius:22px;padding:12px}
+.rechead{margin:0;font:700 1.1rem var(--f-display)}
+.recdot{color:#E8382F;animation:bump 1s infinite;display:inline-block}
 
 /* celebrate + overlay */
 .cele{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding-top:10px}
@@ -332,7 +337,7 @@ function giveSticker(){const left=STICKERS.filter(s=>!S.stickers.includes(s));co
 const stack=[];let gen=0;
 const view=$('#view');
 function setTitle(t){$('#title').textContent=t||"Tiki's Island"}
-function render(){gen++;hush();view.innerHTML='';view.scrollTop=0;const top=stack[stack.length-1];$('#back').hidden=stack.length<=1;$('#homeBtn').hidden=stack.length<=2;
+function render(){gen++;hush();if(typeof songStop==='function'){songStop();songStop=null}view.innerHTML='';view.scrollTop=0;const top=stack[stack.length-1];$('#back').hidden=stack.length<=1;$('#homeBtn').hidden=stack.length<=2;
   const w=E('div','wrap');view.append(w);top(w)}
 function go(fn){stack.push(fn);render()}
 function back(){if(stack.length>1){stack.pop();render()}}
@@ -698,6 +703,7 @@ function cleanPark(w){setTitle('Clean the Park');const litter=sample(P('🥤 cup
 
 /* ---------------- rhymes & slokas ---------------- */
 const RHYMES=[
+ {t:'ABC Song',e:'🔤🎶',lines:['A B C D E F G,','H I J K L M N O P,','Q R S, T U V,','W, X, Y and Z.','Now I know my A B Cs,',"Next time won't you sing with me?"]},
  {t:'Twinkle Twinkle Little Star',e:'⭐🌙',lines:['Twinkle, twinkle, little star,','How I wonder what you are!','Up above the world so high,','Like a diamond in the sky.','Twinkle, twinkle, little star,','How I wonder what you are!']},
  {t:'Baa Baa Black Sheep',e:'🐑🧶',lines:['Baa, baa, black sheep,','Have you any wool?','Yes sir, yes sir,','Three bags full!','One for the master,','And one for the dame,','And one for the little boy','Who lives down the lane.']},
  {t:'Humpty Dumpty',e:'🥚🧱',lines:['Humpty Dumpty sat on a wall,','Humpty Dumpty had a great fall.',"All the king's horses and all the king's men","Couldn't put Humpty together again."]},
@@ -728,21 +734,91 @@ const SLOKAS=[
   meaning:'We think of the bright, divine light of the Sun. May it light up our minds and help us think well.'}
 ];
 const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/'/g,'');
-function songView(w,song,isSloka){setTitle(song.t);const sc=E('div','song');const art=E('div','art',song.e);sc.append(art);if(song.sub)sc.append(E('p','count',song.sub));
-  const deva=isSloka||song.hindi;const lines=song.lines.map((l,i)=>{const b=E('button','line',deva?`<span class="dev">${l[0]}</span><span class="rom">${l[1]}</span>`:l);b.onclick=()=>{stop();hl(i);speakLine(i)};sc.append(b);return b});
-  w.append(sc);let playing=false,echo=false,g0=gen;
-  const ctr=E('div','ctrls'),play=E('button','navbtn','▶ Play'),rep=E('button','navbtn','🗣️ Repeat after me');rep.style.background='var(--mint)';rep.style.fontSize='1.1rem';ctr.append(play,rep);w.append(ctr);
+const TUNES={
+ 'ABC Song':['A:C4 B:C4 C:G4 D:G4 E:A4 F:A4 G,:G4/2','H:F4 I:F4 J:E4 K:E4 L:D4/.5 M:D4/.5 N:D4/.5 O:D4/.5 P,:C4/2','Q:G4 R:G4 S,:F4/2 T:E4 U:E4 V,:D4/2','W,:G4/2 X,:F4/2 Y:E4 and:E4 Z.:D4/2','Now:C4 I:C4 know:G4 my:G4 A:A4 B:A4 Cs,:G4/2','Next:F4 time:F4 won\'t:E4 you:E4 sing:D4 with:D4 me?:C4/2'],
+ 'Twinkle Twinkle Little Star':['Twin-:C4 kle,:C4 twin-:G4 kle,:G4 lit-:A4 tle:A4 star,:G4/2','How:F4 I:F4 won-:E4 der:E4 what:D4 you:D4 are!:C4/2','Up:G4 a-:G4 bove:F4 the:F4 world:E4 so:E4 high,:D4/2','Like:G4 a:G4 dia-:F4 mond:F4 in:E4 the:E4 sky.:D4/2','Twin-:C4 kle,:C4 twin-:G4 kle,:G4 lit-:A4 tle:A4 star,:G4/2','How:F4 I:F4 won-:E4 der:E4 what:D4 you:D4 are!:C4/2'],
+ 'Baa Baa Black Sheep':['Baa,:C4 baa,:C4 black:G4 sheep,:G4','Have:A4/.5 you:A4/.5 a-:A4/.5 ny:A4/.5 wool?:G4/2','Yes:F4 sir,:F4 yes:E4 sir,:E4','Three:D4 bags:D4 full!:C4/2','One:G4 for:G4/.5 the:G4/.5 mas-:F4 ter,:F4','And:E4/.5 one:E4/.5 for:E4/.5 the:E4/.5 dame,:D4/2','And:G4/.5 one:G4/.5 for:G4/.5 the:G4/.5 lit-:F4/.5 tle:F4/.5 boy:F4','Who:E4/.5 lives:E4/.5 down:D4/.5 the:D4/.5 lane.:C4/2'],
+ 'Row Row Row Your Boat':['Row,:C4 row,:C4 row:C4/.75 your:D4/.25 boat,:E4','Gent-:E4/.75 ly:D4/.25 down:E4/.75 the:F4/.25 stream.:G4/2','Mer-:C5/.33 ri-:C5/.33 ly,:C5/.34 mer-:G4/.33 ri-:G4/.33 ly,:G4/.34 mer-:E4/.33 ri-:E4/.33 ly,:E4/.34 mer-:C4/.33 ri-:C4/.33 ly,:C4/.34','Life:G4/.75 is:F4/.25 but:E4/.75 a:D4/.25 dream.:C4/2'],
+ 'Rain Rain Go Away':['Rain,:G4 rain,:E4 go:G4/.5 a-:G4/.5 way,:E4','Come:G4/.5 a-:G4/.5 gain:E4/.5 an-:E4/.5 oth-:G4/.5 er:G4/.5 day,:E4','Lit-:G4/.5 tle:G4/.5 chil-:E4/.5 dren:E4/.5 want:A4/.5 to:A4/.5 play,:G4','Rain,:G4 rain,:E4 go:G4/.5 a-:G4/.5 way.:E4/2']
+};
+const parseTune=l=>l.split(' ').map(t=>{const i=t.lastIndexOf(':'),[n,b]=t.slice(i+1).split('/');return{syl:t.slice(0,i),n,b:b?+b:1}});
+const sylText=s=>s.endsWith('-')?s.slice(0,-1):s+' ';
+const NOTE=n=>{const m=n.match(/^([A-G])(\d)$/);return 440*Math.pow(2,({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+12*(+m[2]+1)-69)/12)};
+function actx(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function pluck(out,t,f,dur,vol=.2){const a=out.context;[[f,'triangle',vol],[f*2,'sine',vol*.25],[f/2,'sine',vol*.35]].forEach(([fr,ty,v])=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=fr;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(v*.5,t+Math.min(.25,dur*.5));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.25);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.3)})}
+function bell(out,t){const a=out.context;[1320,1980,2640].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09/(i+1),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(g);g.connect(out);o.start(t);o.stop(t+2.3)})}
+function drone(out){const a=out.context,lp=a.createBiquadFilter(),g=a.createGain();lp.type='lowpass';lp.frequency.value=700;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.06,a.currentTime+1.5);lp.connect(g);g.connect(out);
+  const os=[130.81,196,261.63,130.81*1.003].map(f=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start();return o});return()=>{try{g.gain.setTargetAtTime(.0001,a.currentTime,.3);os.forEach(o=>o.stop(a.currentTime+1.2))}catch(e){}}}
+function thump(out,t,v=.25){const a=out.context,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(55,t+.15);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g);g.connect(out);o.start(t);o.stop(t+.3)}
+const REC=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tiki-rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('rec');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const run=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('rec',mode),q=fn(t.objectStore('rec'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}));
+  return{get:k=>run('readonly',s=>s.get(k)).catch(()=>null),set:(k,v)=>run('readwrite',s=>s.put(v,k)),del:k=>run('readwrite',s=>s.delete(k))}})();
+let songStop=null;
+function songView(w,song,isSloka){setTitle(song.t);if(songStop)songStop();
+  const tune=TUNES[song.t]?TUNES[song.t].map(parseTune):null,deva=isSloka||song.hindi,g0=gen;
+  const sc=E('div','song'),art=E('div','art',song.e);sc.append(art);if(song.sub)sc.append(E('p','count',song.sub));
+  const sylEls=[];
+  const lines=(tune||song.lines).map((l,i)=>{let html;
+    if(tune){html=l.map((t,k)=>`<span class="syl" data-k="${k}">${sylText(t.syl)}</span>`).join('')}
+    else html=deva?`<span class="dev">${l[0]}</span><span class="rom">${l[1]}</span>`:l;
+    const b=E('button','line',html);b.onclick=()=>{stop();if(tune)singLines([i],false);else{hl(i);speakLine(i)}};sc.append(b);sylEls.push([...b.querySelectorAll('.syl')]);return b});
+  w.append(sc);
+  const ctr=E('div','ctrls'),play=E('button','navbtn',tune?'🎵 Sing':isSloka?'🪔 Chant':'🥁 Chant'),rep=E('button','navbtn',tune?'🗣️ Learn line by line':'🗣️ Repeat after me');
+  rep.style.background='var(--mint)';rep.style.fontSize='1.05rem';ctr.append(play,rep);w.append(ctr);
+  const recBox=E('div','recbox');w.append(recBox);
   if(song.meaning){const m=E('button','meaning',`<b>What it means 💭</b><br>${song.meaning}`);m.style.border='0';m.style.textAlign='left';m.onclick=()=>{stop();say(song.meaning)};w.append(m)}
+  let playing=false,out=null,timers=[],stopDrone=null,beat=null,audio=null;
+  const T=(fn,ms)=>{const id=setTimeout(()=>{if(gen===g0&&playing)fn()},ms);timers.push(id)};
   const hl=i=>lines.forEach((b,k)=>b.classList.toggle('now',k===i));
+  const hs=(i,k)=>sylEls.forEach((row,r)=>row.forEach((s,kk)=>s.classList.toggle('now',r===i&&kk===k)));
+  function bus(){const a=actx();if(!a)return null;const g=a.createGain();g.gain.value=1;g.connect(a.destination);return g}
+  function stop(){playing=false;timers.forEach(clearTimeout);timers=[];hush();if(out){try{out.disconnect()}catch(e){}out=null}if(stopDrone){stopDrone();stopDrone=null}if(beat){clearInterval(beat);beat=null}
+    if(audio){audio.pause();audio=null}hl(-1);hs(-1,-1);art.classList.remove('dance');play.textContent=tune?'🎵 Sing':isSloka?'🪔 Chant':'🥁 Chant'}
+  songStop=stop;
+  const BEAT=.52;
+  function lineDur(l){return l.reduce((a,t)=>a+t.b,0)*BEAT}
+  /* tuned: play melody lines with syllable highlight */
+  function playMelody(i,startIn){const a=out.context,t0=a.currentTime+startIn;let t=t0;tune[i].forEach((n,k)=>{pluck(out,t,NOTE(n.n),n.b*BEAT*.95);const at=(t-a.currentTime)*1000;T(()=>{hl(i);hs(i,k)},at);t+=n.b*BEAT});return t-t0}
+  function singLines(list,learn){stop();playing=true;out=bus();if(!out){say('Sound is not available on this device.');playing=false;return}art.classList.add('dance');play.textContent='⏸ Stop';
+    let k=0;const next=()=>{if(!playing)return;if(k>=list.length){T(list.length>1?finish:stop,600);return}const i=list[k++];
+      if(learn){hl(i);lines[i].scrollIntoView({block:'nearest',behavior:'smooth'});let done=false;const go=()=>{if(done||!playing)return;done=true;T(()=>{say('Now sing!',{rate:1});T(()=>{const d=playMelody(i,.05);T(()=>{hs(-1,-1);T(next,2*BEAT*1000)},d*1000+200)},700)},250)};
+        say(tune[i].map(t=>sylText(t.syl)).join('').replace(/\s+/g,' '),{rate:.85,end:go});T(go,1500+tune[i].length*450)}
+      else{lines[i].scrollIntoView({block:'nearest',behavior:'smooth'});const d=playMelody(i,.05);T(next,d*1000+(list.length>1?BEAT*500:0))}};
+    if(!learn&&list.length>1){const a=out.context;pluck(out,a.currentTime+.05,NOTE('C4'),.3,.12);pluck(out,a.currentTime+.05+BEAT,NOTE('G4'),.3,.12);T(next,BEAT*2000)}else next()}
+  /* untuned: chant with drone (slokas) or drum (rhymes) */
   const textOf=i=>{const l=song.lines[i];if(!deva)return{t:l};if(voiceHi)return{t:l[0].replace(/[।॥]/g,' '),hi:true};return{t:plain(l[1])}};
-  function speakLine(i,end){const {t,hi}=textOf(i);const u=say(t,{hi,rate:isSloka?.75:.85,pitch:isSloka?1:1.15,end});if(!u&&end)setTimeout(end,1800);return u}
-  function stop(){playing=false;hush();play.textContent='▶ Play';art.classList.remove('dance')}
-  function run(i){if(!playing||gen!==g0)return;if(i>=lines.length){stop();hl(-1);addStar();sfx.win();bigParty();if(inAdv())later(()=>celebrate(w,song.t),1800);return}
-    hl(i);lines[i].scrollIntoView({block:'nearest',behavior:'smooth'});let fired=false;const nxt=()=>{if(fired)return;fired=true;if(echo){setTimeout(()=>run(i+1),2600)}else setTimeout(()=>run(i+1),250)};
-    speakLine(i,nxt);const words=textOf(i).t.split(/\s+/).length;setTimeout(nxt,1500+words*700)}
-  play.onclick=()=>{if(playing){stop();return}echo=false;playing=true;play.textContent='⏸ Pause';art.classList.add('dance');run(0)};
-  rep.onclick=()=>{stop();echo=true;playing=true;play.textContent='⏸ Pause';art.classList.add('dance');say(isSloka?'Listen, then say each line with me.':'Listen, then say each line after me!',{end:()=>setTimeout(()=>run(0),300)});setTimeout(()=>{if(playing&&!lines.some(l=>l.classList.contains('now')))run(0)},4000)};
-  if(!voiceHi&&deva)sc.append(E('p','count','Tip: install a Hindi voice in your phone’s text-to-speech settings for better Sanskrit and Hindi pronunciation.'))}
+  function speakLine(i,end){const {t,hi}=textOf(i);const u=say(t,{hi,rate:isSloka?.7:.85,pitch:isSloka?1:1.15,end});if(!u&&end)setTimeout(end,1800);return u}
+  function chant(echo){stop();playing=true;out=bus();art.classList.add('dance');play.textContent='⏸ Stop';
+    if(out){if(isSloka){stopDrone=drone(out);bell(out,out.context.currentTime+.1)}else{let n=0;beat=setInterval(()=>{if(out)thump(out,out.context.currentTime+.01,n++%2?.12:.25)},600)}}
+    const run=i=>{if(!playing)return;if(i>=lines.length){T(finish,800);return}hl(i);lines[i].scrollIntoView({block:'nearest',behavior:'smooth'});
+      if(isSloka&&out&&i>0)bell(out,out.context.currentTime+.02);let fired=false;const nx=()=>{if(fired)return;fired=true;T(()=>run(i+1),echo?2800:isSloka?700:250)};
+      speakLine(i,nx);T(nx,1800+textOf(i).t.split(/\s+/).length*750)};
+    if(echo)say(isSloka?'Listen, then say each line with me.':'Listen, then say each line after me!',{end:()=>T(()=>run(0),300)});T(()=>{if(!lines.some(l=>l.classList.contains('now')))run(0)},echo?4000:isSloka?1600:900)}
+  function finish(){const was=playing;stop();if(!was)return;addStar();sfx.win();bigParty();if(inAdv())later(()=>celebrate(w,song.t),1800)}
+  play.onclick=()=>{if(playing){stop();return}tune?singLines(tune.map((_,i)=>i),false):chant(false)};
+  rep.onclick=()=>{tune?singLines(tune.map((_,i)=>i),true):chant(true)};
+  /* parent recording */
+  const key='rec:'+song.t;
+  async function drawRec(){if(gen!==g0)return;const r=await REC.get(key);recBox.innerHTML='';
+    if(r&&r.blob){recBox.append(E('p','rechead','🎙️ Your recording'));const row=E('div','ctrls');const pl=E('button','btn','▶ Play recording'),again=E('button','btn alt','🔁 Record again');row.append(pl,again);recBox.append(row);
+      const del=E('button','btn alt','🗑️ Delete recording');del.style.minHeight='44px';recBox.append(del);
+      pl.onclick=()=>{if(audio){stop();pl.textContent='▶ Play recording';return}stop();playing=true;audio=new Audio(URL.createObjectURL(r.blob));art.classList.add('dance');pl.textContent='⏸ Stop';
+        const ms=r.ms||30000,n=lines.length;for(let i=0;i<n;i++)T(()=>{hl(i);lines[i].scrollIntoView({block:'nearest',behavior:'smooth'})},ms*i/n);
+        audio.onended=()=>{pl.textContent='▶ Play recording';finish()};audio.play().catch(()=>{stop();pl.textContent='▶ Play recording'})};
+      again.onclick=()=>record();del.onclick=()=>{recBox.innerHTML='';recBox.append(E('p','rechead','Delete this recording? You cannot get it back.'));const r2=E('div','ctrls'),y=E('button','btn danger','Yes, delete'),n=E('button','btn alt','Keep it');r2.append(y,n);recBox.append(r2);
+        y.onclick=async()=>{await REC.del(key).catch(()=>{});drawRec()};n.onclick=drawRec}}
+    else{recBox.append(E('p','rechead','🎙️ Sing it in your own voice'),E('p','count','Mummy or Papa can sing this once. It stays on this phone, and she can play it any time.'));const b=E('button','btn','🔴 Record');recBox.append(b);b.onclick=record}}
+  async function record(){stop();let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){recBox.innerHTML='';recBox.append(E('p','count','The microphone is not available here. Open the installed app on the phone and allow the microphone when asked.'));const ok=E('button','btn alt','OK');ok.onclick=drawRec;recBox.append(ok);return}
+    let mr;try{mr=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());recBox.innerHTML='<p class="count">Recording is not supported on this browser.</p>';return}
+    const chunks=[],t0=Date.now();mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    recBox.innerHTML='';const st=E('p','rechead','<span class="recdot">●</span> Recording… sing now!'),sp=E('button','btn danger','⏹ Stop and save');recBox.append(st,sp);hl(0);
+    const tick=setInterval(()=>{if(gen!==g0){clearInterval(tick);try{mr.stop()}catch(e){}return}st.innerHTML=`<span class="recdot">●</span> Recording… ${Math.round((Date.now()-t0)/1000)}s`},500);
+    mr.onstop=async()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());hl(-1);if(gen!==g0)return;const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      try{await REC.set(key,{blob,ms:Date.now()-t0});sfx.good()}catch(e){recBox.innerHTML='<p class="count">Could not save the recording on this phone.</p>';return}drawRec()};
+    sp.onclick=()=>mr.state!=='inactive'&&mr.stop();mr.start()}
+  drawRec();
+  if(deva&&!voiceHi)w.append(E('p','count','Tip: for better Sanskrit and Hindi pronunciation, install a Hindi voice in your phone’s text-to-speech settings.'))}
 function songList(w,title,list,isSloka){setTitle(title);const g=E('div','grid');const cols=['--sun','--bubble','--mint','--peach','--ocean','--grape','--leaf','--tomato'];
   list.forEach((s,i)=>{const b=E('button','tile',`<span class="emo">${s.e}</span>${s.t}${s.sub?`<small>${s.sub}</small>`:''}`);b.style.setProperty('--c',`var(${cols[i%cols.length]})`);b.onclick=()=>{sfx.pop();go(x=>songView(x,s,isSloka))};g.append(b)});
   w.append(g);say(isSloka?'Pick a prayer to learn.':'Pick a rhyme to sing!')}
@@ -935,7 +1011,7 @@ function Grownups(w){setTitle('For grown-ups');const p=E('div','panel');
   <li><b>Little Learner (Nursery 2026-27 syllabus):</b> pre-writing strokes, A–Z with pictures and tracing, sentences, family words, numbers 1–20 (trace, count, match, circle, sequence), big/small, tall/short, more/less, heavy/light, full/empty, same/different, 4 shapes, 9 colours, myself and body parts, home and school, seasons, transport, fruits, vegetables, wild and domestic animals, healthy food, hygiene, road safety, greenery, dustbins, kindness to animals, magic words, living and non-living.</li>
   <li><b>Big Explorer (age 5):</b> small letters a–z, big/small letter matching, first sounds, 3-letter words, missing letters, numbers to 50, before/after, bigger/smaller, adding and taking away to 10, patterns, odd one out, opposites, community helpers, 8 shapes, 11 colours, road/rail/water/air.</li>
   <li><b>Learns on her own:</b> Today's Adventure (a new 5-step path each day), "watch me" demos before tracing, glowing hints after two wrong tries, drag-and-drop sorting, tap-to-explore letter and number boards, and a colour-mixing lab.</li>
-  <li><b>Rhymes & Prayers:</b> 9 rhymes (including one Hindi) and 8 slokas with Devanagari, transliteration, meaning and "repeat after me" mode.</li></ul>
+  <li><b>Rhymes & Prayers:</b> 10 rhymes (5 with real tunes and word-by-word karaoke, including the ABC song) and 8 slokas chanted with a tanpura drone, with Devanagari, transliteration and meaning. You can record yourself singing any of them; recordings stay on this phone.</li></ul>
   <p>No ads, no links out, no purchases. Progress stays on this phone only.</p>
   <h2>Progress</h2><p>⭐ ${S.stars} stars · ${S.stickers.length} of ${STICKERS.length} stickers</p><div id="resetBox"><button class="btn danger" id="reset">Reset stars and stickers</button></div>`;
   w.append(p);
