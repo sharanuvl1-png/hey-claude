@@ -115,6 +115,9 @@ jobs:
       - name: Keep the old /travel/ link working (Ghumakkad moved to its own repo)
         run: cp -r travel site/travel
 
+      - name: Speak Up practice app at /speak/
+        run: cp -r speak site/speak
+
       - name: Add Tiki's Learning Island (kids app) at /kids/
         run: cp -r kids site/kids
 
