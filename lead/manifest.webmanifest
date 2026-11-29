@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Leader Lab: grow as a business leader",
+  "short_name": "Leader Lab",
+  "description": "Daily lessons, drills and tools to grow from people leader to business leader in support operations.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2a52",
+  "theme_color": "#0f2a52",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

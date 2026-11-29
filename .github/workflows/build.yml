@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - "lead/**"
       - "tools/**"
       - "kids/**"
       - ".github/workflows/chart.yml"
@@ -14,6 +15,7 @@ on:
   # Pull requests get the tests and the APKs (as a workflow artifact) but no release.
   pull_request:
     paths-ignore:
+      - "lead/**"
       - "tools/**"
       - "kids/**"
   workflow_dispatch:
