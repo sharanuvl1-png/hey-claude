@@ -1,10 +1,9 @@
 {
-  "id": "./",
   "name": "Sharan Swing Trading",
   "short_name": "Sharan Swing",
   "description": "Swing-trade verdicts, levels and charts for Nifty 100 and the Midcap top 20. Analysis only.",
-  "start_url": "./index.html",
-  "scope": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#070b16",
