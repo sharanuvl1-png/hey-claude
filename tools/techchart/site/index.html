@@ -1084,6 +1084,12 @@ function drawHeat(st) {
     el("span", { class: "k", text: `${r.n} stock${r.n > 1 ? "s" : ""} · ${r.buy} buy` }))));
 }
 
+// A long results table: the newest 30 rows, the rest folded underneath so nothing is ever dropped.
+function trTable(hs, rows, show = 30) {
+  const tbl = rs => el("div", { class: "tablewrap" }, el("table", { class: "tr-table" }, el("thead", {}, el("tr", {}, ...hs.map(h => el("th", { text: h })))), el("tbody", {}, ...rs)));
+  return rows.length <= show ? tbl(rows) : el("div", {}, tbl(rows.slice(0, show)),
+    el("details", {}, el("summary", { class: "hint", style: "cursor:pointer;margin-top:8px", text: `Show the ${rows.length - show} older ones` }), tbl(rows.slice(show))));
+}
 function drawTrack() {
   const box = document.getElementById("trackSec"), t = DATA.track_record;
   box.hidden = state.tab !== "track";
@@ -1109,8 +1115,8 @@ function drawTrack() {
   box.replaceChildren(head,
     el("p", { class: "note", text: "How your rules' calls actually did. A call counts when a stock's verdict changes (so 10 days of the same Buy now is one call). Returns are from the close on the call day to the close 5, 10 and 20 trading days later, next to the Nifty 50 over the same days. \"T1 first / stop first\" uses closing prices only. Nothing is estimated: results appear only once the days have passed." + (anyDone ? "" : ` The first 5-day results show up around ${fdate(first)}.`) }),
     el("div", { class: "panel" }, el("div", { class: "lbl", text: "By verdict" }), el("div", { class: "tablewrap" }, table)),
-    el("div", { class: "panel" }, el("div", { class: "lbl", text: "Recent Buy now calls" }),
-      recent.length ? el("div", { class: "tablewrap" }, el("table", { class: "tr-table" }, el("thead", {}, el("tr", {}, ...["Stock", "Called", "Price then", "Now", "Since", "Result"].map(h => el("th", { text: h })))), el("tbody", {}, ...recent)))
+    el("div", { class: "panel" }, el("div", { class: "lbl", text: `Every Buy now call since ${fdate(t.since)} (${recent.length}), newest first` }),
+      recent.length ? trTable(["Stock", "Called", "Price then", "Now", "Since", "Result"], recent)
         : el("div", { class: "hint", text: "No Buy now calls recorded yet." })));
 }
 
@@ -1166,8 +1172,8 @@ function srTrack() {
   wrap.append(
     el("p", { class: "note", text: "Is the support & resistance rule working? A signal counts when a stock's S/R signal changes (so a week of the same \"Buy at support\" is one signal). Returns run from the close on the signal day to the close 5, 10 and 20 trading days later, next to the Nifty 50 over the same days. For Breakout and Buy at support you want the returns positive and above the Nifty; for Near resistance the rule works when returns are weak or negative. \"Target first / stop first\" uses closing prices: did the price reach the resistance target before closing at or below the support stop. Results appear only once the days have passed; nothing is estimated." + (anyDone ? "" : ` The first 5-day results show up around ${fdate(first)}.`) }),
     el("div", { class: "tablewrap" }, table),
-    el("div", { class: "lbl", style: "margin-top:6px", text: "Recent Breakout and Buy at support signals" }),
-    recent.length ? el("div", { class: "tablewrap" }, el("table", { class: "tr-table" }, el("thead", {}, el("tr", {}, ...["Stock", "Signal", "Date", "Price then", "Now", "Since", "Result"].map(h => el("th", { text: h })))), el("tbody", {}, ...recent)))
+    el("div", { class: "lbl", style: "margin-top:6px", text: `Every Breakout and Buy at support signal (${recent.length}), newest first` }),
+    recent.length ? trTable(["Stock", "Signal", "Date", "Price then", "Now", "Since", "Result"], recent)
       : el("div", { class: "hint", text: "None recorded yet." }));
   return wrap;
 }
