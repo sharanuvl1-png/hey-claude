@@ -149,7 +149,7 @@ def track_record(h, prices, nifty):
         row["outcomes"] = None if not outs else {k: outs.count(k) for k in ("target", "stopped", "neither")}
         summary["by_verdict"][v] = row
     for d, sym, c in sorted(calls, key=lambda x: x[0], reverse=True):
-        if c["v"] == "BUY NOW" and len(summary["recent"]) < 40:
+        if c["v"] == "BUY NOW" and len(summary["recent"]) < 2000:
             s = series.get(sym)
             now = s["closes"][-1] if s else None
             summary["recent"].append({"date": d, "symbol": sym, "group": c["g"], "close": c["c"], "stop": c["sl"], "t1": c["t1"],
@@ -284,7 +284,7 @@ def sr_track_record(h, prices, nifty):
         row["outcomes"] = None if not outs else {o: outs.count(o) for o in ("target", "stopped", "neither")}
         summary["by_signal"][k] = row
     for d, sym, c in sorted(calls, key=lambda x: x[0], reverse=True):
-        if c["k"] in ("buy", "bo") and len(summary["recent"]) < 40:
+        if c["k"] in ("buy", "bo") and len(summary["recent"]) < 2000:
             s = series.get(sym)
             now = s["closes"][-1] if s else None
             summary["recent"].append({"date": d, "symbol": sym, "signal": c["k"], "group": c["g"], "close": c["c"],
