@@ -2,11 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-// The installed app's scope is index.html only, so links to /kids/, /speak/ and /lead/ open in their own apps
-// instead of inside this one. Show this page as index.html so it stays inside that scope.
-if (location.pathname.endsWith("/")) history.replaceState(null, "", "index.html" + location.search + location.hash);
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#070b16">
