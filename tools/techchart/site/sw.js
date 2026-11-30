@@ -1,7 +1,7 @@
 // Swing Board offline support. The page and data.json always try the network first, so you see the
 // newest scan when online; the last copy is shown only when there is no connection.
 // Charts and reports are cached as you open them.
-const CACHE = "swing-board-v20";
+const CACHE = "swing-board-v21";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "vendor/lightweight-charts.standalone.production.js"];
 
 self.addEventListener("install", e => {
@@ -18,6 +18,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;  // fonts etc. go straight to the network
+  // The other apps on this site (kids, speak, lead, travel) look after themselves.
+  if (/\/(kids|speak|lead|travel)\//.test(url.pathname)) return;
   const fresh = req.mode === "navigate" || url.pathname.endsWith("/data.json") || url.pathname.endsWith(".html");
   if (fresh) {
     e.respondWith(fetch(req).then(res => {
