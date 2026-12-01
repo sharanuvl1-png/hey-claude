@@ -1,9 +1,69 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "alerts": [
   {
-   "id": "news:ICICIBANK:c457eabaf8",
-   "title": "News: ICICI Bank",
+   "id": "buyzone:KOTAKBANK:2026-12-01",
+   "title": "Kotak Mahindra Bank is in the buy zone",
+   "text": "Kotak Mahindra Bank moved from buy on dip to buy now at ₹519.7."
+  },
+  {
+   "id": "target:BSE:2026-12-01",
+   "title": "BSE reached its target",
+   "text": "BSE closed at ₹4,080.0, at or above the target of ₹4,049.8."
+  },
+  {
+   "id": "buyzone:BSE:2026-12-01",
+   "title": "BSE is in the buy zone",
+   "text": "BSE moved from buy on dip to buy now at ₹4,080.0."
+  },
+  {
+   "id": "buyzone:BAJFINANCE:2026-12-01",
+   "title": "Bajaj Finance is in the buy zone",
+   "text": "Bajaj Finance moved from buy on dip to buy now at ₹1,086.0."
+  },
+  {
+   "id": "buyzone:HDFCBANK:2026-12-01",
+   "title": "HDFC Bank is in the buy zone",
+   "text": "HDFC Bank moved from buy on dip to buy now at ₹868.0."
+  },
+  {
+   "id": "buyzone:LT:2026-12-01",
+   "title": "Larsen & Toubro is in the buy zone",
+   "text": "Larsen & Toubro moved from buy on dip to buy now at ₹4,132.4."
+  },
+  {
+   "id": "buyzone:HEROMOTOCO:2026-12-01",
+   "title": "Hero MotoCorp is in the buy zone",
+   "text": "Hero MotoCorp moved from buy on dip to buy now at ₹5,450.0."
+  },
+  {
+   "id": "buyzone:MARICO:2026-12-01",
+   "title": "Marico is in the buy zone",
+   "text": "Marico moved from buy on dip to buy now at ₹942.7."
+  },
+  {
+   "id": "buyzone:MCX:2026-12-01",
+   "title": "Multi Commodity Exchange of India is in the buy zone",
+   "text": "Multi Commodity Exchange of India moved from buy on dip to buy now at ₹3,990.0."
+  },
+  {
+   "id": "target:GLAND:2026-12-01",
+   "title": "Gland Pharma reached its target",
+   "text": "Gland Pharma closed at ₹3,506.8, at or above the target of ₹3,413.4."
+  },
+  {
+   "id": "buyzone:GLAND:2026-12-01",
+   "title": "Gland Pharma is in the buy zone",
+   "text": "Gland Pharma moved from buy on dip to buy now at ₹3,506.8."
+  },
+  {
+   "id": "target:ACUTAAS:2026-12-01",
+   "title": "Acutaas Chemicals reached its target",
+   "text": "Acutaas Chemicals closed at ₹4,115.0, at or above the target of ₹4,075.9."
+  },
+  {
+   "id": "news:HDFCBANK:c457eabaf8",
+   "title": "News: HDFC Bank",
    "text": "Asian Equities Traded in the US as American Depositary Receipts Rise in Monday Trading"
   }
  ]
