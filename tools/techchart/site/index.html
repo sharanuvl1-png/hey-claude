@@ -121,6 +121,15 @@ details.fold > .fold-b { padding: 0 14px 12px; display: grid; gap: 8px }
 .setup .r1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
 .setup .s { font: 700 18px var(--display); letter-spacing: -0.02em } .setup .px { font: 700 14px var(--mono) }
 .setup .pl { display: flex; flex-wrap: wrap; gap: 5px } .setup .pl span { font: 700 11px var(--mono); padding: 2px 8px; border-radius: 999px; background: rgba(7, 11, 22, .5); border: 1px solid var(--line2) }
+.t5-risk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px }
+.t5-risk input { width: 92px; font: 700 14px var(--mono); padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink) }
+.t5-sit { border-radius: 16px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--wait) 45%, transparent); background: color-mix(in srgb, var(--wait) 10%, var(--surface)); display: grid; gap: 4px }
+.t5-sit b { font: 700 16px var(--display) }
+.t5 { cursor: default } .t5 .rank { font: 800 12px var(--mono); color: var(--muted); margin-right: 6px }
+.t5 .ok { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; font-size: 12.5px } .t5 .ok li { display: flex; gap: 6px; align-items: baseline }
+.t5 .ok .y { color: var(--up); font-weight: 800 } .t5 .ok .n { color: var(--down); font-weight: 800 }
+.t5 .plan { font: 600 13px/1.4 var(--body, inherit); padding: 8px 10px; border-radius: 10px; background: rgba(7, 11, 22, .45); border: 1px solid var(--line2) }
+.t5 .go { justify-self: start; font: 700 12.5px inherit; color: var(--brand2); background: none; border: 0; padding: 0; cursor: pointer }
 .mtiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px }
 .mtile { text-align: left; font: inherit; color: var(--ink); cursor: pointer; border-radius: 16px; padding: 12px; display: grid; gap: 3px; align-content: start;
   border: 1px solid color-mix(in srgb, var(--tc) 40%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 16%, transparent), transparent 75%), var(--surface) }
@@ -1661,30 +1670,68 @@ function globalBlock() {
   return out;
 }
 
+// Today's top 5: every Buy now or "both rules agree" stock, put through four plain checks and ranked.
+// Only a stock that passes all four is labelled Buy; on weak-market days the card says to sit out.
+// Share count comes from the loss the user is willing to take per trade (saved on this phone).
+function top5(pool, m) {
+  const r20 = x => ret(x, 20), bySec = {};
+  for (const x of pool) { const v = r20(x); if (x.sector && v != null) (bySec[x.sector] = bySec[x.sector] || []).push(v); }
+  const secs = Object.entries(bySec).filter(([, v]) => v.length >= 2).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]).sort((a, b) => b[1] - a[1]);
+  const secRank = new Map(secs.map(([k, v], i) => [k, { i, v }])), half = Math.ceil(secs.length / 2);
+  const mk = m ? m.k : null, sizeF = m ? { half: 0.5, reduced: 0.75, normal: 1 }[m.size] || 1 : 1;
+  const rows = pool.filter(x => x.levels && x.levels.support && x.targets && x.stop != null && x.close > x.stop).map(x => {
+    const a = agree(x); if (!(x.verdict === "BUY NOW" || (a && a.k === "yes"))) return null;
+    const risk = x.close - x.stop, rr = (x.targets[0] - x.close) / risk, sr = secRank.get(x.sector);
+    const checks = [
+      [mk === "up" || mk === "sideways", mk === "up" ? "Market trending up" : mk === "sideways" ? "Market sideways: OK with smaller size" : mk === "weak" ? "Market weak" : "Market mood unknown"],
+      [!!sr && sr.i < half && sr.v > 0, sr ? `${x.sector} ${sr.i < half && sr.v > 0 ? "is" : "is not"} a strong sector (${sr.v >= 0 ? "+" : "−"}${Math.abs(sr.v).toFixed(1)}% in a month, #${sr.i + 1} of ${secs.length})` : "Sector strength unknown"],
+      [!!a && a.k === "yes", a && a.k === "yes" ? `Good entry: ${SRS[a.g.k].label.toLowerCase()}` : "Entry not ideal: the support/breakout rule doesn't agree"],
+      [rr >= 2, `Reward is ${fx(Math.max(rr, 0), 1)}× the risk to target 1${rr >= 2 ? "" : " (want 2× or more)"}`]];
+    return { x, a, rr, risk, checks, pass: checks.filter(c => c[0]).length };
+  }).filter(Boolean).sort((p, q) => q.pass - p.pass || q.x.confidence - p.x.confidence || q.rr - p.rr || q.x.score - p.x.score);
+  const riskAmt = Math.max(100, +store.get("riskAmt", 1000) || 1000);
+  const full = rows.filter(o => o.pass === 4), list = rows.filter(o => o.pass >= 3).slice(0, 5), sitOut = mk === "weak" || !full.length;
+  const t = DATA.track_record, tr = t && t.by_verdict && t.by_verdict["BUY NOW"], d = tr && (tr["10"] || tr["5"]);
+  const card = (o, i) => {
+    const x = o.x, buy = o.pass === 4 && mk !== "weak", qty = Math.floor(riskAmt * sizeF / o.risk);
+    const plan = qty > 0 ? `Buy ${qty} share${qty > 1 ? "s" : ""} near ${inr(x.close)} (≈ ${inr(qty * x.close, 0)}). Stop loss ${inr(x.stop)}: if hit, you lose about ${inr(qty * o.risk, 0)}. Target 1 ${inr(x.targets[0])}: about +${inr(qty * (x.targets[0] - x.close), 0)}.`
+      : `The stop loss is ${inr(o.risk)} below the price, more than your ${inr(riskAmt * sizeF, 0)} limit for even 1 share. Skip it or raise the limit.`;
+    return el("div", { class: "setup t5", style: `--vc:${buy ? "var(--up)" : o.pass === 3 ? "var(--wait)" : "var(--muted)"}` },
+      el("div", { class: "r1" }, el("span", {}, el("span", { class: "rank", text: `#${i + 1}` }), el("span", { class: "s", text: x.symbol })), el("span", { class: "px" }, inr(x.close), " ", el("span", { class: "chg " + dir(x.change_pct), text: pct(x.change_pct) }))),
+      el("div", { class: "r1" }, el("span", { class: "sig", style: `--sc:${buy ? "var(--up)" : "var(--wait)"}`, text: buy ? "✅ Buy: passes all 4" : `${o.pass} of 4: wait` }), el("span", { class: "hint", style: "font-size:12px", text: `confidence ${x.confidence}/10` })),
+      el("ul", { class: "ok" }, ...o.checks.map(([ok, txt]) => el("li", {}, el("span", { class: ok ? "y" : "n", text: ok ? "✓" : "✗" }), el("span", { text: txt })))),
+      buy ? el("div", { class: "plan", text: plan }) : null,
+      el("button", { class: "go", text: "Chart and full plan →", onclick: () => open(x.symbol) }));
+  };
+  const inp = el("input", { type: "number", inputmode: "numeric", min: "100", step: "100", value: String(riskAmt), "aria-label": "Most you'll lose on one trade, in rupees" });
+  inp.addEventListener("change", () => { const v = Math.round(+inp.value); if (v >= 100) { store.set("riskAmt", v); drawHome(); } });
+  const out = [el("div", { class: "t5-risk" }, el("span", { text: "Most I'll lose on one trade: ₹" }), inp,
+    sizeF < 1 ? el("span", { class: "hint", text: `share counts use ${sizeF === 0.5 ? "half" : "¾"} of it today (${m.title.toLowerCase()})` }) : null)];
+  if (sitOut) out.push(el("div", { class: "t5-sit" }, el("b", { text: "🪑 Sit out today" }),
+    el("span", { class: "hint", style: "color:var(--ink)", text: mk === "weak" ? "The market is weak, so breakouts fail more often. Not buying is the decision today." : rows.length ? (list.length ? "No stock passes all 4 checks today. Not buying is a valid decision; the closest ones are below." : "No stock passes even 3 of the 4 checks today. Not buying is a valid decision.") : "No Buy now setups today. Not buying is a valid decision." })));
+  if (list.length) out.push(el("div", { class: "setups" }, ...list.map(card)));
+  out.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: (d ? `Past Buy now calls: ${d.win}% were up after ${tr["10"] ? 10 : 5} days (avg ${d.avg > 0 ? "+" : ""}${d.avg}%, ${d.n} calls). ` : "") +
+    `Ranked by checks passed, then confidence, then reward to risk. Prices from the ${fdate(DATA.stocks[0] ? DATA.stocks[0].date : "")} close, can be delayed. Signals, not advice: the decision is yours.` }));
+  return { out, full: full.length, sitOut, n: rows.length };
+}
+
 function drawHome() {
   const box = document.getElementById("homeSec");
   box.hidden = state.tab !== "home";
   if (box.hidden) return;
   const seen = new Set(), pool = all().concat(sec("sr_midcap_more")).filter(x => !seen.has(x.symbol) && seen.add(x.symbol));
-  const best = pool.map(x => ({ x, a: agree(x) })).filter(o => o.a && o.a.k === "yes")
-    .sort((p, q) => (q.x.verdict === "BUY NOW") - (p.x.verdict === "BUY NOW") || q.x.confidence - p.x.confidence || q.x.score - p.x.score);
   const m = mood(), sgn = v => `${v >= 0 ? "+" : "−"}${inr(Math.abs(v), 0)}`;
   const head = (id, ic, c, title, hint) => el("div", { class: "hx-h", id, style: `--hc:${c}` }, el("span", { class: "ic", "aria-hidden": "true", text: ic }), el("h2", { text: title }), hint ? el("span", { class: "hint", text: hint }) : null);
   const S = [];
+  // 0. Today's top 5: the decision first.
+  const T5 = top5(pool, m);
+  S.push(["Top 5", "var(--up)", "hx-top5", [head("hx-top5", "🏆", "var(--up)", "Today's top 5", T5.sitOut ? "sit out today" : `${T5.full} pass${T5.full === 1 ? "es" : ""} all 4 checks`), ...T5.out,
+    el("button", { class: "pf-btn", style: "justify-self:start", text: "See all picks →", onclick: () => goTab("n100") })]]);
   // 1. Market today
   const mk = [head("hx-mkt", "📊", "var(--brand2)", "Market today", "")];
   if (m) mk.push(moodHero(m));
   mk.push(...globalBlock());
   S.push(["Market", "var(--brand2)", "hx-mkt", mk]);
-  // 2. Best setups
-  const setup = x => el("button", { class: "setup", style: vstyle(x), onclick: () => open(x.symbol) },
-    el("div", { class: "r1" }, el("span", { class: "s", text: x.symbol }), el("span", { class: "px" }, inr(x.close), " ", el("span", { class: "chg " + dir(x.change_pct), text: pct(x.change_pct) }))),
-    el("div", { class: "r1" }, el("span", { class: "sig", style: `--sc:${V[x.verdict].c}`, text: V[x.verdict].label }), el("span", { class: "hint", style: "font-size:12px", text: `confidence ${x.confidence}/10` })),
-    el("div", { class: "pl" }, el("span", { style: "color:var(--dip)", text: `Entry ${fx(x.entry[0], 0)}–${fx(x.entry[1], 0)}` }), el("span", { style: "color:var(--down)", text: `Stop ${fx(x.stop, 1)}` }), el("span", { style: "color:var(--up)", text: `T1 ${fx(x.targets[0], 1)}` })));
-  S.push(["Setups", "var(--up)", "hx-set", [head("hx-set", "🎯", "var(--up)", "Best setups", best.length ? `${best.length} where both rules say buy` : ""),
-    best.length ? el("div", { class: "setups" }, ...best.slice(0, 4).map(o => setup(o.x))) : el("div", { class: "panel" }, el("p", { class: "hint", style: "margin:0", text: "No stock has both rules agreeing on a buy right now. Waiting is a valid answer." })),
-    m && m.size !== "normal" ? el("p", { class: "hint", style: "margin:0;color:var(--wait)", text: `${m.title}: use ${m.sizeTxt}.` }) : null,
-    el("button", { class: "pf-btn", style: "justify-self:start", text: `See all picks →`, onclick: () => goTab("n100") })]]);
   // 3. My money: holdings, paper trades and the Buy now record as three tiles.
   const tiles = [], look = [], p = pfLoad();
   const mt = (ic, l, v, cls, sub, c, tab) => el("button", { class: "mtile", style: `--tc:${c}`, onclick: () => goTab(tab) }, el("span", { class: "ic", "aria-hidden": "true", text: ic }), el("span", { class: "lbl", text: l }), el("b", { class: cls, text: v }), el("small", { text: sub }), el("span", { class: "go", text: "Open →" }));
