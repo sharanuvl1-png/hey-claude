@@ -10,7 +10,8 @@ history.json). Nothing here places, changes or cancels an order.
     scan only). At most 3 a day.
   * Holdings and watched stocks: broke below support, hit the stop, reached target 1, entered the Buy on
     dip entry zone, turned Buy now, results due within 3 days.
-  * Morning digest (the pre-open scan): market mood, VIX, overnight markets, holdings at risk, top setups.
+  * Morning digest (a scan before 9:45 AM): today's top 5 (the app's five checks, Nifty 100) or "sit out today",
+    then market mood, VIX, overnight markets and holdings at risk.
   * Quiet hours: nothing is built between 9 PM and 7 AM IST, so it goes out with the next scan instead.
 """
 import datetime as dt
@@ -62,6 +63,40 @@ def _inr(v):
     return f"₹{v:,.2f}"
 
 
+def top5(board, context, results, today):
+    """Same five checks as the app's "Today's top 5" card, on the Nifty 100: market not weak, sector in the
+    top half by 1-month return, both rules say buy, reward to target 1 at least 2x the risk, and no results
+    in the next 7 days. Returns (rows passing all five, best first; mood)."""
+    mood = ((context or {}).get("regime") or {}).get("mood")
+    every = [r for g in ("n100", "mid", "small") for r in board.get(g, [])]
+
+    def r20(r):
+        c = r.get("closes") or []
+        return 100 * (r["close"] / c[-21] - 1) if len(c) > 21 and c[-21] else None
+    by = {}
+    for r in every:
+        v = r20(r)
+        if r.get("sector") and v is not None:
+            by.setdefault(r["sector"], []).append(v)
+    secs = sorted(((sum(v) / len(v), k) for k, v in by.items() if len(v) >= 2), reverse=True)
+    strong = {k for i, (v, k) in enumerate(secs) if i < (len(secs) + 1) // 2 and v > 0}
+    out = []
+    for r in board.get("n100", []):
+        try:
+            sig = hi.sr_signal(r)[0] if (r.get("levels") or {}).get("support") else None
+        except Exception:
+            sig = None
+        if r["verdict"] not in ("BUY NOW", "BUY ON DIP") or sig not in ("buy", "bo") or r["close"] <= r["stop"]:
+            continue
+        rr = (r["targets"][0] - r["close"]) / (r["close"] - r["stop"])
+        rd = results.get(r["symbol"]) or r.get("results_date")
+        soon = bool(rd) and 0 <= (dt.date.fromisoformat(rd) - today).days <= 7
+        if mood in ("up", "sideways") and r.get("sector") in strong and rr >= 2 and not soon:
+            out.append((r, rr))
+    out.sort(key=lambda t: (-t[0]["confidence"], -t[1], -t[0].get("score", 0)))
+    return [t[0] for t in out[:5]], mood
+
+
 def build(h, now, board, held, watch, context, results):
     """board: {group: [rows]} for n100 / mid / small / pf / watch. Returns the alerts that are new."""
     if quiet(now):
@@ -69,7 +104,7 @@ def build(h, now, board, held, watch, context, results):
         return []
     today = now.date().isoformat()
     after_close = now.hour * 60 + now.minute >= 15 * 60 + 30 or now.weekday() >= 5
-    pre_open = now.weekday() < 5 and now.hour * 60 + now.minute < 9 * 60 + 15
+    pre_open = now.weekday() < 5 and now.hour * 60 + now.minute < 9 * 60 + 45
     reg = (context or {}).get("regime") or {}
     vix = (context or {}).get("vix") or {}
     mood_ok = reg.get("mood") == "up" and vix.get("level") != "high"
@@ -152,10 +187,12 @@ def build(h, now, board, held, watch, context, results):
             bits.append("Overnight " + ", ".join(f"{g['name']} {g['chg_pct']:+.1f}%" for g in glob))
         risk = [s for s in sorted(held) if s in by_sym and ((by_sym[s].get("levels") or {}).get("support") or [0])[0] > by_sym[s]["close"]]
         bits.append(f"Holdings below support: {', '.join(risk[:6])}" if risk else "No holding below support")
-        top = [r for g in ("n100", "mid", "small") for r in board.get(g, []) if r["verdict"] == "BUY NOW" and sr(r) in ("buy", "bo")]
-        top.sort(key=lambda r: -r["confidence"])
-        bits.append("Top setups: " + (", ".join(r["symbol"] for r in top[:3]) if top else "none where both rules agree"))
-        add(f"digest:{today}", "Good morning: today's swing board", ". ".join(bits) + ".")
+        picks, m = top5(board, context, results, now.date())
+        if m == "weak" or not picks:
+            lead = "Sit out today: " + ("the market is weak" if m == "weak" else "no Nifty 100 stock passes all 5 checks")
+        else:
+            lead = "Today's top " + str(len(picks)) + ": " + ", ".join(f"{r['symbol']} {_inr(r['close'])} (stop {_inr(r['stop'])})" for r in picks)
+        add(f"digest:{today}", "Good morning: today's top 5", lead + ". " + ". ".join(bits) + ". Signals, not advice: the decision is yours.")
 
     # Daily caps: at most 3 Buy now and 3 breakout pushes a day.
     day = h.setdefault("alert_days", {})
