@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reel</title>
+<meta name="theme-color" content="#0f0e0c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff4b2b'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230f0e0c'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%230f0e0c'/%3E%3Ccircle cx='16' cy='25' r='3' fill='%230f0e0c'/%3E%3Ccircle cx='7' cy='16' r='3' fill='%230f0e0c'/%3E%3Ccircle cx='25' cy='16' r='3' fill='%230f0e0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f0e0c; --ink2:#161411; --ink3:#1e1b17; --ink4:#28241f; --line:#302b25; --line2:#3d372f;
+  --paper:#f2eadc; --paper2:#cfc5b4; --muted:#8f8577; --dim:#5f574c;
+  --red:#ff4b2b; --red2:#ff7a4d; --amber:#ffb547; --green:#9bd98a; --blue:#8fb8ff;
+  --serif:"Instrument Serif", Georgia, serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --sans:"Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:15px;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:
+  radial-gradient(1200px 600px at 85% -10%, rgba(255,75,43,.13), transparent 60%),
+  radial-gradient(900px 500px at -10% 30%, rgba(255,181,71,.06), transparent 60%), var(--ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--red);color:var(--ink)}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* ---------- top bar */
+.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(15,14,12,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper)}
+.brand svg{width:30px;height:30px}
+.brand .spin{transform-origin:50% 50%}
+body.rolling .brand .spin{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;letter-spacing:-.5px;line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:6px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding:4px 9px;border:1px solid var(--line2);border-radius:99px;color:var(--paper2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+.chip.warn{border-color:rgba(255,181,71,.45);color:var(--amber)} .chip.warn i{background:var(--amber)}
+.chip.bad{border-color:rgba(255,75,43,.5);color:var(--red2)} .chip.bad i{background:var(--red)}
+.top .sp{flex:1}
+.ghost{background:none;border:1px solid var(--line2);border-radius:10px;padding:8px 13px;color:var(--paper2);display:inline-flex;gap:8px;align-items:center;font-size:13px;transition:.15s}
+.ghost:hover{border-color:var(--paper2);color:var(--paper)}
+.ghost svg{width:15px;height:15px}
+
+/* ---------- hero */
+.hero{padding:54px 0 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,92px);line-height:.92;letter-spacing:-2px;margin:0}
+.hero h1 em{color:var(--red);font-style:italic}
+.hero p{color:var(--muted);max-width:380px;margin:0 0 8px;line-height:1.55}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--paper2)}
+
+/* ---------- deck */
+.deck{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.deck>*,.mode button>div,.pv>div{min-width:0}
+.card{background:linear-gradient(180deg,var(--ink2),#12100e);border:1px solid var(--line);border-radius:var(--r);position:relative}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 18px 0}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--red);font-weight:500}
+.tabs{display:flex;gap:2px;background:var(--ink);border:1px solid var(--line);border-radius:11px;padding:3px}
+.tabs button{border:0;background:none;padding:7px 13px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:600}
+.tabs button.on{background:var(--ink4);color:var(--paper)}
+.pane{display:none;padding:16px 18px 18px}
+.pane.on{display:block}
+
+.urlrow{display:flex;align-items:center;gap:10px;background:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:6px 6px 6px 14px;transition:.2s}
+.urlrow:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,75,43,.12)}
+.urlrow svg{width:18px;height:18px;color:var(--muted);flex:none}
+.urlrow input{flex:1;min-width:0;border:0;background:none;outline:none;font-family:var(--mono);font-size:14px;padding:10px 0}
+.urlrow input::placeholder{color:var(--dim)}
+.btn{border:1px solid var(--line2);background:var(--ink3);border-radius:9px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--paper);display:inline-flex;align-items:center;gap:7px;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--ink4);border-color:var(--paper2)}
+.btn svg{width:14px;height:14px}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.danger:hover{border-color:var(--red);color:var(--red2)}
+textarea.batch{width:100%;min-height:190px;resize:vertical;background:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:14px;font-family:var(--mono);font-size:13px;line-height:1.7;outline:none;
+  background-image:repeating-linear-gradient(transparent 0 21.1px, rgba(255,255,255,.03) 21.1px 22.1px);background-attachment:local;background-position:0 14px}
+textarea.batch:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,75,43,.12)}
+.batchbar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.batchbar .meta{font-family:var(--mono);font-size:12px;color:var(--muted);flex:1}
+.batchbar .meta b{color:var(--paper)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:220px;border:1.5px dashed var(--line2);border-radius:12px;color:var(--muted);text-align:center;cursor:pointer;transition:.2s;padding:20px}
+.drop:hover{border-color:var(--red);color:var(--paper)}
+.drop svg{width:34px;height:34px;color:var(--red)}
+.drop small{font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+/* preview */
+.preview{margin-top:14px}
+.empty-prev{border:1px dashed var(--line);border-radius:12px;padding:22px;display:flex;gap:16px;align-items:center;color:var(--dim)}
+.empty-prev .frame{width:120px;aspect-ratio:16/9;border-radius:8px;background:repeating-linear-gradient(45deg,var(--ink3) 0 8px,var(--ink2) 8px 16px);flex:none}
+.empty-prev p{margin:0;font-size:13px;line-height:1.6}
+.pv{display:grid;grid-template-columns:220px 1fr;gap:16px;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink3)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb img[hidden]{display:none}
+.job .thumb{background:repeating-linear-gradient(45deg,var(--ink3) 0 8px,var(--ink2) 8px 16px)}
+.thumb.vert img{object-fit:contain;background:#000}
+.thumb .badge.short{background:var(--amber)}
+.thumb .dur{position:absolute;right:6px;bottom:6px;font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.78);padding:2px 6px;border-radius:5px}
+.thumb .badge{position:absolute;left:6px;top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:var(--ink);padding:3px 7px;border-radius:5px;font-weight:600}
+.pv h3{margin:0 0 6px;font-size:17px;line-height:1.3;font-weight:700}
+.pv .by{color:var(--muted);font-size:13px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:6px;background:var(--ink3);color:var(--paper2)}
+.fact.hot{background:rgba(255,75,43,.14);color:var(--red2)}
+.switch2{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.loading{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
+.loader{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--red);animation:spin .8s linear infinite;flex:none}
+.err{padding:14px 16px;border:1px solid rgba(255,75,43,.4);background:rgba(255,75,43,.07);border-radius:12px;color:var(--red2);font-size:13px;line-height:1.5}
+
+.eplist{margin-top:14px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.eptools{display:flex;gap:8px;align-items:center;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.eptools .sp{flex:1}
+.ep{display:grid;grid-template-columns:22px 34px 72px 1fr auto;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.ep:last-child{border-bottom:0}
+.ep:hover{background:var(--ink3)}
+.ep .n{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
+.ep img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:var(--ink3)}
+.ep .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep .d{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.ep.off{opacity:.38}
+.box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line2);display:grid;place-items:center}
+.ep:not(.off) .box{background:var(--red);border-color:var(--red)}
+.ep:not(.off) .box::after{content:"";width:8px;height:4px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+
+.blist{margin-top:12px;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.brow{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:7px;border:1px solid var(--line);border-radius:10px;animation:rise .3s ease}
+.brow img,.brow .ph{width:84px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;background:var(--ink3);display:block}
+.brow .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .s{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .s.e{color:var(--red2)}
+.x{border:0;background:none;color:var(--dim);width:28px;height:28px;border-radius:7px;display:grid;place-items:center}
+.x:hover{background:var(--ink3);color:var(--paper)}
+.x svg{width:14px;height:14px}
+
+/* ---------- mixer (options) */
+.mixer .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:16px}
+.presets{display:flex;gap:6px;overflow:auto;padding:14px 18px 0;scrollbar-width:none}
+.preset{flex:none;border:1px solid var(--line2);background:none;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--paper2);display:inline-flex;gap:6px;align-items:center}
+.preset:hover{border-color:var(--amber);color:var(--amber)}
+.preset.add{border-style:dashed;color:var(--muted)}
+.preset .del{opacity:.5;margin-left:2px}
+.preset .del:hover{opacity:1;color:var(--red)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode button{border:1px solid var(--line2);background:var(--ink);border-radius:12px;padding:12px;display:flex;align-items:center;gap:11px;text-align:left;transition:.15s}
+.mode button svg{width:22px;height:22px;color:var(--muted);flex:none}
+.mode button b{display:block;font-size:14px}
+.mode button span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.mode button.on{border-color:var(--red);background:linear-gradient(135deg,rgba(255,75,43,.16),rgba(255,75,43,.03))}
+.mode button.on svg{color:var(--red)}
+.grp .label{display:flex;justify-content:space-between;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line2);background:var(--ink);border-radius:9px;padding:7px 11px;font-family:var(--mono);font-size:12px;color:var(--paper2);display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:52px;transition:.12s}
+.seg button small{font-size:9.5px;color:var(--dim);margin-top:2px}
+.seg button:hover{border-color:var(--paper2)}
+.seg button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.seg button.on small{color:#5d554a}
+.seg button.na{opacity:.35}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;user-select:none;transition:.12s}
+.tg:hover{border-color:var(--line2)}
+.tg input{display:none}
+.tg .sw{width:30px;height:18px;border-radius:99px;background:var(--ink4);position:relative;flex:none;transition:.15s}
+.tg .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:.15s}
+.tg input:checked + .sw{background:var(--red)}
+.tg input:checked + .sw::after{left:14px;background:var(--paper)}
+.tg b{font-size:12.5px;font-weight:600;display:block}
+.tg span{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.inp{background:var(--ink);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;font-family:var(--mono);font-size:13px;outline:none;width:100%}
+.inp:focus{border-color:var(--red)}
+.inp::placeholder{color:var(--dim)}
+details.more{border-top:1px solid var(--line);padding-top:12px}
+details.more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
+details.more[open] summary::after{content:"−"}
+details.more .inner{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.hide{display:none!important}
+
+/* ---------- action bar */
+.actionbar{position:sticky;bottom:16px;z-index:30;margin:20px 0 8px}
+.actionbar .in{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 22px;border-radius:18px;background:rgba(30,27,23,.86);backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.summary{flex:1;min-width:0;font-family:var(--mono);font-size:12.5px;color:var(--paper2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary b{color:var(--paper);font-weight:600}
+.summary .sep{color:var(--dim);margin:0 6px}
+.go{border:0;background:var(--red);color:var(--ink);font-weight:800;font-size:15px;border-radius:13px;padding:14px 22px;display:flex;align-items:center;gap:10px;letter-spacing:.01em;transition:.15s;box-shadow:0 8px 24px -8px rgba(255,75,43,.7)}
+.go:hover{background:var(--red2);transform:translateY(-1px)}
+.go:active{transform:translateY(1px)}
+.go .dot{width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(15,14,12,.25)}
+.go[disabled]{opacity:.5;cursor:default;transform:none}
+.go kbd{font-family:var(--mono);font-size:10px;font-weight:500;opacity:.65;margin-left:4px}
+
+/* ---------- queue */
+.queue{margin:44px 0 80px}
+.qhead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.qhead h2{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;margin:0;letter-spacing:-1px}
+.qhead h2 em{color:var(--amber)}
+.filters{display:flex;gap:4px;margin-left:8px}
+.filters button{border:0;background:none;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:600}
+.filters button span{font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:4px}
+.filters button.on{background:var(--ink3);color:var(--paper)}
+.qhead .sp{flex:1}
+.jobs{display:flex;flex-direction:column;gap:10px}
+.job{display:grid;grid-template-columns:196px 1fr auto;gap:18px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink2);position:relative;overflow:hidden;animation:rise .35s ease}
+.job::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+.job[data-s=downloading]::before,.job[data-s=starting]::before{background:var(--red)}
+.job[data-s=processing]::before{background:var(--amber)}
+.job[data-s=done]::before{background:var(--green)}
+.job[data-s=error]::before{background:var(--red)}
+.job .thumb{border-radius:8px}
+.job .info{min-width:0}
+.job .tt{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .sub{color:var(--muted);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .line{display:flex;align-items:center;gap:10px;margin-top:10px}
+.state{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--ink4);color:var(--paper2);white-space:nowrap}
+.job[data-s=downloading] .state,.job[data-s=starting] .state{background:rgba(255,75,43,.15);color:var(--red2)}
+.job[data-s=processing] .state{background:rgba(255,181,71,.14);color:var(--amber)}
+.job[data-s=done] .state{background:rgba(155,217,138,.13);color:var(--green)}
+.job[data-s=error] .state{background:rgba(255,75,43,.15);color:var(--red2)}
+.stats{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* filmstrip progress */
+.strip{margin-top:10px;height:22px;border-radius:5px;background:var(--ink);position:relative;overflow:hidden;border:1px solid var(--line)}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:4px;z-index:2;
+  background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(15,14,12,.95) 6px 11px)}
+.strip::before{top:2px}.strip::after{bottom:2px}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--red),var(--red2) 70%,var(--amber));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.job[data-s=processing] .fill{background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,#e59a2c 10px 20px);background-size:28px 28px;animation:stripes 1s linear infinite}
+.job[data-s=done] .fill{background:linear-gradient(90deg,#5e9e50,var(--green))}
+.job[data-s=error] .fill,.job[data-s=cancelled] .fill{background:var(--ink4)}
+.job[data-s=queued] .fill{width:0!important}
+@keyframes stripes{to{background-position:28px 0}}
+.pct{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10.5px;font-weight:600;z-index:3;color:var(--paper);mix-blend-mode:difference}
+.job .errtxt{color:var(--red2);font-size:12px;margin-top:8px;line-height:1.45}
+.job .acts{display:flex;gap:4px;align-self:start}
+.job .files{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.job .files a{font-family:var(--mono);font-size:11px;color:var(--paper2);text-decoration:none;border:1px solid var(--line2);border-radius:6px;padding:3px 8px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .files a:hover{border-color:var(--green);color:var(--green)}
+.qempty{border:1px dashed var(--line);border-radius:var(--r);padding:46px 20px;text-align:center;color:var(--dim)}
+.qempty .reelart{width:84px;height:84px;margin:0 auto 14px;opacity:.5}
+.qempty p{margin:0;font-family:var(--serif);font-style:italic;font-size:24px;color:var(--muted)}
+.qempty small{display:block;margin-top:6px;font-size:13px}
+
+/* ---------- drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{visibility:hidden;position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--ink2);border-left:1px solid var(--line2);z-index:61;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none;visibility:visible}
+.drawer header{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer header .sp{flex:1}
+.drawer .content{overflow:auto;padding:18px;display:flex;flex-direction:column;gap:16px;flex:1}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+.note b{color:var(--paper2)}
+.hist{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px}
+.hist img,.hist .ph{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:var(--ink3);display:block}
+.hist .t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .s{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px}
+.hist .s .gone{color:var(--red2)}
+
+/* ---------- toasts, overlay, dialog */
+.toasts{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{pointer-events:auto;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:600;box-shadow:0 14px 40px -10px rgba(0,0,0,.7);display:flex;gap:10px;align-items:center;animation:drop .3s cubic-bezier(.2,.8,.2,1);max-width:min(560px,92vw)}
+.toast.err{background:var(--red);color:var(--ink)}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.toast.err i{background:var(--ink)}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+.dropover{position:fixed;inset:0;z-index:80;background:rgba(15,14,12,.86);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.dropover.on{display:flex}
+.dropover .ring{width:min(560px,86vw);height:280px;border:2px dashed var(--red);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.dropover h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;margin:0}
+.dropover p{color:var(--muted);margin:0}
+dialog{background:var(--ink2);color:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:22px;width:min(360px,90vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 6px}
+.pin{letter-spacing:.5em;text-align:center;font-size:22px;margin:14px 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:12px;line-height:1.6}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+
+@media (max-width:980px){.deck{grid-template-columns:1fr}.chips{display:none}}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding:30px 0 18px}
+  .pv{grid-template-columns:1fr}
+  .pv .thumb{max-height:240px}
+  .tabs{width:100%}.tabs button{flex:1;padding:7px 6px}
+  .mode button{padding:10px}
+  .job{grid-template-columns:110px 1fr;gap:12px}
+  .job .acts{grid-column:1/-1;justify-content:flex-end;margin-top:-4px}
+  .toggles,.row2{grid-template-columns:1fr}
+  .summary{display:none}
+  .go{flex:1;justify-content:center}
+  .actionbar .in{padding:8px}
+  .ghost .txt{display:none}
+  .qhead h2{font-size:34px}
+  .ep{grid-template-columns:22px 1fr auto}.ep img,.ep .n{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="reel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/><circle cx="20" cy="9.5" r="4" fill="currentColor"/><circle cx="20" cy="30.5" r="4" fill="currentColor"/><circle cx="9.5" cy="20" r="4" fill="currentColor"/><circle cx="30.5" cy="20" r="4" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Reel home">
+      <svg viewBox="0 0 40 40"><g class="spin" style="color:var(--red)"><use href="#reel"/></g></svg>
+      <b>Reel</b>
+    </a>
+    <div class="chips" id="chips"></div>
+    <div class="sp"></div>
+    <button class="ghost hide" id="installBtn"><svg><use href="#i-dl"/></svg><span class="txt">Install app</span></button>
+    <button class="ghost" id="openHistory"><svg><use href="#i-clock"/></svg><span class="txt">History</span></button>
+    <button class="ghost" id="openSettings"><svg><use href="#i-gear"/></svg><span class="txt">Settings</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Paste a link.<br><em>Or fifty.</em></h1>
+    <p>Videos, <b>Shorts</b>, playlists, whole channels. Pick the cut on the right and hit <b>Download</b>. Paste anywhere with <span class="kbd">Ctrl V</span>, or drop a text file of links on the page.</p>
+  </section>
+
+  <section class="deck">
+    <!-- INPUT -->
+    <div class="card" id="inputCard">
+      <div class="card-h">
+        <div class="label"><b>01</b> &nbsp;Source</div>
+        <div class="tabs" id="tabs">
+          <button data-tab="single" class="on">One link</button>
+          <button data-tab="batch">Many links</button>
+          <button data-tab="file">From a file</button>
+        </div>
+      </div>
+
+      <div class="pane on" data-pane="single">
+        <div class="urlrow">
+          <svg><use href="#i-link"/></svg>
+          <input id="single" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://youtube.com/watch?v=…   or a playlist / channel link">
+          <button class="btn" id="pasteBtn"><svg><use href="#i-paste"/></svg>Paste</button>
+        </div>
+        <div class="preview" id="preview"></div>
+      </div>
+
+      <div class="pane" data-pane="batch">
+        <textarea class="batch" id="batch" spellcheck="false" placeholder="One link per line, or paste a whole messy block of text. Reel picks the links out.
+
+https://youtu.be/…
+https://www.youtube.com/playlist?list=…
+dQw4w9WgXcQ   ← bare video IDs work too"></textarea>
+        <div class="batchbar">
+          <div class="meta" id="batchMeta">No links yet</div>
+          <button class="btn sm" id="batchClear">Clear</button>
+          <button class="btn sm" id="batchInspect">Inspect all</button>
+        </div>
+        <div class="blist" id="blist"></div>
+      </div>
+
+      <div class="pane" data-pane="file">
+        <label class="drop" id="fileDrop">
+          <svg><use href="#i-file"/></svg>
+          <div><b>Drop a .txt, .csv or .html file</b><br>or click to choose one</div>
+          <small>Every YouTube link inside gets pulled into "Many links"</small>
+          <input type="file" id="fileInput" accept=".txt,.csv,.html,.htm,.md,.json,text/*" hidden>
+        </label>
+      </div>
+    </div>
+
+    <!-- OPTIONS -->
+    <div class="card mixer">
+      <div class="card-h"><div class="label"><b>02</b> &nbsp;The cut</div><button class="btn sm" id="resetOpts">Reset</button></div>
+      <div class="presets" id="presets"></div>
+      <div class="body">
+        <div class="mode" id="mode">
+          <button data-opt="mode" data-val="video"><svg><use href="#i-film"/></svg><div><b>Video</b><span>Picture and sound</span></div></button>
+          <button data-opt="mode" data-val="audio"><svg><use href="#i-wave"/></svg><div><b>Audio only</b><span>Music, podcasts, talks</span></div></button>
+        </div>
+
+        <div class="grp vonly">
+          <div class="label"><span>Quality</span><span id="qnote"></span></div>
+          <div class="seg" id="qseg"></div>
+        </div>
+        <div class="grp vonly">
+          <div class="label"><span>Container</span></div>
+          <div class="seg">
+            <button data-opt="container" data-val="mp4">MP4<small>plays anywhere</small></button>
+            <button data-opt="container" data-val="mkv">MKV<small>keeps everything</small></button>
+            <button data-opt="container" data-val="webm">WEBM<small>web native</small></button>
+          </div>
+        </div>
+        <div class="grp aonly">
+          <div class="label"><span>Format</span></div>
+          <div class="seg">
+            <button data-opt="audio_format" data-val="mp3">MP3<small>universal</small></button>
+            <button data-opt="audio_format" data-val="m4a">M4A<small>Apple / AAC</small></button>
+            <button data-opt="audio_format" data-val="opus">OPUS<small>small, great</small></button>
+            <button data-opt="audio_format" data-val="flac">FLAC<small>lossless box</small></button>
+            <button data-opt="audio_format" data-val="wav">WAV<small>for editing</small></button>
+          </div>
+        </div>
+        <div class="grp aonly" id="abrGrp">
+          <div class="label"><span>Bitrate</span></div>
+          <div class="seg">
+            <button data-opt="audio_quality" data-val="0">BEST<small>VBR</small></button>
+            <button data-opt="audio_quality" data-val="320">320<small>kbps</small></button>
+            <button data-opt="audio_quality" data-val="256">256<small>kbps</small></button>
+            <button data-opt="audio_quality" data-val="192">192<small>kbps</small></button>
+            <button data-opt="audio_quality" data-val="128">128<small>kbps</small></button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="label"><span>Extras</span></div>
+          <div class="toggles">
+            <label class="tg"><input type="checkbox" data-opt="thumbnail"><i class="sw"></i><div><b>Cover art</b><span>Embed the thumbnail</span></div></label>
+            <label class="tg"><input type="checkbox" data-opt="metadata"><i class="sw"></i><div><b>Tags &amp; chapters</b><span>Title, artist, chapters</span></div></label>
+            <label class="tg"><input type="checkbox" data-opt="subtitles"><i class="sw"></i><div><b>Subtitles</b><span>Download captions</span></div></label>
+            <label class="tg"><input type="checkbox" data-opt="sponsorblock"><i class="sw"></i><div><b>Skip sponsors</b><span>Cut ads via SponsorBlock</span></div></label>
+            <label class="tg"><input type="checkbox" data-opt="split_chapters"><i class="sw"></i><div><b>Split chapters</b><span>One file per chapter</span></div></label>
+            <label class="tg vonly"><input type="checkbox" data-opt="compat"><i class="sw"></i><div><b>Max compatibility</b><span>Prefer H.264 + AAC</span></div></label>
+          </div>
+        </div>
+
+        <div class="grp" id="subsGrp">
+          <div class="row2">
+            <div class="field"><label>Subtitle languages</label><input class="inp" data-opt="sub_langs" placeholder="en, hi, ta"></div>
+            <div style="display:flex;flex-direction:column;gap:6px;justify-content:flex-end">
+              <label class="tg"><input type="checkbox" data-opt="auto_subs"><i class="sw"></i><div><b>Auto-generated</b><span>If no real captions</span></div></label>
+            </div>
+          </div>
+        </div>
+
+        <details class="more" id="moreBox">
+          <summary class="label">Trim &amp; playlist</summary>
+          <div class="inner">
+            <div class="row2">
+              <div class="field"><label>Start at</label><input class="inp" data-opt="trim_start" placeholder="0:00"></div>
+              <div class="field"><label>End at</label><input class="inp" data-opt="trim_end" placeholder="end"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label>Playlist items</label><input class="inp" data-opt="items" placeholder="all  ·  e.g. 1-5,8,12-"></div>
+              <div style="display:flex;flex-direction:column;justify-content:flex-end">
+                <label class="tg"><input type="checkbox" data-opt="whole_playlist"><i class="sw"></i><div><b>Whole playlist</b><span>For watch?v=…&amp;list= links</span></div></label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="actionbar">
+    <div class="in">
+      <div class="summary" id="summary"></div>
+      <button class="go" id="goBtn"><span class="dot"></span><span id="goLabel">Download</span><kbd>Ctrl ↵</kbd></button>
+    </div>
+  </div>
+
+  <section class="queue">
+    <div class="qhead">
+      <h2>On the <em>reel</em></h2>
+      <div class="filters" id="filters">
+        <button data-f="all" class="on">All<span></span></button>
+        <button data-f="active">Active<span></span></button>
+        <button data-f="done">Done<span></span></button>
+        <button data-f="failed">Failed<span></span></button>
+      </div>
+      <div class="sp"></div>
+      <button class="btn sm" id="openFolder"><svg><use href="#i-folder"/></svg>Open folder</button>
+      <button class="btn sm danger" id="cancelAll"><svg><use href="#i-stop"/></svg>Stop all</button>
+      <button class="btn sm" id="clearDone">Clear finished</button>
+    </div>
+    <div class="jobs" id="jobs"></div>
+    <div class="qempty" id="qempty">
+      <svg class="reelart" style="color:var(--line2)"><use href="#reel"/></svg>
+      <p>Nothing rolling yet.</p>
+      <small>Queued downloads appear here with live progress.</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div id="foot">Reel</div>
+    <div>Save only what you own or have permission to keep. YouTube's terms limit downloading outside its own app.</div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <header>
+    <div class="tabs" id="dtabs">
+      <button data-d="settings" class="on">Settings</button>
+      <button data-d="history">History</button>
+    </div>
+    <div class="sp"></div>
+    <button class="x" id="closeDrawer"><svg><use href="#i-x"/></svg></button>
+  </header>
+  <div class="content" data-dpane="settings">
+    <div class="field"><label>Save downloads to</label><input class="inp" id="s_output_dir"></div>
+    <div class="field"><label>Parallel downloads: <span id="s_conc_v"></span></label><input type="range" min="1" max="6" id="s_concurrency" style="accent-color:var(--red)"></div>
+    <div class="field">
+      <label>Sign in with browser cookies</label>
+      <select class="inp" id="s_cookies_browser">
+        <option value="">Off</option><option value="chrome">Chrome</option><option value="edge">Edge</option>
+        <option value="firefox">Firefox</option><option value="brave">Brave</option><option value="safari">Safari</option>
+        <option value="opera">Opera</option><option value="vivaldi">Vivaldi</option><option value="chromium">Chromium</option>
+      </select>
+      <div class="note">Uses the browser where you're signed in to YouTube. That gets you <b>Premium</b> streams (like the higher-bitrate 1080p), members-only and age-restricted videos. Chrome and Edge on Windows lock their cookie file while open, so if this fails, close the browser or use Firefox, or export a <b>cookies.txt</b> below.</div>
+    </div>
+    <div class="field"><label>…or a cookies.txt file path</label><input class="inp" id="s_cookies_file" placeholder="C:\Users\you\cookies.txt"></div>
+    <div class="field"><label>File name template</label><input class="inp" id="s_filename_template"><div class="note">yt-dlp syntax, e.g. <span class="mono">%(uploader)s - %(title)s.%(ext)s</span></div></div>
+    <label class="tg"><input type="checkbox" id="s_playlist_folders"><i class="sw"></i><div><b>Playlist folders</b><span>Put playlists in their own numbered folder</span></div></label>
+    <div class="field"><label>Speed limit</label><input class="inp" id="s_rate_limit" placeholder="unlimited  ·  e.g. 5M"></div>
+    <label class="tg"><input type="checkbox" id="s_chime"><i class="sw"></i><div><b>Chime &amp; notification</b><span>When a download finishes</span></div></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="go" id="saveSettings" style="padding:10px 18px;font-size:14px">Save settings</button>
+      <button class="btn" id="updateBtn"><svg><use href="#i-retry"/></svg>Update yt-dlp</button>
+    </div>
+    <div class="note" id="sysinfo"></div>
+  </div>
+  <div class="content hide" data-dpane="history">
+    <div style="display:flex;gap:8px"><input class="inp" id="hsearch" placeholder="Search history"><button class="btn danger" id="hclear">Clear</button></div>
+    <div id="hlist" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts"></div>
+<div class="dropover" id="dropover"><div class="ring"><svg style="width:46px;height:46px;color:var(--red)"><use href="#i-dl"/></svg><h3>Drop it on the reel</h3><p>Links, selected text or a .txt file</p></div></div>
+<dialog id="pinDlg">
+  <h3>Enter PIN</h3>
+  <div class="note">It's the 6-digit PIN shown in the Reel window on your computer.</div>
+  <input class="inp pin" id="pinInput" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <button class="go" id="pinOk" style="width:100%;justify-content:center">Unlock</button>
+</dialog>
+
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('reel.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('reel.' + k, JSON.stringify(v)); } catch {} }
+};
+
+/* ------------------------------------------------------------ formatting */
+const fmtBytes = n => { if (!n) return '–'; const u = ['B','KB','MB','GB','TB']; let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return n.toFixed(n < 10 && i ? 1 : 0) + ' ' + u[i]; };
+const fmtDur = s => { if (s == null) return ''; s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+const fmtNum = n => n == null ? '' : n >= 1e9 ? (n/1e9).toFixed(1)+'B' : n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const fmtDate = d => d && d.length === 8 ? new Date(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) : '';
+const ago = t => { const s = (Date.now()/1000 - t); if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s/60)+'m ago'; if (s < 86400) return Math.floor(s/3600)+'h ago'; return new Date(t*1000).toLocaleDateString(); };
+
+/* ------------------------------------------------------------ api */
+let pin = store.get('pin', '');
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', 'X-Reel-Pin': pin, ...(opts.headers || {}) },
+    body: opts.body && typeof opts.body !== 'string' ? JSON.stringify(opts.body) : opts.body });
+  if (res.status === 401) { await askPin(); return api(path, opts); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+let pinWaiter = null;
+function askPin() {
+  if (pinWaiter) return pinWaiter;
+  pinWaiter = new Promise(resolve => {
+    const d = $('#pinDlg'); d.showModal(); $('#pinInput').focus();
+    const ok = () => { pin = $('#pinInput').value.trim(); store.set('pin', pin); d.close(); pinWaiter = null; resolve(); };
+    $('#pinOk').onclick = ok; $('#pinInput').onkeydown = e => e.key === 'Enter' && ok();
+  });
+  return pinWaiter;
+}
+
+/* ------------------------------------------------------------ toasts, chime */
+function toast(msg, kind = '') {
+  const t = document.createElement('div'); t.className = 'toast ' + kind; t.innerHTML = `<i></i><span>${esc(msg)}</span>`;
+  $('#toasts').append(t); setTimeout(() => { t.style.transition = '.3s'; t.style.opacity = 0; setTimeout(() => t.remove(), 300); }, kind === 'err' ? 6000 : 3200);
+}
+let actx;
+function chime() {
+  if (!store.get('chime', true)) return;
+  try {
+    actx = actx || new AudioContext();
+    [[660, 0], [990, .12]].forEach(([f, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, actx.currentTime + d); g.gain.linearRampToValueAtTime(.12, actx.currentTime + d + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d + .5);
+      o.connect(g).connect(actx.destination); o.start(actx.currentTime + d); o.stop(actx.currentTime + d + .55);
+    });
+  } catch {}
+}
+function notify(title, body) {
+  if (!store.get('chime', true) || !('Notification' in window) || Notification.permission !== 'granted' || document.hasFocus()) return;
+  try { new Notification(title, { body, silent: true }); } catch {}
+}
+
+/* ------------------------------------------------------------ link parsing */
+function extractLinks(text) {
+  const out = [], seen = new Set(); let dupes = 0;
+  const push = u => { u = u.replace(/[)\].,;'"]+$/, ''); const k = normKey(u); if (seen.has(k)) { dupes++; return; } seen.add(k); out.push(u); };
+  const found = text.match(/(?:https?:\/\/|(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)\/)[^\s"'<>]+/gi) || [];
+  found.forEach(u => push(/^https?:/i.test(u) ? u : 'https://' + u));
+  text.split(/[\s,]+/).forEach(w => { if (/^[\w-]{11}$/.test(w) && /[\d_-]|[A-Z].*[a-z]|[a-z].*[A-Z]/.test(w) && !found.some(f => f.includes(w))) push('https://youtu.be/' + w); });
+  return { links: out, dupes };
+}
+function normKey(u) {
+  try {
+    const x = new URL(u); const v = x.searchParams.get('v') || (x.hostname.includes('youtu.be') ? x.pathname.slice(1) : '') ||
+      (x.pathname.match(/\/(?:shorts|live|embed)\/([\w-]{11})/) || [])[1];
+    const l = x.searchParams.get('list');
+    return v ? 'v:' + v + (l ? '|' + l : '') : l ? 'l:' + l : x.hostname.replace(/^www\./,'') + x.pathname.replace(/\/$/, '');
+  } catch { return u; }
+}
+const isUrl = s => /^https?:\/\/\S+\.\S+/i.test(s);
+
+/* ------------------------------------------------------------ options */
+const DEFAULTS = { mode:'video', quality:'1080', container:'mp4', compat:false, audio_format:'mp3', audio_quality:'0',
+  subtitles:false, sub_langs:'en', auto_subs:false, thumbnail:true, metadata:true, sponsorblock:false, split_chapters:false,
+  trim_start:'', trim_end:'', items:'', whole_playlist:false };
+const QUALITIES = [['best','BEST'],['2160','4K'],['1440','1440'],['1080','1080'],['720','720'],['480','480'],['360','360']];
+const BUILTIN = [
+  { name:'Best video', opts:{ mode:'video', quality:'best', container:'mkv', thumbnail:true, metadata:true } },
+  { name:'Phone 720p', opts:{ mode:'video', quality:'720', container:'mp4', compat:true } },
+  { name:'1080p + subs', opts:{ mode:'video', quality:'1080', container:'mp4', subtitles:true, auto_subs:true } },
+  { name:'Podcast MP3', opts:{ mode:'audio', audio_format:'mp3', audio_quality:'128', sponsorblock:true } },
+  { name:'Music Opus', opts:{ mode:'audio', audio_format:'opus', audio_quality:'0' } },
+  { name:'Lossless FLAC', opts:{ mode:'audio', audio_format:'flac', audio_quality:'0' } },
+];
+let O = { ...DEFAULTS, ...store.get('opts', {}) };
+let probeSizes = null;
+
+function renderQualities() {
+  $('#qseg').innerHTML = QUALITIES.map(([v, l]) => {
+    let small = v === 'best' ? 'highest' : v === '2160' ? '2160p' : 'p';
+    let na = false;
+    if (probeSizes) {
+      const hs = probeSizes.heights;
+      if (v === 'best') { const top = hs[0]; small = top ? top + 'p' : 'highest'; if (top && probeSizes.sizes[top]) small += ' · ' + fmtBytes(probeSizes.sizes[top]); }
+      else { const h = hs.find(h => h <= +v); na = !hs.some(h => h >= +v * 0.9); if (na) small = 'n/a'; else if (h && probeSizes.sizes[h]) small = '~' + fmtBytes(probeSizes.sizes[h]); }
+    }
+    return `<button data-opt="quality" data-val="${v}" class="${na ? 'na' : ''}" title="${na ? 'Not available for this video; the next best is used' : ''}">${l}<small>${small}</small></button>`;
+  }).join('');
+}
+function syncUI() {
+  $$('[data-opt]').forEach(el => {
+    const k = el.dataset.opt;
+    if (el.tagName === 'BUTTON') el.classList.toggle('on', String(O[k]) === el.dataset.val);
+    else if (el.type === 'checkbox') el.checked = !!O[k];
+    else if (document.activeElement !== el) el.value = O[k] ?? '';
+  });
+  const audio = O.mode === 'audio';
+  $$('.vonly').forEach(e => e.classList.toggle('hide', audio));
+  $$('.aonly').forEach(e => e.classList.toggle('hide', !audio));
+  $('#abrGrp').classList.toggle('hide', !audio || ['flac','wav'].includes(O.audio_format));
+  $('#subsGrp').classList.toggle('hide', !O.subtitles);
+  if (O.trim_start || O.trim_end || O.items || O.whole_playlist) $('#moreBox').open = true;
+  renderSummary();
+  store.set('opts', O);
+}
+function renderSummary() {
+  const p = [];
+  if (O.mode === 'audio') {
+    p.push(`<b>${O.audio_format.toUpperCase()}</b>`);
+    if (!['flac','wav'].includes(O.audio_format)) p.push(O.audio_quality === '0' ? 'best VBR' : O.audio_quality + ' kbps');
+  } else {
+    p.push(`<b>${O.quality === 'best' ? 'Best quality' : O.quality === '2160' ? '4K' : O.quality + 'p'}</b>`, O.container.toUpperCase());
+    if (O.compat) p.push('H.264');
+  }
+  if (O.thumbnail) p.push('cover');
+  if (O.metadata) p.push('tags');
+  if (O.subtitles) p.push('subs ' + (O.sub_langs || 'en'));
+  if (O.sponsorblock) p.push('no sponsors');
+  if (O.split_chapters) p.push('split chapters');
+  if (O.trim_start || O.trim_end) p.push(`trim ${O.trim_start || '0:00'}→${O.trim_end || 'end'}`);
+  const n = targets().length;
+  $('#summary').innerHTML = (n ? `<b>${n}</b> ${n === 1 ? 'link' : 'links'}<span class="sep">/</span>` : '') + p.join('<span class="sep">·</span>');
+  $('#goLabel').textContent = n > 1 ? `Download ${n}` : 'Download';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-opt]'); if (!b) return;
+  O[b.dataset.opt] = b.dataset.val; syncUI();
+});
+document.addEventListener('change', e => {
+  const el = e.target; if (!el.matches('[data-opt]')) return;
+  O[el.dataset.opt] = el.type === 'checkbox' ? el.checked : el.value.trim(); syncUI();
+});
+document.addEventListener('input', e => { const el = e.target; if (el.matches('input.inp[data-opt]')) { O[el.dataset.opt] = el.value.trim(); renderSummary(); store.set('opts', O); } });
+$('#resetOpts').onclick = () => { O = { ...DEFAULTS }; syncUI(); toast('Options reset'); };
+
+function renderPresets() {
+  const mine = store.get('presets', []);
+  $('#presets').innerHTML = [...BUILTIN.map((p, i) => `<button class="preset" data-p="b${i}">${esc(p.name)}</button>`),
+    ...mine.map((p, i) => `<button class="preset" data-p="u${i}">★ ${esc(p.name)}<span class="del" data-del="${i}" title="Delete">×</span></button>`),
+    `<button class="preset add" id="savePreset">+ Save current</button>`].join('');
+}
+$('#presets').addEventListener('click', e => {
+  if (e.target.id === 'savePreset') {
+    const name = prompt('Name this preset'); if (!name) return;
+    const { trim_start, trim_end, items, ...keep } = O;
+    store.set('presets', [...store.get('presets', []), { name: name.slice(0, 30), opts: keep }]); renderPresets(); toast('Preset saved'); return;
+  }
+  const del = e.target.closest('[data-del]');
+  if (del) { const m = store.get('presets', []); m.splice(+del.dataset.del, 1); store.set('presets', m); renderPresets(); return; }
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  const id = b.dataset.p, p = id[0] === 'b' ? BUILTIN[+id.slice(1)] : store.get('presets', [])[+id.slice(1)];
+  O = { ...DEFAULTS, ...p.opts, sub_langs: p.opts.sub_langs || O.sub_langs }; syncUI(); toast(`Preset: ${p.name}`);
+});
+
+/* ------------------------------------------------------------ tabs */
+let tab = 'single';
+function setTab(t) {
+  tab = t; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $$('[data-pane]').forEach(p => p.classList.toggle('on', p.dataset.pane === t)); renderSummary();
+}
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); };
+
+/* ------------------------------------------------------------ probing */
+const probes = new Map(); // key -> {state, data, error, promise}
+function probe(url, whole = false) {
+  const key = url + (whole ? '#all' : '');
+  if (probes.has(key)) return probes.get(key);
+  const p = { state: 'loading' };
+  p.promise = api('/api/probe', { method: 'POST', body: { url, whole_playlist: whole } })
+    .then(d => { p.state = 'ok'; p.data = d; }).catch(e => { p.state = 'err'; p.error = e.message; });
+  probes.set(key, p); return p;
+}
+
+/* single */
+let single = { url: '', whole: false, sel: null };
+const prev = $('#preview');
+function emptyPreview() {
+  probeSizes = null; renderQualities(); syncUI();
+  prev.innerHTML = `<div class="empty-prev"><div class="frame"></div><p>Paste a video, Short, playlist or channel link.<br>You'll see a preview, the available qualities and their file sizes before you download.</p></div>`;
+}
+let singleTimer;
+$('#single').addEventListener('input', () => { clearTimeout(singleTimer); singleTimer = setTimeout(() => loadSingle($('#single').value.trim()), 450); });
+$('#single').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(singleTimer); loadSingle($('#single').value.trim()).then(() => {}); } });
+$('#pasteBtn').onclick = async () => {
+  try { const t = await navigator.clipboard.readText(); routeText(t); }
+  catch { $('#single').focus(); toast('Press Ctrl+V to paste (clipboard access blocked)'); }
+};
+async function loadSingle(raw, whole = false) {
+  let url = raw;
+  if (url && !isUrl(url)) { const { links } = extractLinks(url); url = links[0] || ''; }
+  if (!url) { single = { url: '', whole: false, sel: null }; emptyPreview(); return; }
+  if (url !== $('#single').value.trim()) $('#single').value = url;
+  single = { url, whole, sel: null };
+  const p = probe(url, whole);
+  if (p.state === 'loading') {
+    prev.innerHTML = `<div class="loading"><div class="loader"></div><div>Reading the link…<br><span class="mono" style="font-size:11px;color:var(--dim)">${esc(url)}</span></div></div>`;
+    await p.promise;
+  }
+  if (single.url !== url || single.whole !== whole) return;
+  if (p.state === 'err') { probeSizes = null; renderQualities(); syncUI(); prev.innerHTML = `<div class="err"><b>Couldn't read that link.</b><br>${esc(p.error)}<br><span style="color:var(--muted)">You can still try downloading; if it's private or members-only, turn on browser cookies in Settings.</span></div>`; return; }
+  const d = p.data;
+  if (d.kind === 'video') renderVideoPreview(d); else renderPlaylistPreview(d);
+}
+function renderVideoPreview(d) {
+  probeSizes = { heights: d.heights, sizes: d.sizes }; renderQualities(); syncUI();
+  const facts = [];
+  if (d.heights[0]) facts.push(`<span class="fact hot">up to ${d.heights[0] >= 2160 ? '4K' : d.heights[0] + 'p'}${d.is_short ? ' vertical' : ''}</span>`);
+  if (d.audio_size) facts.push(`<span class="fact">audio ~${fmtBytes(d.audio_size)}</span>`);
+  if (d.chapters) facts.push(`<span class="fact">${d.chapters} chapters</span>`);
+  if (d.subtitles.length) facts.push(`<span class="fact" title="${esc(d.subtitles.join(', '))}">subs: ${esc(d.subtitles.slice(0, 4).join(', '))}${d.subtitles.length > 4 ? ' +' + (d.subtitles.length - 4) : ''}</span>`);
+  if (d.is_live) facts.push(`<span class="fact hot">LIVE</span>`);
+  prev.innerHTML = `<div class="pv">
+    <div class="thumb ${d.is_short ? 'vert' : ''}">${d.thumbnail ? `<img src="${esc(d.thumbnail)}" alt="">` : ''}${d.is_short ? '<span class="badge short">Short</span>' : ''}${d.duration ? `<span class="dur">${fmtDur(d.duration)}</span>` : ''}</div>
+    <div><h3>${esc(d.title)}</h3>
+      <div class="by">${esc(d.uploader || '')}${d.view_count ? ' · ' + fmtNum(d.view_count) + ' views' : ''}${d.upload_date ? ' · ' + fmtDate(d.upload_date) : ''}</div>
+      <div class="facts">${facts.join('')}</div>
+      ${d.in_playlist ? `<div class="switch2"><button class="btn sm" id="wholePl">This link is in a playlist. Show the whole playlist →</button></div>` : ''}
+    </div></div>`;
+  const w = $('#wholePl'); if (w) w.onclick = () => loadSingle(single.url, true);
+}
+function renderPlaylistPreview(d) {
+  probeSizes = null; renderQualities(); syncUI();
+  single.sel = new Set(d.entries.map(e => e.index));
+  const total = d.count || d.entries.length;
+  prev.innerHTML = `<div class="pv">
+    <div class="thumb">${d.thumbnail ? `<img src="${esc(d.thumbnail)}" alt="">` : ''}<span class="badge">Playlist</span><span class="dur">${total} videos</span></div>
+    <div><h3>${esc(d.title || 'Playlist')}</h3><div class="by">${esc(d.uploader || '')}</div>
+      <div class="facts"><span class="fact hot">${total} items</span>${total > d.entries.length ? `<span class="fact">showing first ${d.entries.length}</span>` : ''}</div>
+      ${single.whole ? `<div class="switch2"><button class="btn sm" id="justOne">← Just the one video</button></div>` : ''}
+    </div></div>
+    <div class="eptools"><span id="selCount"></span><span class="sp"></span><button class="btn sm" id="selAll">All</button><button class="btn sm" id="selNone">None</button><button class="btn sm" id="selInv">Invert</button></div>
+    <div class="eplist" id="eplist">${d.entries.map(e => `<div class="ep" data-i="${e.index}"><span class="box"></span><span class="n">${e.index}</span>${e.thumbnail ? `<img loading="lazy" src="${esc(e.thumbnail)}" alt="">` : '<img alt="">'}<span class="t">${esc(e.title || e.id)}</span><span class="d">${fmtDur(e.duration)}</span></div>`).join('')}</div>`;
+  const upd = () => { $$('.ep', prev).forEach(r => r.classList.toggle('off', !single.sel.has(+r.dataset.i))); $('#selCount').textContent = `${single.sel.size} of ${d.entries.length} selected`; renderSummary(); };
+  $('#eplist').onclick = e => { const r = e.target.closest('.ep'); if (!r) return; const i = +r.dataset.i; single.sel.has(i) ? single.sel.delete(i) : single.sel.add(i); upd(); };
+  $('#selAll').onclick = () => { single.sel = new Set(d.entries.map(e => e.index)); upd(); };
+  $('#selNone').onclick = () => { single.sel.clear(); upd(); };
+  $('#selInv').onclick = () => { single.sel = new Set(d.entries.map(e => e.index).filter(i => !single.sel.has(i))); upd(); };
+  const j = $('#justOne'); if (j) j.onclick = () => loadSingle(single.url, false);
+  upd();
+}
+function compressRanges(nums) {
+  nums = [...nums].sort((a, b) => a - b); const out = [];
+  for (let i = 0; i < nums.length; i++) { let j = i; while (nums[j + 1] === nums[j] + 1) j++; out.push(j > i ? `${nums[i]}-${nums[j]}` : `${nums[i]}`); i = j; }
+  return out.join(',');
+}
+
+/* batch */
+let batchLinks = [];
+function parseBatch() {
+  const { links, dupes } = extractLinks($('#batch').value); batchLinks = links;
+  const pls = links.filter(l => /[?&]list=|\/playlist|\/@|\/channel\/|\/c\//.test(l)).length;
+  $('#batchMeta').innerHTML = links.length ? `<b>${links.length}</b> link${links.length > 1 ? 's' : ''}${pls ? ` · ${pls} playlist/channel` : ''}${dupes ? ` · ${dupes} duplicate${dupes > 1 ? 's' : ''} skipped` : ''}` : 'No links yet';
+  renderBatchList(); renderSummary();
+}
+$('#batch').addEventListener('input', () => { clearTimeout(parseBatch.t); parseBatch.t = setTimeout(parseBatch, 250); });
+$('#batchClear').onclick = () => { $('#batch').value = ''; parseBatch(); };
+function renderBatchList() {
+  $('#blist').innerHTML = batchLinks.map((u, i) => {
+    const p = probes.get(u); const d = p?.data;
+    const img = d?.thumbnail ? `<img src="${esc(d.thumbnail)}" alt="">` : `<div class="ph"></div>`;
+    const t = d ? esc(d.title) : esc(u);
+    const s = !p ? 'not inspected' : p.state === 'loading' ? 'reading…' : p.state === 'err' ? esc(p.error) :
+      d.kind === 'playlist' ? `playlist · ${d.count} videos · ${esc(d.uploader || '')}` : `${d.is_short ? 'Short · ' : ''}${esc(d.uploader || '')} · ${fmtDur(d.duration)}${d.heights[0] ? ' · up to ' + d.heights[0] + 'p' : ''}`;
+    return `<div class="brow">${img}<div style="min-width:0"><div class="t">${t}</div><div class="s ${p?.state === 'err' ? 'e' : ''}">${s}</div></div><button class="x" data-rm="${i}" title="Remove"><svg><use href="#i-x"/></svg></button></div>`;
+  }).join('');
+}
+$('#blist').onclick = e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  const u = batchLinks[+b.dataset.rm]; $('#batch').value = $('#batch').value.split('\n').filter(l => !l.includes(u)).join('\n'); parseBatch();
+};
+$('#batchInspect').onclick = async () => {
+  if (!batchLinks.length) return toast('Paste some links first', 'err');
+  const queue = [...batchLinks]; let active = 0;
+  await new Promise(done => {
+    const next = () => {
+      if (!queue.length && !active) return done();
+      while (active < 3 && queue.length) {
+        const u = queue.shift(); const p = probe(u); active++; renderBatchList();
+        p.promise.finally(() => { active--; renderBatchList(); next(); });
+      }
+    };
+    next();
+  });
+  toast('Inspection done');
+};
+
+/* file */
+$('#fileInput').onchange = e => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ''; };
+function readFile(f) {
+  const r = new FileReader(); r.onload = () => { const { links } = extractLinks(String(r.result)); if (!links.length) return toast('No links found in that file', 'err');
+    $('#batch').value = links.join('\n'); setTab('batch'); parseBatch(); toast(`${links.length} links loaded from ${f.name}`); };
+  r.readAsText(f);
+}
+
+/* routing pasted / dropped text */
+function routeText(text) {
+  const { links } = extractLinks(text || '');
+  if (!links.length) return toast('No YouTube links found there', 'err');
+  if (links.length === 1 && tab !== 'batch') { setTab('single'); $('#single').value = links[0]; loadSingle(links[0]); }
+  else { const cur = $('#batch').value.trim(); $('#batch').value = (cur ? cur + '\n' : '') + links.join('\n'); setTab('batch'); parseBatch(); }
+}
+document.addEventListener('paste', e => {
+  if (e.target.closest('input, textarea')) return;
+  e.preventDefault(); routeText(e.clipboardData.getData('text'));
+});
+let dragDepth = 0;
+addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; $('#dropover').classList.add('on'); });
+addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; $('#dropover').classList.remove('on'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => {
+  e.preventDefault(); dragDepth = 0; $('#dropover').classList.remove('on');
+  const f = e.dataTransfer.files[0]; if (f) return readFile(f);
+  routeText(e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text/plain'));
+});
+
+/* ------------------------------------------------------------ queueing */
+function targets() {
+  if (tab === 'batch' || tab === 'file') return batchLinks;
+  return single.url ? [single.url] : [];
+}
+function metaFor(url, whole) {
+  const p = probes.get(url + (whole ? '#all' : '')); const d = p?.data; if (!d) return null;
+  return { title: d.title, thumbnail: d.thumbnail, uploader: d.uploader, duration: d.duration, kind: d.kind, count: d.count };
+}
+async function go() {
+  const urls = targets();
+  if (!urls.length) { setTab(tab === 'file' ? 'batch' : tab); $(tab === 'single' ? '#single' : '#batch').focus(); return toast('Add a link first', 'err'); }
+  const options = { ...O };
+  let items;
+  if (tab === 'single') {
+    const p = probes.get(single.url + (single.whole ? '#all' : ''));
+    const meta = metaFor(single.url, single.whole);
+    const iopts = {};
+    if (p?.data?.kind === 'playlist') {
+      if (!single.sel.size) return toast('Select at least one video from the playlist', 'err');
+      iopts.whole_playlist = true;
+      if (single.sel.size < p.data.entries.length || (p.data.count > p.data.entries.length && !O.items)) iopts.items = O.items || compressRanges(single.sel);
+      if (meta) meta.count = single.sel.size;
+    }
+    items = [{ url: single.url, meta, options: iopts }];
+  } else items = urls.map(u => ({ url: u, meta: metaFor(u, false) }));
+  if ('Notification' in window && Notification.permission === 'default' && store.get('chime', true)) Notification.requestPermission();
+  $('#goBtn').disabled = true;
+  try {
+    const r = await api('/api/jobs', { method: 'POST', body: { items, options } });
+    toast(r.jobs.length === 1 ? 'Rolling: ' + (r.jobs[0].title || 'download') : `${r.jobs.length} downloads queued`);
+    if (tab === 'single') { $('#single').value = ''; single = { url: '', whole: false, sel: null }; emptyPreview(); }
+    else { $('#batch').value = ''; parseBatch(); }
+    O.trim_start = O.trim_end = O.items = ''; syncUI();
+    poll(true);
+    setTimeout(() => $('.queue').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  } catch (e) { toast(e.message, 'err'); }
+  finally { $('#goBtn').disabled = false; }
+}
+$('#goBtn').onclick = go;
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); go(); }
+  if (e.key === '/' && !e.target.closest('input,textarea')) { e.preventDefault(); setTab('single'); $('#single').focus(); }
+  if (e.key === 'Escape') closeDrawer();
+});
+
+/* ------------------------------------------------------------ jobs */
+let jobs = [], filter = 'all', lastStatus = {}, status = {};
+const ACTIVE = ['queued', 'starting', 'downloading', 'processing'];
+const LABEL = { queued: 'Queued', starting: 'Starting', downloading: 'Downloading', processing: 'Processing', done: 'Done', error: 'Failed', cancelled: 'Cancelled' };
+const match = j => filter === 'all' || (filter === 'active' && ACTIVE.includes(j.status)) || (filter === 'done' && j.status === 'done') || (filter === 'failed' && ['error','cancelled'].includes(j.status));
+let pollTimer;
+async function poll(now) {
+  clearTimeout(pollTimer);
+  try {
+    const r = await api('/api/jobs'); jobs = r.jobs; renderJobs();
+    for (const j of jobs) {
+      const prevS = lastStatus[j.id];
+      if (prevS && prevS !== j.status) {
+        if (j.status === 'done') { toast('Saved: ' + j.title); chime(); notify('Download finished', j.title); }
+        if (j.status === 'error') toast('Failed: ' + (j.error || j.title), 'err');
+      }
+      lastStatus[j.id] = j.status;
+    }
+  } catch {}
+  const busy = jobs.some(j => ACTIVE.includes(j.status));
+  document.body.classList.toggle('rolling', busy);
+  const act = jobs.filter(j => ['downloading','processing','starting'].includes(j.status));
+  document.title = act.length ? `(${act.length}) ${Math.round(act.reduce((a, j) => a + (j.progress || 0), 0) / act.length)}% · Reel` : 'Reel';
+  pollTimer = setTimeout(poll, busy ? 700 : 2500);
+}
+function renderJobs() {
+  const counts = { all: jobs.length, active: jobs.filter(j => ACTIVE.includes(j.status)).length,
+    done: jobs.filter(j => j.status === 'done').length, failed: jobs.filter(j => ['error','cancelled'].includes(j.status)).length };
+  $$('#filters button').forEach(b => b.querySelector('span').textContent = counts[b.dataset.f] || '');
+  const list = $('#jobs'), shown = jobs.filter(match), ids = new Set(shown.map(j => j.id));
+  $$('.job', list).forEach(n => { if (!ids.has(n.dataset.id)) n.remove(); });
+  shown.forEach((j, i) => {
+    let n = list.querySelector(`.job[data-id="${j.id}"]`);
+    if (!n) { n = document.createElement('div'); n.className = 'job'; n.dataset.id = j.id; n.innerHTML = jobSkeleton(); }
+    if (list.children[i] !== n) list.insertBefore(n, list.children[i] || null);
+    updateJob(n, j);
+  });
+  $('#qempty').classList.toggle('hide', shown.length > 0);
+  if (!shown.length && jobs.length) $('#qempty p').textContent = 'Nothing in this filter.';
+  else $('#qempty p').textContent = 'Nothing rolling yet.';
+}
+function jobSkeleton() {
+  return `<div class="thumb"><img alt="" hidden><span class="dur" hidden></span><span class="badge" hidden>Playlist</span></div>
+  <div class="info"><div class="tt"></div><div class="sub"></div>
+    <div class="line"><span class="state"></span><span class="stats"></span></div>
+    <div class="strip"><div class="fill"></div><span class="pct"></span></div>
+    <div class="errtxt" hidden></div><div class="files"></div></div>
+  <div class="acts"></div>`;
+}
+function updateJob(n, j) {
+  n.dataset.s = j.status;
+  const img = $('img', n);
+  if (j.thumbnail && img.getAttribute('src') !== j.thumbnail) { img.src = j.thumbnail; img.hidden = false; }
+  const dur = $('.dur', n); dur.hidden = !j.duration || j.kind === 'playlist'; dur.textContent = fmtDur(j.duration);
+  const bd = $('.badge', n); const isShort = /\/shorts\//.test(j.url); bd.hidden = j.kind !== 'playlist' && !isShort;
+  bd.textContent = j.kind === 'playlist' ? 'Playlist' : 'Short'; bd.classList.toggle('short', isShort && j.kind !== 'playlist');
+  $('.tt', n).textContent = j.title || j.url; $('.tt', n).title = j.url;
+  const opt = { mode: 'video', quality: 'best', container: 'mp4', ...(j.options || {}) };
+  const fmt = opt.mode === 'audio' ? (opt.audio_format || 'mp3').toUpperCase() : ((opt.quality === 'best' ? 'Best' : opt.quality === '2160' ? '4K' : (opt.quality || '') + 'p') + ' ' + (opt.container || 'mp4').toUpperCase());
+  let sub = [fmt];
+  if (j.kind === 'playlist') sub.push(j.item ? `item ${j.item} of ${j.items || '?'}${j.current ? ': ' + j.current : ''}` : `${j.items || ''} videos`);
+  else if (j.uploader) sub.push(j.uploader);
+  $('.sub', n).textContent = sub.join('  ·  ');
+  $('.state', n).textContent = j.status === 'downloading' || j.status === 'processing' ? j.stage || LABEL[j.status] : LABEL[j.status] || j.status;
+  let st = '';
+  if (j.status === 'downloading') st = [j.total ? `${fmtBytes(j.downloaded)} / ${fmtBytes(j.total)}` : fmtBytes(j.downloaded), j.speed ? fmtBytes(j.speed) + '/s' : '', j.eta != null ? fmtDur(j.eta) + ' left' : ''].filter(Boolean).join('  ·  ');
+  else if (j.status === 'done') st = j.finished && j.started ? `took ${fmtDur(j.finished - j.started)}` : '';
+  else if (j.status === 'queued') st = 'waiting for a free slot';
+  $('.stats', n).textContent = st;
+  const pct = j.status === 'done' ? 100 : (j.progress || 0);
+  $('.fill', n).style.width = pct + '%';
+  $('.pct', n).textContent = ['downloading','processing','done'].includes(j.status) ? Math.round(pct) + '%' : '';
+  const et = $('.errtxt', n); et.hidden = !j.error; et.textContent = j.error ? errHelp(j.error) : '';
+  const files = j.files.filter(f => f.exists);
+  const fk = files.map(f => f.name).join('|');
+  if ($('.files', n).dataset.k !== fk) {
+    $('.files', n).dataset.k = fk;
+    $('.files', n).innerHTML = files.slice(0, 6).map((f, i) => `<a href="/api/jobs/${j.id}/file/${j.files.indexOf(f)}${pin ? '?pin=' + pin : ''}" title="Save to this device">↓ ${esc(f.name)}</a>`).join('') + (files.length > 6 ? `<a>+${files.length - 6} more</a>` : '');
+  }
+  const acts = [];
+  if (ACTIVE.includes(j.status)) acts.push(['cancel', 'i-stop', 'Cancel']);
+  if (['error', 'cancelled', 'done'].includes(j.status)) acts.push(['retry', 'i-retry', j.status === 'done' ? 'Download again' : 'Retry']);
+  if (j.status === 'done' && status.local) acts.push(['reveal', 'i-folder', 'Show in folder']);
+  acts.push(['copy', 'i-copy', 'Copy link']);
+  if (!ACTIVE.includes(j.status)) acts.push(['remove', 'i-trash', 'Remove from list']);
+  const ak = acts.map(a => a[0]).join();
+  if ($('.acts', n).dataset.k !== ak) { $('.acts', n).dataset.k = ak; $('.acts', n).innerHTML = acts.map(([a, i, t]) => `<button class="x" data-a="${a}" title="${t}"><svg><use href="#${i}"/></svg></button>`).join(''); }
+}
+function errHelp(e) {
+  if (/sign in to confirm|not a bot/i.test(e)) return e + ' → Turn on browser cookies in Settings.';
+  if (/\bprivate video\b|members[- ]only|age[- ]restrict|confirm your age|join this channel/i.test(e)) return e + ' → Turn on browser cookies in Settings (signed-in browser).';
+  if (/ffmpeg/i.test(e)) return e + ' → Install ffmpeg (see README).';
+  if (/js runtime|javascript|n challenge|signature/i.test(e)) return e + ' → Install Deno and click "Update yt-dlp" in Settings.';
+  if (/could not copy .*cookie|cookie database/i.test(e)) return e + ' → Close that browser, or pick Firefox, or use a cookies.txt.';
+  return e;
+}
+$('#jobs').onclick = async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const id = b.closest('.job').dataset.id, a = b.dataset.a, j = jobs.find(x => x.id === id);
+  try {
+    if (a === 'copy') { await navigator.clipboard.writeText(j.url); return toast('Link copied'); }
+    if (a === 'remove') await api('/api/jobs/' + id, { method: 'DELETE' });
+    else await api(`/api/jobs/${id}/${a}`, { method: 'POST' });
+    poll(true);
+  } catch (err) { toast(err.message, 'err'); }
+};
+$('#filters').onclick = e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; $$('#filters button').forEach(x => x.classList.toggle('on', x === b)); renderJobs(); };
+$('#clearDone').onclick = async () => { await api('/api/jobs/clear', { method: 'POST' }); poll(true); };
+$('#cancelAll').onclick = async () => { if (!jobs.some(j => ACTIVE.includes(j.status))) return toast('Nothing running'); if (!confirm('Stop all running and queued downloads?')) return; await api('/api/jobs/cancel_all', { method: 'POST' }); poll(true); };
+$('#openFolder').onclick = () => api('/api/open_folder', { method: 'POST' }).catch(e => toast(e.message, 'err'));
+
+/* ------------------------------------------------------------ status, drawer */
+async function loadStatus() {
+  status = await api('/api/status');
+  const s = status.settings;
+  const chips = [
+    `<span class="chip ${status.ffmpeg ? '' : 'bad'}" title="${status.ffmpeg ? 'ffmpeg found' : 'Install ffmpeg to merge HD video, convert audio and use extras'}"><i></i>ffmpeg</span>`,
+    `<span class="chip ${status.js_runtime ? '' : 'warn'}" title="${status.js_runtime ? 'JavaScript runtime: ' + status.js_runtime : 'Install Deno: YouTube needs a JS runtime for many formats'}"><i></i>${status.js_runtime || 'no JS runtime'}</span>`,
+    `<span class="chip ${s.cookies_browser || s.cookies_file ? '' : 'warn'}" title="Sign-in for Premium / private videos"><i></i>${s.cookies_browser ? 'signed in via ' + s.cookies_browser : s.cookies_file ? 'cookies.txt' : 'not signed in'}</span>`,
+    `<span class="chip"><i></i>yt-dlp ${esc(status.ytdlp)}</span>`];
+  $('#chips').innerHTML = chips.join('');
+  $('#foot').innerHTML = `Reel ${esc(status.version)} · yt-dlp ${esc(status.ytdlp)} · saving to <span class="mono">${esc(s.output_dir)}</span>`;
+  $('#openFolder').classList.toggle('hide', !status.local);
+  $('#updateBtn').classList.toggle('hide', !status.local);
+  fillSettings();
+}
+function fillSettings() {
+  const s = status.settings;
+  ['output_dir','filename_template','rate_limit','cookies_file','cookies_browser'].forEach(k => $('#s_' + k).value = s[k] || '');
+  $('#s_concurrency').value = s.concurrency; $('#s_conc_v').textContent = s.concurrency;
+  $('#s_playlist_folders').checked = !!s.playlist_folders; $('#s_chime').checked = store.get('chime', true);
+  $('#sysinfo').innerHTML = `Reel ${esc(status.version)} · yt-dlp ${esc(status.ytdlp)} · ffmpeg ${status.ffmpeg ? '✓' : '✗ missing'} · JS runtime ${esc(status.js_runtime || '✗ missing')}<br>YouTube changes often. If downloads start failing, click <b>Update yt-dlp</b> and restart Reel.`;
+}
+$('#s_concurrency').oninput = e => $('#s_conc_v').textContent = e.target.value;
+$('#saveSettings').onclick = async () => {
+  const body = { output_dir: $('#s_output_dir').value.trim(), filename_template: $('#s_filename_template').value.trim(), rate_limit: $('#s_rate_limit').value.trim(),
+    cookies_file: $('#s_cookies_file').value.trim(), cookies_browser: $('#s_cookies_browser').value, concurrency: +$('#s_concurrency').value, playlist_folders: $('#s_playlist_folders').checked };
+  store.set('chime', $('#s_chime').checked);
+  try { await api('/api/settings', { method: 'POST', body }); probes.clear(); await loadStatus(); toast('Settings saved'); } catch (e) { toast(e.message, 'err'); }
+};
+$('#updateBtn').onclick = async e => {
+  const b = e.currentTarget; b.disabled = true; b.lastChild.textContent = 'Updating…';
+  try { const r = await api('/api/update', { method: 'POST' }); toast(r.message, r.ok ? '' : 'err'); } catch (err) { toast(err.message, 'err'); }
+  b.disabled = false; b.lastChild.textContent = 'Update yt-dlp';
+};
+function openDrawer(which) {
+  $('#drawer').classList.add('on'); $('#scrim').classList.add('on');
+  $$('#dtabs button').forEach(b => b.classList.toggle('on', b.dataset.d === which));
+  $$('[data-dpane]').forEach(p => p.classList.toggle('hide', p.dataset.dpane !== which));
+  if (which === 'history') loadHistory(); else fillSettings();
+}
+function closeDrawer() { $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); }
+$('#openSettings').onclick = () => openDrawer('settings');
+$('#openHistory').onclick = () => openDrawer('history');
+$('#closeDrawer').onclick = closeDrawer; $('#scrim').onclick = closeDrawer;
+$('#dtabs').onclick = e => { const b = e.target.closest('button'); if (b) openDrawer(b.dataset.d); };
+
+let hist = [];
+async function loadHistory() { try { hist = (await api('/api/history')).history; } catch { hist = []; } renderHistory(); }
+function renderHistory() {
+  const q = $('#hsearch').value.toLowerCase();
+  const rows = hist.filter(h => !q || (h.title || '').toLowerCase().includes(q) || (h.uploader || '').toLowerCase().includes(q));
+  $('#hlist').innerHTML = rows.length ? rows.map((h, i) => `<div class="hist">${h.thumbnail ? `<img src="${esc(h.thumbnail)}" alt="" loading="lazy">` : '<div class="ph"></div>'}
+    <div style="min-width:0"><div class="t" title="${esc(h.title)}">${esc(h.title)}</div><div class="s">${h.mode === 'audio' ? 'audio' : 'video'} · ${ago(h.finished)}${h.exists ? '' : ' · <span class="gone">file moved/deleted</span>'}</div></div>
+    <div style="display:flex"><button class="x" data-hcopy="${esc(h.url)}" title="Copy link"><svg><use href="#i-copy"/></svg></button><button class="x" data-hagain="${esc(h.url)}" title="Load again"><svg><use href="#i-retry"/></svg></button></div></div>`).join('')
+    : `<div class="note" style="text-align:center;padding:30px">${hist.length ? 'No matches.' : 'Finished downloads will be listed here.'}</div>`;
+}
+$('#hsearch').oninput = renderHistory;
+$('#hclear').onclick = async () => { if (!confirm('Clear download history? Files stay on disk.')) return; await api('/api/history', { method: 'DELETE' }); loadHistory(); };
+$('#hlist').onclick = async e => {
+  const c = e.target.closest('[data-hcopy]'), a = e.target.closest('[data-hagain]');
+  if (c) { await navigator.clipboard.writeText(c.dataset.hcopy); toast('Link copied'); }
+  if (a) { closeDrawer(); setTab('single'); $('#single').value = a.dataset.hagain; loadSingle(a.dataset.hagain); scrollTo({ top: 0, behavior: 'smooth' }); }
+};
+
+/* ------------------------------------------------------------ boot */
+renderPresets(); renderQualities(); emptyPreview(); syncUI(); parseBatch();
+loadStatus().catch(e => toast('Cannot reach Reel: ' + e.message, 'err'));
+poll();
+/* opened from the phone's Share menu (YouTube app → Share → Reel) or a ?url= link */
+const sp = new URLSearchParams(location.search);
+const shared = [sp.get('url'), sp.get('text'), sp.get('title')].filter(Boolean).join(' ');
+if (shared) { routeText(shared); history.replaceState(null, '', '/'); }
+if (sp.get('focus')) setTimeout(() => $('#single').focus(), 300);
+
+/* installable app */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname)))
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBtn').classList.remove('hide'); });
+addEventListener('appinstalled', () => { $('#installBtn').classList.add('hide'); toast('Reel installed'); });
+$('#installBtn').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#installBtn').classList.add('hide'); };
+})();
+</script>
+</body>
+</html>

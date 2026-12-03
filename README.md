@@ -62,6 +62,15 @@ A learning app for a 4-year-old, built from the Turtles Play Home Nursery Syllab
 - Address: `https://sharanuvl1-png.github.io/hey-claude/kids/`. In Chrome on Android tap **⋮ → Add to Home screen → Install** to get it as an app that also works offline.
 - Code: `kids/index.html` (the whole app), `kids/sw.js` (offline), `kids/manifest.webmanifest` and icons. The **Nifty 100 swing board** action publishes it with the site, so a change goes live on that action's next run.
 
+## Reel (YouTube video downloader)
+
+Download videos, **Shorts**, playlists, channels and audio from one link or fifty, with previews, quality and size per format, MP3/M4A/Opus/FLAC, subtitles, cover art, SponsorBlock, trimming, presets, a live queue and history. It runs on your own computer, or on the Android phone itself through Termux, where it installs as an app and shows up in the YouTube app's **Share** menu.
+
+- Computer: install Python, ffmpeg and Deno, then double-click `reel/start.bat` (Windows) or run `reel/start.sh` (Mac and Linux).
+- Android phone: in Termux run `curl -fsSL https://raw.githubusercontent.com/sharanuvl1-png/hey-claude/main/reel/setup-android.sh | bash`, then `reel`, then Chrome **⋮ → Install app**.
+- iPhone: start it on the computer with `--lan` and add the shown address to the Home Screen.
+- Full guide: `reel/README.md`. It isn't published to the website because it needs its own server (yt-dlp) to run. Download only what you own or have permission to keep.
+
 ## Ghumakkad travel site
 
 Moved to its own repository, [ghumakkad](https://github.com/sharanuvl1-png/ghumakkad), at `https://sharanuvl1-png.github.io/ghumakkad/`, so it installs as its own phone app. `travel/index.html` here only redirects the old address.
