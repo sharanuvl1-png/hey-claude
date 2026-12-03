@@ -62,7 +62,7 @@ Time to T1: the median number of trading days this stock took, in the last 2 yea
 | 4 | Tata Consultancy Services Limited (TCS) | ₹2500.0 | 🟢 BUY NOW | ₹2346.2–2490.0 | ₹2297.8 (5%) | ₹2598.6 | 46% | 0.10 | 15% | 11% | 18 |
 | 5 | Bajaj Finance Limited (BAJFINANCE) | ₹1091.1 | 🟢 BUY NOW | ₹1063.7–1085.2 | ₹1049.5 (2%) | ₹1117.0 | 19% | 3.42 | 28% | 27% | 31 |
 
-49 liquid stocks scanned; 16 had a buy setup with risk under 12%.
+50 liquid stocks scanned; 16 had a buy setup with risk under 12%.
 
 ## Top 5 buy setups today: Midcap 150
 
@@ -84,7 +84,7 @@ Time to T1: the median number of trading days this stock took, in the last 2 yea
 | 2 | The Great Eastern Shipping Company Limited (GESHIP) | ₹1647.0 | 🟡 BUY ON DIP | ₹1545.1–1559.4 | ₹1396.2 (10%) | ₹1785.3 | 26% | 0.04 | 119% | 47% | 5 |
 | 3 | Gland Pharma Limited (GLAND) | ₹3471.8 | 🟡 BUY ON DIP | ₹3284.2–3321.2 | ₹3185.2 (4%) | ₹3510.4 | 12% | 0.02 | 58% | 23% | 46 |
 | 4 | Dr. Lal PathLabs Limited (LALPATHLAB) | ₹1992.9 | 🟢 BUY NOW | ₹1924.0–1987.3 | ₹1892.1 (3%) | ₹2051.6 | 23% | 0.08 | 27% | 20% | 57 |
-| 5 | Jyoti CNC Automation Limited (JYOTICNC) | ₹1122.3 | 🟡 BUY ON DIP | ₹1035.6–1060.6 | ₹1000.3 (5%) | ₹1119.8 | 16% | 0.44 | -15% | 18% | 83 |
+| 5 | Jyoti CNC Automation Limited (JYOTICNC) | ₹1122.3 | 🟡 BUY ON DIP | ₹1035.6–1060.6 | ₹1000.3 (5%) | ₹1119.8 | 16% | 0.44 | -15% | 18% | 85 |
 
 98 liquid stocks scanned; 30 had a buy setup with risk under 12%.
 
