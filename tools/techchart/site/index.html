@@ -1754,6 +1754,9 @@ function top5(pool, m) {
   const CAPC = { "Large cap": "var(--brand2)", "Mid cap": "var(--gold)", "Small cap": "#c084fc" };
   const wide = store.get("t5All", false), secPool = pool;
   if (!wide) { const n = new Set(DATA.stocks.map(x => x.symbol)); pool = pool.filter(x => n.has(x.symbol)); }
+  // Price cap (default ₹2,500) and the reward-to-risk bar (default 1.5x) are the user's own settings, saved on this phone.
+  const maxPx = +store.get("t5MaxPx", 2500) || 0, minRR = +store.get("t5RR", 1.5) || 1.5;
+  if (maxPx) pool = pool.filter(x => x.close <= maxPx);
   const r20 = x => ret(x, 20), bySec = {};
   for (const x of secPool) { const v = r20(x); if (x.sector && v != null) (bySec[x.sector] = bySec[x.sector] || []).push(v); }
   const secs = Object.entries(bySec).filter(([, v]) => v.length >= 2).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]).sort((a, b) => b[1] - a[1]);
@@ -1766,7 +1769,7 @@ function top5(pool, m) {
       [mk === "up" || mk === "sideways", mk === "up" ? "Market trending up" : mk === "sideways" ? "Market sideways: OK with smaller size" : mk === "weak" ? "Market weak" : "Market mood unknown"],
       [!!sr && sr.i < half && sr.v > 0, sr ? `${x.sector} ${sr.i < half && sr.v > 0 ? "is" : "is not"} a strong sector (${sr.v >= 0 ? "+" : "−"}${Math.abs(sr.v).toFixed(1)}% in a month, #${sr.i + 1} of ${secs.length})` : "Sector strength unknown"],
       [!!a && a.k === "yes", a && a.k === "yes" ? `Good entry: ${SRS[a.g.k].label.toLowerCase()}` : "Entry not ideal: the support/breakout rule doesn't agree"],
-      [rr >= 2, `Reward is ${fx(Math.max(rr, 0), 1)}× the risk to target 1${rr >= 2 ? "" : " (want 2× or more)"}`],
+      [rr >= minRR - 1e-9, `Reward is ${fx(Math.max(rr, 0), 1)}× the risk to target 1${rr >= minRR - 1e-9 ? "" : ` (want ${minRR}× or more)`}`],
       [!(rd != null && rd >= 0 && rd <= 7), rd == null ? "No results date coming up" : rd < 0 ? `Results already out (${fdate(x.results_date)})` : rd <= 7 ? `Results in ${rd} day${rd === 1 ? "" : "s"} (${fdate(x.results_date)}): a gap could jump the stop` : `Results not for ${rd} days (${fdate(x.results_date)})`]];
     return { x, a, rr, risk, checks, pass: checks.filter(c => c[0]).length };
   }).filter(Boolean).sort((p, q) => q.pass - p.pass || q.x.confidence - p.x.confidence || q.rr - p.rr || q.x.score - p.x.score);
@@ -1788,7 +1791,10 @@ function top5(pool, m) {
   const inp = el("input", { type: "number", inputmode: "numeric", min: "100", step: "100", value: String(riskAmt), "aria-label": "Most you'll lose on one trade, in rupees" });
   inp.addEventListener("change", () => { const v = Math.round(+inp.value); if (v >= 100) { store.set("riskAmt", v); drawHome(); } });
   const chip = (on, label, v) => el("button", { type: "button", class: "t5-chip", "aria-pressed": String(on), text: label, onclick: () => { store.set("t5All", v); drawHome(); } });
-  const out = [el("div", { class: "t5-risk" }, el("span", { text: "Pick from:" }), chip(!wide, "Nifty 100", false), chip(wide, "All caps", true)), el("div", { class: "t5-risk" }, el("span", { text: "Most I'll lose on one trade: ₹" }), inp,
+  const setChip = (k, v, cur, label) => el("button", { type: "button", class: "t5-chip", "aria-pressed": String(cur === v), text: label, onclick: () => { store.set(k, v); drawHome(); } });
+  const out = [el("div", { class: "t5-risk" }, el("span", { text: "Pick from:" }), chip(!wide, "Nifty 100", false), chip(wide, "All caps", true)),
+    el("div", { class: "t5-risk" }, el("span", { text: "Price up to:" }), ...[[1000, "₹1,000"], [2500, "₹2,500"], [5000, "₹5,000"], [0, "Any"]].map(([v, l]) => setChip("t5MaxPx", v, maxPx, l))),
+    el("div", { class: "t5-risk" }, el("span", { text: "Reward at least:" }), ...[1.2, 1.5, 2].map(v => setChip("t5RR", v, minRR, `${v}× risk`))), el("div", { class: "t5-risk" }, el("span", { text: "Most I'll lose on one trade: ₹" }), inp,
     sizeF < 1 ? el("span", { class: "hint", text: `share counts use ${sizeF === 0.5 ? "half" : "¾"} of it today (${m.title.toLowerCase()})` }) : null)];
   if (sitOut) out.push(el("div", { class: "t5-sit" }, el("b", { text: "🪑 Sit out today" }),
     el("span", { class: "hint", style: "color:var(--ink)", text: mk === "weak" ? "The market is weak, so breakouts fail more often. Not buying is the decision today." : rows.length ? (list.length ? `No stock passes all ${NC} checks today. Not buying is a valid decision; the closest ones are below.` : `No stock passes even ${NC - 1} of the ${NC} checks today. Not buying is a valid decision.`) : (wide ? "No Buy now setups today." : "No Buy now setups in the Nifty 100 today. Tap All caps to see mid and small caps.") + " Not buying is a valid decision." })));
