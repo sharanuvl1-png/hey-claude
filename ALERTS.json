@@ -1,45 +1,60 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "alerts": [
   {
-   "id": "buyzone:HINDUNILVR:2026-12-02",
-   "title": "Hindustan Unilever is in the buy zone",
-   "text": "Hindustan Unilever moved from buy on dip to buy now at ₹2,146.5."
+   "id": "buyzone:APOLLOHOSP:2026-12-03",
+   "title": "Apollo Hospitals Enterprise is in the buy zone",
+   "text": "Apollo Hospitals Enterprise moved from buy on dip to buy now at ₹9,384.0."
   },
   {
-   "id": "buyzone:ITC:2026-12-02",
-   "title": "ITC is in the buy zone",
-   "text": "ITC moved from buy on dip to buy now at ₹302.7."
+   "id": "target:BSE:2026-12-03",
+   "title": "BSE reached its target",
+   "text": "BSE closed at ₹4,078.6, at or above the target of ₹3,972.7."
   },
   {
-   "id": "buyzone:LAURUSLABS:2026-12-02",
-   "title": "Laurus Labs is in the buy zone",
-   "text": "Laurus Labs moved from buy on dip to buy now at ₹2,562.9."
+   "id": "buyzone:TCS:2026-12-03",
+   "title": "Tata Consultancy Services is in the buy zone",
+   "text": "Tata Consultancy Services moved from buy on dip to buy now at ₹2,500.0."
   },
   {
-   "id": "target:LODHA:2026-12-02",
-   "title": "Lodha Developers reached its target",
-   "text": "Lodha Developers closed at ₹1,259.0, at or above the target of ₹1,258.5."
+   "id": "buyzone:RELIANCE:2026-12-03",
+   "title": "Reliance Industries is in the buy zone",
+   "text": "Reliance Industries moved from buy on dip to buy now at ₹1,335.7."
   },
   {
-   "id": "buyzone:FEDERALBNK:2026-12-02",
-   "title": "The Federal Bank is in the buy zone",
-   "text": "The Federal Bank moved from buy on dip to buy now at ₹358.4."
+   "id": "buyzone:BAJFINANCE:2026-12-03",
+   "title": "Bajaj Finance is in the buy zone",
+   "text": "Bajaj Finance moved from buy on dip to buy now at ₹1,091.1."
   },
   {
-   "id": "buyzone:CDSL:2026-12-02",
-   "title": "Central Depository Services (India) is in the buy zone",
-   "text": "Central Depository Services (India) moved from buy on dip to buy now at ₹1,427.6."
+   "id": "buyzone:HDFCBANK:2026-12-03",
+   "title": "HDFC Bank is in the buy zone",
+   "text": "HDFC Bank moved from buy on dip to buy now at ₹862.0."
   },
   {
-   "id": "buyzone:KFINTECH:2026-12-02",
-   "title": "KFin Technologies is in the buy zone",
-   "text": "KFin Technologies moved from buy on dip to buy now at ₹959.2."
+   "id": "target:GLAXO:2026-12-03",
+   "title": "GlaxoSmithKline Pharmaceuticals reached its target",
+   "text": "GlaxoSmithKline Pharmaceuticals closed at ₹2,980.1, at or above the target of ₹2,966.7."
   },
   {
-   "id": "buyzone:GESHIP:2026-12-02",
-   "title": "The Great Eastern Shipping Company is in the buy zone",
-   "text": "The Great Eastern Shipping Company moved from buy on dip to buy now at ₹1,662.4."
+   "id": "target:MCX:2026-12-03",
+   "title": "Multi Commodity Exchange of India reached its target",
+   "text": "Multi Commodity Exchange of India closed at ₹4,070.0, at or above the target of ₹4,064.9."
+  },
+  {
+   "id": "buyzone:MCX:2026-12-03",
+   "title": "Multi Commodity Exchange of India is in the buy zone",
+   "text": "Multi Commodity Exchange of India moved from buy on dip to buy now at ₹4,070.0."
+  },
+  {
+   "id": "target:GROWW:2026-12-03",
+   "title": "Billionbrains Garage Ventures reached its target",
+   "text": "Billionbrains Garage Ventures closed at ₹229.6, at or above the target of ₹225.3."
+  },
+  {
+   "id": "news:RELIANCE:ec2d2e905e",
+   "title": "News: Reliance Industries",
+   "text": "Ambani’s Jio takes aim at the US enterprise AI market in $480M venture with Accenture"
   }
  ]
 }
