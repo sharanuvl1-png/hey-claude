@@ -63,9 +63,9 @@ def _inr(v):
     return f"₹{v:,.2f}"
 
 
-def top5(board, context, results, today):
+def top5(board, context, results, today, min_rr=1.5, max_px=2500):
     """Same five checks as the app's "Today's top 5" card, on the Nifty 100: market not weak, sector in the
-    top half by 1-month return, both rules say buy, reward to target 1 at least 2x the risk, and no results
+    top half by 1-month return, both rules say buy, reward to target 1 at least min_rr x the risk, price at most max_px (app defaults 1.5x, ₹2,500), and no results
     in the next 7 days. Returns (rows passing all five, best first; mood)."""
     mood = ((context or {}).get("regime") or {}).get("mood")
     every = [r for g in ("n100", "mid", "small") for r in board.get(g, [])]
@@ -86,12 +86,12 @@ def top5(board, context, results, today):
             sig = hi.sr_signal(r)[0] if (r.get("levels") or {}).get("support") else None
         except Exception:
             sig = None
-        if r["verdict"] not in ("BUY NOW", "BUY ON DIP") or sig not in ("buy", "bo") or r["close"] <= r["stop"]:
+        if r["verdict"] not in ("BUY NOW", "BUY ON DIP") or sig not in ("buy", "bo") or r["close"] <= r["stop"] or (max_px and r["close"] > max_px):
             continue
         rr = (r["targets"][0] - r["close"]) / (r["close"] - r["stop"])
         rd = results.get(r["symbol"]) or r.get("results_date")
         soon = bool(rd) and 0 <= (dt.date.fromisoformat(rd) - today).days <= 7
-        if mood in ("up", "sideways") and r.get("sector") in strong and rr >= 2 and not soon:
+        if mood in ("up", "sideways") and r.get("sector") in strong and rr >= min_rr and not soon:
             out.append((r, rr))
     out.sort(key=lambda t: (-t[0]["confidence"], -t[1], -t[0].get("score", 0)))
     return [t[0] for t in out[:5]], mood
