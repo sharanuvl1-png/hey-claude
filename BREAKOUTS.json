@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-03",
+ "checked_at": "2026-12-05 00:35 IST",
+ "alerts": [],
+ "near": [
+  {
+   "symbol": "SOLARINDS",
+   "price": 20550.0,
+   "level": 20571.59,
+   "gap_pct": 0.1
+  },
+  {
+   "symbol": "ASIANPAINT",
+   "price": 2586.8,
+   "level": 2597.77,
+   "gap_pct": 0.42
+  },
+  {
+   "symbol": "BEL",
+   "price": 424.2,
+   "level": 426.71,
+   "gap_pct": 0.59
+  },
+  {
+   "symbol": "ENRIN",
+   "price": 3418.0,
+   "level": 3440.87,
+   "gap_pct": 0.66
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "price": 9384.0,
+   "level": 9460.05,
+   "gap_pct": 0.8
+  },
+  {
+   "symbol": "INDIGO",
+   "price": 5499.0,
+   "level": 5544.46,
+   "gap_pct": 0.82
+  },
+  {
+   "symbol": "HAL",
+   "price": 5470.0,
+   "level": 5522.12,
+   "gap_pct": 0.94
+  },
+  {
+   "symbol": "TRENT",
+   "price": 3445.0,
+   "level": 3486.78,
+   "gap_pct": 1.2
+  },
+  {
+   "symbol": "EICHERMOT",
+   "price": 8172.0,
+   "level": 8281.79,
+   "gap_pct": 1.33
+  },
+  {
+   "symbol": "TATACAP",
+   "price": 342.15,
+   "level": 348.25,
+   "gap_pct": 1.75
+  },
+  {
+   "symbol": "GAIL",
+   "price": 189.96,
+   "level": 193.35,
+   "gap_pct": 1.75
+  },
+  {
+   "symbol": "LT",
+   "price": 4130.0,
+   "level": 4210.49,
+   "gap_pct": 1.91
+  }
+ ],
+ "rules": {
+  "index_csv": "ind_nifty100list.csv",
+  "level": "resistance",
+  "volume_multiple": 1.5,
+  "volume_avg_days": 50,
+  "require_above_ema": [
+   50,
+   200
+  ],
+  "require_ema200_rising": true,
+  "rsi_min": null,
+  "rsi_max": null,
+  "max_below_52w_high_pct": 25,
+  "min_rs_vs_nifty_pct": 0,
+  "require_market_uptrend": true,
+  "min_close_in_range": null,
+  "max_base_depth_pct": null,
+  "base_days": 15,
+  "max_extension_pct": 4.0,
+  "max_risk_pct": 8,
+  "min_turnover_cr": 5,
+  "stop_atr_below_level": 1.0,
+  "extra_symbols": []
+ },
+ "notes": [],
+ "source": "Yahoo Finance; intraday prices can be up to 15 minutes behind NSE.",
+ "mode": "close",
+ "as_of": "3 Dec",
+ "scanned": 99,
+ "market": {
+  "close": 25648.5,
+  "ema50": 24445.658317420453,
+  "up": true,
+  "ret3m": 0.06511933289886218
+ }
+}
