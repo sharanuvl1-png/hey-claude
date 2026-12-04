@@ -2,49 +2,9 @@
  "date": "2026-12-04",
  "alerts": [
   {
-   "id": "target:PCJEWELLER:2026-12-04",
-   "title": "PCJEWELLER.NS reached its target",
-   "text": "PCJEWELLER.NS closed at ₹15.2, at or above the target of ₹14.9."
-  },
-  {
-   "id": "buyzone:BSE:2026-12-04",
-   "title": "BSE is in the buy zone",
-   "text": "BSE moved from buy on dip to buy now at ₹4,121.4."
-  },
-  {
-   "id": "buyzone:AXISBANK:2026-12-04",
-   "title": "Axis Bank is in the buy zone",
-   "text": "Axis Bank moved from buy on dip to buy now at ₹1,443.0."
-  },
-  {
-   "id": "buyzone:ITC:2026-12-04",
-   "title": "ITC is in the buy zone",
-   "text": "ITC moved from buy on dip to buy now at ₹302.1."
-  },
-  {
-   "id": "buyzone:HEROMOTOCO:2026-12-04",
-   "title": "Hero MotoCorp is in the buy zone",
-   "text": "Hero MotoCorp moved from wait to buy now at ₹5,413.0."
-  },
-  {
-   "id": "buyzone:LAURUSLABS:2026-12-04",
-   "title": "Laurus Labs is in the buy zone",
-   "text": "Laurus Labs moved from buy on dip to buy now at ₹2,592.0."
-  },
-  {
-   "id": "target:GROWW:2026-12-04",
-   "title": "Billionbrains Garage Ventures reached its target",
-   "text": "Billionbrains Garage Ventures closed at ₹241.1, at or above the target of ₹227.9."
-  },
-  {
-   "id": "buyzone:CDSL:2026-12-04",
-   "title": "Central Depository Services (India) is in the buy zone",
-   "text": "Central Depository Services (India) moved from buy on dip to buy now at ₹1,434.0."
-  },
-  {
-   "id": "buyzone:GESHIP:2026-12-04",
-   "title": "The Great Eastern Shipping Company is in the buy zone",
-   "text": "The Great Eastern Shipping Company moved from buy on dip to buy now at ₹1,683.7."
+   "id": "news:RELIANCE:06e01fe6bf",
+   "title": "News: Reliance Industries",
+   "text": "Accenture and India’s Jio to set up $480m enterprise autonomy venture"
   },
   {
    "id": "news:AXISBANK:5de533b925",
