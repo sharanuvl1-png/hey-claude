@@ -39,17 +39,7 @@ Optional phone notifications for your watchlist: add a `WATCHLIST` secret (comma
 
 ## Speak Up (speaking practice app)
 
-A phone app for getting confident faster when you're put on the spot: `https://sharanuvl1-png.github.io/hey-claude/speak/` (Chrome ⋮ → Install app).
-
-- **Hot seat drills:** a random question (business-leader, exec hot seat, leadership, speaking up in meetings, everyday), optional thinking time, then a 30 s to 5 min timer. The chosen framework's steps light up as the time runs, so you always know what to say next.
-- **Frameworks and openers:** PREP, What · So what · Now what, Business lens (customer, cost, revenue, next), Situation · Complication · Resolution, Past · Present · Future and Headline first, plus first-10-seconds lines and ways to buy a few seconds.
-- **Business lens:** what leadership hears behind each support metric, and a translator that turns a people or ops win into a revenue, cost, customer or risk statement using your own numbers (it never invents any).
-- **Warm up for a meeting:** build your first 30 seconds and say it out loud three times, recorded.
-- **Calm in 90 s:** physiological sigh, box breathing, grounding, posture, your first line and a reframe.
-- **Recording and self-review:** listen back, rate five things, note nerves before and after; optional live transcript counts filler words and words per minute.
-- **Progress:** streak, weekly speak-up challenges for real meetings, nerves and self-rating trends.
-
-Everything (ratings, notes, recordings) stays in the phone's browser storage; nothing is uploaded. Code: `speak/`. It's published with the site by the **Nifty 100 swing board** action (any run, or **Run workflow**).
+Moved to its own repository, `speak-up`, at `https://sharanuvl1-png.github.io/speak-up/`, so it installs as its own phone app and never opens inside the swing app. `speak/` here only redirects the old address.
 
 ## Tiki's Learning Island (kids app)
 
