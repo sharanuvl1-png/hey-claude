@@ -7,6 +7,7 @@ on:
       - "lead/**"
       - "tools/**"
       - "kids/**"
+      - "reel/**"
       - ".github/workflows/chart.yml"
       - ".github/workflows/scan.yml"
       - ".github/workflows/breakouts.yml"
@@ -18,6 +19,7 @@ on:
       - "lead/**"
       - "tools/**"
       - "kids/**"
+      - "reel/**"
   workflow_dispatch:
 
 permissions:
