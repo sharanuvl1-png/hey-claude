@@ -219,6 +219,31 @@ def official_check(rows, now):
 
 GLOBAL = [("^GSPC", "S&P 500"), ("^IXIC", "Nasdaq"), ("^DJI", "Dow Jones"), ("^N225", "Nikkei"),
           ("^HSI", "Hang Seng"), ("BZ=F", "Brent crude"), ("INR=X", "USD/INR")]
+# Indian indices for the "Indices today" card: (group, name, Yahoo symbols to try in order). An index whose
+# symbols all fail is left out of the card (never guessed).
+INDICES = [
+    ("main", "Nifty 50", ["^NSEI"]),
+    ("main", "Sensex", ["^BSESN"]),
+    ("main", "Bank Nifty", ["^NSEBANK"]),
+    ("main", "Nifty Midcap 100", ["NIFTY_MIDCAP_100.NS", "^CRSMID"]),
+    ("main", "Nifty Smallcap 100", ["^CNXSC", "NIFTY_SMLCAP_100.NS"]),
+    ("sector", "Nifty IT", ["^CNXIT"]),
+    ("sector", "Nifty Auto", ["^CNXAUTO"]),
+    ("sector", "Nifty Pharma", ["^CNXPHARMA"]),
+    ("sector", "Nifty FMCG", ["^CNXFMCG"]),
+    ("sector", "Nifty Metal", ["^CNXMETAL"]),
+    ("sector", "Nifty Realty", ["^CNXREALTY"]),
+    ("sector", "Nifty Energy", ["^CNXENERGY"]),
+    ("sector", "Nifty PSU Bank", ["^CNXPSUBANK"]),
+    ("sector", "Nifty Private Bank", ["NIFTY_PVT_BANK.NS", "^NIFTYPVTBANK"]),
+    ("sector", "Nifty Financial Services", ["NIFTY_FIN_SERVICE.NS", "^CNXFIN"]),
+    ("sector", "Nifty Media", ["^CNXMEDIA"]),
+    ("sector", "Nifty Infra", ["^CNXINFRA"]),
+    ("sector", "Nifty PSE", ["^CNXPSE"]),
+    ("sector", "Nifty Healthcare", ["NIFTY_HEALTHCARE.NS"]),
+    ("sector", "Nifty Oil & Gas", ["NIFTY_OIL_AND_GAS.NS"]),
+    ("sector", "Nifty Consumer Durables", ["NIFTY_CONSR_DURBL.NS"]),
+]
 NEWS_RSS = "https://news.google.com/rss/search?q=Indian+stock+market+Sensex+Nifty+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
 
 
@@ -230,7 +255,32 @@ def _last_two(sym):
     if len(d) < 2:
         return None
     c, p = float(d["Close"].iloc[-1]), float(d["Close"].iloc[-2])
-    return {"date": d.index[-1].date().isoformat(), "close": round(c, 2), "chg_pct": round((c / p - 1) * 100, 2)}
+    out = {"date": d.index[-1].date().isoformat(), "close": round(c, 2), "chg_pct": round((c / p - 1) * 100, 2)}
+    if len(d) >= 6:  # change over the last 5 sessions (one trading week)
+        out["wk_pct"] = round((c / float(d["Close"].iloc[-6]) - 1) * 100, 2)
+    return out
+
+
+def indices_today():
+    """Today's move for the main Indian indices and the sector indices, from Yahoo daily bars.
+    During market hours the last bar is today's bar so far (Yahoo can lag ~15 minutes)."""
+    rows, missing = [], []
+    for group, name, syms in INDICES:
+        got = None
+        for sym in syms:
+            try:
+                got = _last_two(sym)
+            except Exception:
+                got = None
+            if got:
+                rows.append(dict(got, group=group, name=name, symbol=sym))
+                break
+        if not got:
+            missing.append(name)
+    for r in rows:
+        print(f"  {r['name']} ({r['symbol']}): {r['close']} {r['chg_pct']:+.2f}% on {r['date']}, week {r.get('wk_pct')}")
+    print(f"Indices: {len(rows)} fetched, missing {missing}")
+    return rows, missing
 
 
 def regime_of(nf):
@@ -279,8 +329,8 @@ def news_headlines(n=6):
 def market_context(nf, now):
     """Nifty mood, India VIX, overnight global markets and morning headlines. Anything that can't be
     fetched is left out (never guessed)."""
-    ctx = {"fetched_at": now.isoformat(timespec="minutes"), "regime": None, "vix": None, "global": [], "news": [],
-           "errors": []}
+    ctx = {"fetched_at": now.isoformat(timespec="minutes"), "regime": None, "vix": None, "global": [], "indices": [],
+           "news": [], "errors": []}
     try:
         ctx["regime"] = regime_of(nf)
     except Exception as e:
@@ -299,6 +349,12 @@ def market_context(nf, now):
                 ctx["global"].append(dict(g, symbol=sym, name=name))
         except Exception as e:
             ctx["errors"].append(f"{sym}: {type(e).__name__}")
+    try:
+        ctx["indices"], miss = indices_today()
+        if miss:
+            ctx["errors"].append("indices: " + ", ".join(miss))
+    except Exception as e:
+        ctx["errors"].append(f"indices: {type(e).__name__}")
     try:
         ctx["news"] = news_headlines()
     except Exception as e:

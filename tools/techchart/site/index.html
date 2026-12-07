@@ -107,6 +107,19 @@ body.offline .offline-tag { display: inline-flex }
 .gtile small { color: var(--muted); font: 600 11px var(--mono) }
 .tone { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; font-weight: 600; border: 1px solid color-mix(in srgb, var(--tc) 45%, transparent); background: color-mix(in srgb, var(--tc) 10%, transparent) }
 .tone span { font-size: 20px }
+.ixh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 2px 0 -2px }
+.ixh b { font-size: 14.5px }
+.gtile .w { color: var(--muted); font: 600 11px var(--mono) }
+.ixgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px }
+.ixgrid .gtile { padding: 9px 10px }
+.ixgrid .gtile .p { font-size: 17px }
+.ixs { display: grid; gap: 6px }
+.ixs .r { display: grid; grid-template-columns: minmax(0, 1fr) 64px 92px; gap: 8px; align-items: center; font-size: 13px }
+.ixs .r span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600 }
+.ixs .r .num { text-align: right; font: 700 12.5px var(--mono) }
+.ixs .bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--muted) 18%, transparent); position: relative; overflow: hidden }
+.ixs .bar i { position: absolute; top: 0; bottom: 0; border-radius: 4px }
+.ixs .lbl2 { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px }
 details.fold { border: 1px solid var(--line); border-radius: 14px; background: var(--surface) }
 details.fold > summary { cursor: pointer; list-style: none; padding: 11px 14px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; align-items: center }
 details.fold > summary::-webkit-details-marker { display: none }
@@ -1690,6 +1703,34 @@ function moodHero(m) {
     el("div", {}, el("div", { class: "lbl", style: "margin-bottom:6px", text: "What to do today" }), el("ul", { class: "todo" }, ...tips.map(t => el("li", { text: t })))),
     rest.length ? el("details", {}, el("summary", { class: "hint", style: "cursor:pointer", text: `${rest.length} more tip${rest.length > 1 ? "s" : ""}` }), el("ul", { class: "todo", style: "margin-top:6px" }, ...rest.map(t => el("li", { text: t })))) : null);
 }
+// Indices today: Nifty 50, Sensex, Bank Nifty, Midcap and Smallcap as tiles, then the sector indices that
+// moved most up and down. Real Yahoo prices fetched by the scan; an index that couldn't be fetched is left out.
+function indicesBlock() {
+  const C = DATA.context || {}, I = C.indices || [];
+  if (!I.length) return [];
+  const f = C.fetched_at ? new Date(C.fetched_at) : null, ist = d => d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
+  const fDay = f ? f.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) : null;
+  const fMin = f ? +f.toLocaleString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false }) * 60 + +f.toLocaleString("en-GB", { timeZone: "Asia/Kolkata", minute: "2-digit" }) : 0;
+  const live = r => r.date === fDay && fMin >= 555 && fMin < 930;   // fetched between 9:15 and 15:30 IST on that day
+  const when = I.some(live) ? `so far today, as of ${ist(f)} IST` : `close of ${fdate(I[0].date)}`;
+  const col = v => v > 0.05 ? "var(--up)" : v < -0.05 ? "var(--down)" : "var(--muted)";
+  const M = I.filter(r => r.group === "main"), S = I.filter(r => r.group === "sector").sort((a, b) => b.chg_pct - a.chg_pct);
+  const out = [el("div", { class: "ixh" }, el("b", { text: "📈 Indices today" }), el("span", { class: "hint", text: when }))];
+  if (M.length) out.push(el("div", { class: "ixgrid" }, ...M.map(r => el("div", { class: "gtile", style: `--gc:${col(r.chg_pct)}`, title: r.symbol },
+    el("span", { class: "n", text: r.name.replace(/^Nifty (Midcap|Smallcap)/, "$1") }), el("span", { class: "p", text: `${r.chg_pct > 0 ? "▲" : r.chg_pct < 0 ? "▼" : ""}${pct(r.chg_pct).replace(/^[+−]/, "")}` }),
+    el("small", { text: r.close.toLocaleString("en-IN", { maximumFractionDigits: 0 }) }), r.wk_pct != null ? el("span", { class: "w", text: `week ${pct(r.wk_pct)}` }) : null))));
+  if (S.length) {
+    const top = S.slice(0, 5), bot = S.slice(-3).filter(r => !top.includes(r)).reverse(), mx = Math.max(...S.map(r => Math.abs(r.chg_pct)), 0.5);
+    const row = r => el("div", { class: "r", title: r.symbol }, el("span", { text: r.name.replace(/^Nifty /, "") }), el("span", { class: "num " + dir(r.chg_pct), text: pct(r.chg_pct) }),
+      el("div", { class: "bar" }, el("i", { style: `width:${Math.abs(r.chg_pct) / mx * 50}%;${r.chg_pct >= 0 ? "left:50%" : "right:50%"};background:${col(r.chg_pct)}` })));
+    const up = S.filter(r => r.chg_pct > 0).length;
+    out.push(el("div", { class: "ixs" }, el("span", { class: "lbl2", text: `Top 5 sectors · ${up} of ${S.length} up` }), ...top.map(row),
+      bot.length ? el("span", { class: "lbl2", text: "Weakest" }) : null, ...bot.map(row),
+      S.length > top.length + bot.length ? el("details", { class: "fold" }, el("summary", {}, `All ${S.length} sector indices`), el("div", { class: "fold-b ixs" }, ...S.map(row))) : null));
+  }
+  out.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: `Yahoo Finance prices fetched by the scan (can be delayed about 15 minutes; updates with each scan, not live). Week = last 5 sessions. Information, not advice: the decision is yours.` }));
+  return out;
+}
 function globalBlock() {
   const C = DATA.context || {}, G = C.global || [], N = C.news || [], out = [];
   if (G.length) {
@@ -1830,6 +1871,7 @@ function drawHome() {
   // 1. Market today
   const mk = [head("hx-mkt", "📊", "var(--brand2)", "Market today", "")];
   if (m) mk.push(moodHero(m));
+  mk.push(...indicesBlock());
   mk.push(...globalBlock());
   S.push(["Market", "var(--brand2)", "hx-mkt", mk]);
   // 3. My money: holdings, paper trades and the Buy now record as three tiles.
