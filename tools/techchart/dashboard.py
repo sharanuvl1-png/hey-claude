@@ -311,10 +311,18 @@ def nse_index_closes(today):
         if d.weekday() >= 5:
             continue
         url = f"https://nsearchives.nseindia.com/content/indices/ind_close_all_{d:%d%m%Y}.csv"
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=20) as r:
-                text = r.read().decode("utf-8", "replace")
-        except Exception:
+        text = None
+        for attempt in range(3):  # NSE's archive drops some requests; a 404 (no file that day) is final
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=20) as r:
+                    text = r.read().decode("utf-8", "replace")
+                break
+            except Exception as e:
+                if getattr(e, "code", None) == 404:
+                    break
+                print(f"NSE index file {d}: {type(e).__name__} {getattr(e, 'code', '')}, retrying")
+                time.sleep(3)
+        if not text:
             continue
         out = {}
         for row in csv.DictReader(io.StringIO(text)):
