@@ -1718,10 +1718,10 @@ function indicesBlock() {
   const out = [el("div", { class: "ixh" }, el("b", { text: "📈 Indices today" }), el("span", { class: "hint", text: when }))];
   if (M.length) out.push(el("div", { class: "ixgrid" }, ...M.map(r => el("div", { class: "gtile", style: `--gc:${col(r.chg_pct)}`, title: r.symbol },
     el("span", { class: "n", text: r.name.replace(/^Nifty (Midcap|Smallcap)/, "$1") }), el("span", { class: "p", text: `${r.chg_pct > 0 ? "▲" : r.chg_pct < 0 ? "▼" : ""}${pct(r.chg_pct).replace(/^[+−]/, "")}` }),
-    el("small", { text: r.close.toLocaleString("en-IN", { maximumFractionDigits: 0 }) }), r.wk_pct != null ? el("span", { class: "w", text: `week ${pct(r.wk_pct)}` }) : null))));
+    el("small", { text: r.close.toLocaleString("en-IN", { maximumFractionDigits: 0 }) }), r.date !== I[0].date ? el("span", { class: "w", text: `close of ${fdate(r.date)}` }) : r.wk_pct != null ? el("span", { class: "w", text: `week ${pct(r.wk_pct)}` }) : null))));
   if (S.length) {
     const top = S.slice(0, 5), bot = S.slice(-3).filter(r => !top.includes(r)).reverse(), mx = Math.max(...S.map(r => Math.abs(r.chg_pct)), 0.5);
-    const row = r => el("div", { class: "r", title: r.symbol }, el("span", { text: r.name.replace(/^Nifty /, "") }), el("span", { class: "num " + dir(r.chg_pct), text: pct(r.chg_pct) }),
+    const row = r => el("div", { class: "r", title: r.symbol }, el("span", { text: r.name.replace(/^Nifty /, "") + (r.date !== I[0].date ? ` (${fdate(r.date)})` : "") }), el("span", { class: "num " + dir(r.chg_pct), text: pct(r.chg_pct) }),
       el("div", { class: "bar" }, el("i", { style: `width:${Math.abs(r.chg_pct) / mx * 50}%;${r.chg_pct >= 0 ? "left:50%" : "right:50%"};background:${col(r.chg_pct)}` })));
     const up = S.filter(r => r.chg_pct > 0).length;
     out.push(el("div", { class: "ixs" }, el("span", { class: "lbl2", text: `Top 5 sectors · ${up} of ${S.length} up` }), ...top.map(row),

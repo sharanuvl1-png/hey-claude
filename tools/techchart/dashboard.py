@@ -297,7 +297,50 @@ def nse_indices():
     return out
 
 
-def indices_today():
+def nse_index_closes(today):
+    """{NSE index name: row} from NSE's end-of-day index file (ind_close_all) for the latest day it has
+    published. Used for indices that the live feeds can't give; the row carries that file's date."""
+    import csv
+    import io
+    import urllib.request
+    hdr = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+           "Accept": "*/*", "Referer": "https://www.nseindia.com/"}
+    for back in range(0, 8):
+        d = today - dt.timedelta(days=back)
+        if d.weekday() >= 5:
+            continue
+        url = f"https://nsearchives.nseindia.com/content/indices/ind_close_all_{d:%d%m%Y}.csv"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=20) as r:
+                text = r.read().decode("utf-8", "replace")
+        except Exception:
+            continue
+        out = {}
+        for row in csv.DictReader(io.StringIO(text)):
+            row = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
+            try:
+                out[row["Index Name"].upper()] = {"date": d.isoformat(), "close": round(float(row["Closing Index Value"]), 2),
+                                                  "chg_pct": round(float(row["Change(%)"]), 2)}
+            except (KeyError, ValueError):
+                continue
+        if out:
+            print(f"NSE end-of-day index file {d}: {len(out)} indices")
+            return out
+    return {}
+
+
+def yahoo_find(name):
+    """Look an index up by name on Yahoo (NSE indices only) when its known symbols return nothing."""
+    import yfinance as yf
+    words = [w for w in name.lower().replace("&", " ").split() if w not in ("nifty", "index")]
+    for q in (yf.Search(name, max_results=8, news_count=0).quotes or []):
+        label = f"{q.get('shortname', '')} {q.get('longname', '')}".lower()
+        if q.get("quoteType") == "INDEX" and q.get("exchange") in ("NSI", "NSE") and all(w in label for w in words):
+            return q.get("symbol")
+    return None
+
+
+def indices_today(today=None):
     """Today's move for the main Indian indices and the sector indices, from Yahoo daily bars.
     During market hours the last bar is today's bar so far (Yahoo can lag ~15 minutes)."""
     rows, missing, live = [], [], {}
@@ -320,7 +363,27 @@ def indices_today():
                 rows.append(dict(got, group=group, name=name, symbol=sym, source="Yahoo"))
                 break
         if not got:
+            try:
+                sym = yahoo_find(name)
+                got = _last_two(sym) if sym and sym not in syms else None
+                if got:
+                    rows.append(dict(got, group=group, name=name, symbol=sym, source="Yahoo"))
+            except Exception:
+                got = None
+        if not got:
             missing.append(name)
+    if missing and today:
+        try:
+            eod = nse_index_closes(today)
+        except Exception:
+            eod = {}
+        for group, name, _ in INDICES:
+            e = eod.get(NSE_NAMES.get(name, "-"))
+            if name in missing and e:
+                rows.append(dict(e, group=group, name=name, symbol="NSE close: " + NSE_NAMES[name], source="NSE"))
+                missing.remove(name)
+    order = {n: i for i, (_, n, _) in enumerate(INDICES)}
+    rows.sort(key=lambda r: order[r["name"]])
     for r in rows:
         print(f"  {r['name']} ({r['symbol']}): {r['close']} {r['chg_pct']:+.2f}% on {r['date']}, week {r.get('wk_pct')}")
     print(f"Indices: {len(rows)} fetched, missing {missing}")
@@ -394,7 +457,7 @@ def market_context(nf, now):
         except Exception as e:
             ctx["errors"].append(f"{sym}: {type(e).__name__}")
     try:
-        ctx["indices"], miss = indices_today()
+        ctx["indices"], miss = indices_today(now.date())
         if miss:
             ctx["errors"].append("indices: " + ", ".join(miss))
     except Exception as e:
