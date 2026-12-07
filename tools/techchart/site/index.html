@@ -110,6 +110,9 @@ body.offline .offline-tag { display: inline-flex }
 .ixh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 2px 0 -2px }
 .ixh b { font-size: 14.5px }
 .gtile .w { color: var(--muted); font: 600 11px var(--mono) }
+.ixgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px }
+.ixgrid .gtile { padding: 9px 10px }
+.ixgrid .gtile .p { font-size: 17px }
 .ixs { display: grid; gap: 6px }
 .ixs .r { display: grid; grid-template-columns: minmax(0, 1fr) 64px 92px; gap: 8px; align-items: center; font-size: 13px }
 .ixs .r span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600 }
@@ -1713,8 +1716,8 @@ function indicesBlock() {
   const col = v => v > 0.05 ? "var(--up)" : v < -0.05 ? "var(--down)" : "var(--muted)";
   const M = I.filter(r => r.group === "main"), S = I.filter(r => r.group === "sector").sort((a, b) => b.chg_pct - a.chg_pct);
   const out = [el("div", { class: "ixh" }, el("b", { text: "📈 Indices today" }), el("span", { class: "hint", text: when }))];
-  if (M.length) out.push(el("div", { class: "gstrip" }, ...M.map(r => el("div", { class: "gtile", style: `--gc:${col(r.chg_pct)}`, title: r.symbol },
-    el("span", { class: "n", text: r.name }), el("span", { class: "p", text: `${r.chg_pct > 0 ? "▲ " : r.chg_pct < 0 ? "▼ " : ""}${pct(r.chg_pct)}` }),
+  if (M.length) out.push(el("div", { class: "ixgrid" }, ...M.map(r => el("div", { class: "gtile", style: `--gc:${col(r.chg_pct)}`, title: r.symbol },
+    el("span", { class: "n", text: r.name.replace(/^Nifty (Midcap|Smallcap)/, "$1") }), el("span", { class: "p", text: `${r.chg_pct > 0 ? "▲" : r.chg_pct < 0 ? "▼" : ""}${pct(r.chg_pct).replace(/^[+−]/, "")}` }),
     el("small", { text: r.close.toLocaleString("en-IN", { maximumFractionDigits: 0 }) }), r.wk_pct != null ? el("span", { class: "w", text: `week ${pct(r.wk_pct)}` }) : null))));
   if (S.length) {
     const top = S.slice(0, 5), bot = S.slice(-3).filter(r => !top.includes(r)).reverse(), mx = Math.max(...S.map(r => Math.abs(r.chg_pct)), 0.5);
