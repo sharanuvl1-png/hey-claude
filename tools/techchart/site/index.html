@@ -1728,7 +1728,7 @@ function indicesBlock() {
       bot.length ? el("span", { class: "lbl2", text: "Weakest" }) : null, ...bot.map(row),
       S.length > top.length + bot.length ? el("details", { class: "fold" }, el("summary", {}, `All ${S.length} sector indices`), el("div", { class: "fold-b ixs" }, ...S.map(row))) : null));
   }
-  out.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: `Yahoo Finance prices fetched by the scan (can be delayed about 15 minutes; updates with each scan, not live). Week = last 5 sessions. Information, not advice: the decision is yours.` }));
+  out.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: `${(() => { const n = I.filter(r => r.source === "NSE").length; return n === I.length ? "NSE's own index feed" : n ? "NSE's index feed, Yahoo Finance for the rest" : "Yahoo Finance (can lag about 15 minutes)"; })()}, fetched by the scan, so it updates with each scan, not live. Week = last 5 sessions. Information, not advice: the decision is yours.` }));
   return out;
 }
 function globalBlock() {
