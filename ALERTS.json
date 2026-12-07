@@ -1,15 +1,45 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-07",
  "alerts": [
   {
-   "id": "news:RELIANCE:06e01fe6bf",
-   "title": "News: Reliance Industries",
-   "text": "Accenture and India’s Jio to set up $480m enterprise autonomy venture"
+   "id": "buyzone:HCLTECH:2026-12-07",
+   "title": "HCL Technologies is in the buy zone",
+   "text": "HCL Technologies moved from buy on dip to buy now at ₹1,512.0."
   },
   {
-   "id": "news:AXISBANK:5de533b925",
-   "title": "News: Axis Bank",
-   "text": "Walmart-owned Flipkart names Rohit Bhagat as CEO"
+   "id": "buyzone:BAJFINANCE:2026-12-07",
+   "title": "Bajaj Finance is in the buy zone",
+   "text": "Bajaj Finance moved from buy on dip to buy now at ₹1,087.9."
+  },
+  {
+   "id": "target:ICICIBANK:2026-12-07",
+   "title": "ICICI Bank reached its target",
+   "text": "ICICI Bank closed at ₹1,652.2, at or above the target of ₹1,647.8."
+  },
+  {
+   "id": "buyzone:HDFCBANK:2026-12-07",
+   "title": "HDFC Bank is in the buy zone",
+   "text": "HDFC Bank moved from buy on dip to buy now at ₹869.0."
+  },
+  {
+   "id": "target:GLAXO:2026-12-07",
+   "title": "GlaxoSmithKline Pharmaceuticals reached its target",
+   "text": "GlaxoSmithKline Pharmaceuticals closed at ₹2,985.1, at or above the target of ₹2,965.5."
+  },
+  {
+   "id": "buyzone:GLAXO:2026-12-07",
+   "title": "GlaxoSmithKline Pharmaceuticals is in the buy zone",
+   "text": "GlaxoSmithKline Pharmaceuticals moved from buy on dip to buy now at ₹2,985.1."
+  },
+  {
+   "id": "target:ACUTAAS:2026-12-07",
+   "title": "Acutaas Chemicals reached its target",
+   "text": "Acutaas Chemicals closed at ₹4,337.0, at or above the target of ₹4,211.9."
+  },
+  {
+   "id": "news:MAXHEALTH:cd98720378",
+   "title": "News: Max Healthcare Institute",
+   "text": "3 Indian Growth Stocks With Revenue Growth Over 22%"
   }
  ]
 }
