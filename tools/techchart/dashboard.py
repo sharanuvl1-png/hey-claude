@@ -226,6 +226,7 @@ INDICES = [
     ("main", "Sensex", ["^BSESN"]),
     ("main", "Bank Nifty", ["^NSEBANK"]),
     ("main", "Nifty Midcap 100", ["NIFTY_MIDCAP_100.NS", "^NSEMDCP100", "NIFTYMIDCAP100.NS"]),
+    ("main", "Nifty Midcap 50", ["^NSEMDCP50"]),
     ("main", "Nifty Smallcap 100", ["^CNXSC", "NIFTY_SMLCAP_100.NS", "NIFTYSMLCAP100.NS"]),
     ("sector", "Nifty IT", ["^CNXIT"]),
     ("sector", "Nifty Auto", ["^CNXAUTO"]),
@@ -244,7 +245,7 @@ INDICES = [
     ("sector", "Nifty Oil & Gas", ["NIFTY_OIL_AND_GAS.NS"]),
     ("sector", "Nifty Consumer Durables", ["NIFTY_CONSR_DURBL.NS"]),
 ]
-NSE_NAMES = {'Nifty 50': 'NIFTY 50', 'Bank Nifty': 'NIFTY BANK', 'Nifty Midcap 100': 'NIFTY MIDCAP 100', 'Nifty Smallcap 100': 'NIFTY SMALLCAP 100', 'Nifty IT': 'NIFTY IT', 'Nifty Auto': 'NIFTY AUTO', 'Nifty Pharma': 'NIFTY PHARMA', 'Nifty FMCG': 'NIFTY FMCG', 'Nifty Metal': 'NIFTY METAL', 'Nifty Realty': 'NIFTY REALTY', 'Nifty Energy': 'NIFTY ENERGY', 'Nifty PSU Bank': 'NIFTY PSU BANK', 'Nifty Private Bank': 'NIFTY PRIVATE BANK', 'Nifty Financial Services': 'NIFTY FINANCIAL SERVICES', 'Nifty Media': 'NIFTY MEDIA', 'Nifty Infra': 'NIFTY INFRASTRUCTURE', 'Nifty PSE': 'NIFTY PSE', 'Nifty Healthcare': 'NIFTY HEALTHCARE INDEX', 'Nifty Oil & Gas': 'NIFTY OIL & GAS', 'Nifty Consumer Durables': 'NIFTY CONSUMER DURABLES'}
+NSE_NAMES = {'Nifty 50': 'NIFTY 50', 'Nifty Midcap 50': 'NIFTY MIDCAP 50', 'Bank Nifty': 'NIFTY BANK', 'Nifty Midcap 100': 'NIFTY MIDCAP 100', 'Nifty Smallcap 100': 'NIFTY SMALLCAP 100', 'Nifty IT': 'NIFTY IT', 'Nifty Auto': 'NIFTY AUTO', 'Nifty Pharma': 'NIFTY PHARMA', 'Nifty FMCG': 'NIFTY FMCG', 'Nifty Metal': 'NIFTY METAL', 'Nifty Realty': 'NIFTY REALTY', 'Nifty Energy': 'NIFTY ENERGY', 'Nifty PSU Bank': 'NIFTY PSU BANK', 'Nifty Private Bank': 'NIFTY PRIVATE BANK', 'Nifty Financial Services': 'NIFTY FINANCIAL SERVICES', 'Nifty Media': 'NIFTY MEDIA', 'Nifty Infra': 'NIFTY INFRASTRUCTURE', 'Nifty PSE': 'NIFTY PSE', 'Nifty Healthcare': 'NIFTY HEALTHCARE INDEX', 'Nifty Oil & Gas': 'NIFTY OIL & GAS', 'Nifty Consumer Durables': 'NIFTY CONSUMER DURABLES'}
 NEWS_RSS = "https://news.google.com/rss/search?q=Indian+stock+market+Sensex+Nifty+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
 
 

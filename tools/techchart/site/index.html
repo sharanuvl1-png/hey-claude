@@ -1714,21 +1714,22 @@ function indicesBlock() {
   const live = r => r.date === fDay && fMin >= 555 && fMin < 930;   // fetched between 9:15 and 15:30 IST on that day
   const when = I.some(live) ? `so far today, as of ${ist(f)} IST` : `close of ${fdate(I[0].date)}`;
   const col = v => v > 0.05 ? "var(--up)" : v < -0.05 ? "var(--down)" : "var(--muted)";
-  const M = I.filter(r => r.group === "main"), S = I.filter(r => r.group === "sector").sort((a, b) => b.chg_pct - a.chg_pct);
+  const M = I.filter(r => r.group === "main"), SA = I.filter(r => r.group === "sector").sort((a, b) => b.chg_pct - a.chg_pct);
+  const S = SA.filter(r => r.date === I[0].date);   // rank only sectors from the same day as the Nifty 50; older ones go in the fold
   const out = [el("div", { class: "ixh" }, el("b", { text: "📈 Indices today" }), el("span", { class: "hint", text: when }))];
   if (M.length) out.push(el("div", { class: "ixgrid" }, ...M.map(r => el("div", { class: "gtile", style: `--gc:${col(r.chg_pct)}`, title: r.symbol },
     el("span", { class: "n", text: r.name.replace(/^Nifty (Midcap|Smallcap)/, "$1") }), el("span", { class: "p", text: `${r.chg_pct > 0 ? "▲" : r.chg_pct < 0 ? "▼" : ""}${pct(r.chg_pct).replace(/^[+−]/, "")}` }),
     el("small", { text: r.close.toLocaleString("en-IN", { maximumFractionDigits: 0 }) }), r.date !== I[0].date ? el("span", { class: "w", text: `close of ${fdate(r.date)}` }) : r.wk_pct != null ? el("span", { class: "w", text: `week ${pct(r.wk_pct)}` }) : null))));
-  if (S.length) {
-    const top = S.slice(0, 5), bot = S.slice(-3).filter(r => !top.includes(r)).reverse(), mx = Math.max(...S.map(r => Math.abs(r.chg_pct)), 0.5);
+  if (SA.length) {
+    const top = S.slice(0, 5), bot = S.slice(-3).filter(r => !top.includes(r)).reverse(), mx = Math.max(...SA.map(r => Math.abs(r.chg_pct)), 0.5);
     const row = r => el("div", { class: "r", title: r.symbol }, el("span", { text: r.name.replace(/^Nifty /, "") + (r.date !== I[0].date ? ` (${fdate(r.date)})` : "") }), el("span", { class: "num " + dir(r.chg_pct), text: pct(r.chg_pct) }),
       el("div", { class: "bar" }, el("i", { style: `width:${Math.abs(r.chg_pct) / mx * 50}%;${r.chg_pct >= 0 ? "left:50%" : "right:50%"};background:${col(r.chg_pct)}` })));
     const up = S.filter(r => r.chg_pct > 0).length;
     out.push(el("div", { class: "ixs" }, el("span", { class: "lbl2", text: `Top 5 sectors · ${up} of ${S.length} up` }), ...top.map(row),
       bot.length ? el("span", { class: "lbl2", text: "Weakest" }) : null, ...bot.map(row),
-      S.length > top.length + bot.length ? el("details", { class: "fold" }, el("summary", {}, `All ${S.length} sector indices`), el("div", { class: "fold-b ixs" }, ...S.map(row))) : null));
+      SA.length > top.length + bot.length ? el("details", { class: "fold" }, el("summary", {}, `All ${SA.length} sector indices`), el("div", { class: "fold-b ixs" }, ...SA.map(row))) : null));
   }
-  out.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: `${(() => { const n = I.filter(r => r.source === "NSE").length; return n === I.length ? "NSE's own index feed" : n ? "NSE's index feed, Yahoo Finance for the rest" : "Yahoo Finance (can lag about 15 minutes)"; })()}, fetched by the scan, so it updates with each scan, not live. Week = last 5 sessions. Information, not advice: the decision is yours.` }));
+  out.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: `${(() => { const n = I.filter(r => r.source === "NSE").length; return n === I.length ? "NSE's own index data" : n ? "Yahoo Finance (can lag about 15 minutes), and NSE's official close where Yahoo has none" : "Yahoo Finance (can lag about 15 minutes)"; })()}, fetched by the scan, so it updates with each scan, not live. Week = last 5 sessions. Information, not advice: the decision is yours.` }));
   return out;
 }
 function globalBlock() {
