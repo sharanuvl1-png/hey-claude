@@ -2,26 +2,6 @@
  "date": "2026-12-08",
  "alerts": [
   {
-   "id": "buyzone:HINDUNILVR:2026-12-08",
-   "title": "Hindustan Unilever is in the buy zone",
-   "text": "Hindustan Unilever moved from buy on dip to buy now at ₹2,221.7."
-  },
-  {
-   "id": "target:ICICIBANK:2026-12-08",
-   "title": "ICICI Bank reached its target",
-   "text": "ICICI Bank closed at ₹1,657.0, at or above the target of ₹1,644.0."
-  },
-  {
-   "id": "target:GROWW:2026-12-08",
-   "title": "Billionbrains Garage Ventures reached its target",
-   "text": "Billionbrains Garage Ventures closed at ₹235.2, at or above the target of ₹234.7."
-  },
-  {
-   "id": "target:PETRONET:2026-12-08",
-   "title": "Petronet LNG reached its target",
-   "text": "Petronet LNG closed at ₹336.9, at or above the target of ₹335.7."
-  },
-  {
    "id": "news:JYOTICNC:c0e75699be",
    "title": "News: Jyoti CNC Automation",
    "text": "Jyoti CNC Automation Heads 3 Indian Growth Stocks To Watch"
@@ -30,6 +10,11 @@
    "id": "news:INFY:d6c689627a",
    "title": "News: Infosys",
    "text": "Asian Equities Traded in the US as American Depositary Receipts Decline in Monday Trading"
+  },
+  {
+   "id": "news:HDFCBANK:676fa9bac0",
+   "title": "News: HDFC Bank",
+   "text": "HDFC Bank Limited (HDB) Faces Margin and Leadership Challenges: Can India’s Banking Giant Regain Investor Confidence?"
   }
  ]
 }
