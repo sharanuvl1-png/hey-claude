@@ -1,45 +1,35 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "alerts": [
   {
-   "id": "buyzone:HCLTECH:2026-12-07",
-   "title": "HCL Technologies is in the buy zone",
-   "text": "HCL Technologies moved from buy on dip to buy now at ₹1,512.0."
+   "id": "buyzone:HINDUNILVR:2026-12-08",
+   "title": "Hindustan Unilever is in the buy zone",
+   "text": "Hindustan Unilever moved from buy on dip to buy now at ₹2,221.7."
   },
   {
-   "id": "buyzone:BAJFINANCE:2026-12-07",
-   "title": "Bajaj Finance is in the buy zone",
-   "text": "Bajaj Finance moved from buy on dip to buy now at ₹1,087.9."
-  },
-  {
-   "id": "target:ICICIBANK:2026-12-07",
+   "id": "target:ICICIBANK:2026-12-08",
    "title": "ICICI Bank reached its target",
-   "text": "ICICI Bank closed at ₹1,652.2, at or above the target of ₹1,647.8."
+   "text": "ICICI Bank closed at ₹1,657.0, at or above the target of ₹1,644.0."
   },
   {
-   "id": "buyzone:HDFCBANK:2026-12-07",
-   "title": "HDFC Bank is in the buy zone",
-   "text": "HDFC Bank moved from buy on dip to buy now at ₹869.0."
+   "id": "target:GROWW:2026-12-08",
+   "title": "Billionbrains Garage Ventures reached its target",
+   "text": "Billionbrains Garage Ventures closed at ₹235.2, at or above the target of ₹234.7."
   },
   {
-   "id": "target:GLAXO:2026-12-07",
-   "title": "GlaxoSmithKline Pharmaceuticals reached its target",
-   "text": "GlaxoSmithKline Pharmaceuticals closed at ₹2,985.1, at or above the target of ₹2,965.5."
+   "id": "target:PETRONET:2026-12-08",
+   "title": "Petronet LNG reached its target",
+   "text": "Petronet LNG closed at ₹336.9, at or above the target of ₹335.7."
   },
   {
-   "id": "buyzone:GLAXO:2026-12-07",
-   "title": "GlaxoSmithKline Pharmaceuticals is in the buy zone",
-   "text": "GlaxoSmithKline Pharmaceuticals moved from buy on dip to buy now at ₹2,985.1."
+   "id": "news:JYOTICNC:c0e75699be",
+   "title": "News: Jyoti CNC Automation",
+   "text": "Jyoti CNC Automation Heads 3 Indian Growth Stocks To Watch"
   },
   {
-   "id": "target:ACUTAAS:2026-12-07",
-   "title": "Acutaas Chemicals reached its target",
-   "text": "Acutaas Chemicals closed at ₹4,337.0, at or above the target of ₹4,211.9."
-  },
-  {
-   "id": "news:MAXHEALTH:cd98720378",
-   "title": "News: Max Healthcare Institute",
-   "text": "3 Indian Growth Stocks With Revenue Growth Over 22%"
+   "id": "news:INFY:d6c689627a",
+   "title": "News: Infosys",
+   "text": "Asian Equities Traded in the US as American Depositary Receipts Decline in Monday Trading"
   }
  ]
 }
