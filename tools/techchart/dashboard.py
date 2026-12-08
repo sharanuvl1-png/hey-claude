@@ -219,14 +219,15 @@ def official_check(rows, now):
 
 GLOBAL = [("^GSPC", "S&P 500"), ("^IXIC", "Nasdaq"), ("^DJI", "Dow Jones"), ("^N225", "Nikkei"),
           ("^HSI", "Hang Seng"), ("BZ=F", "Brent crude"), ("INR=X", "USD/INR")]
-# Indian indices for the "Indices today" card: (group, name, Yahoo symbols to try in order). An index whose
-# symbols all fail is left out of the card (never guessed).
+# Indian indices for the "Indices today" card: (group, name, Yahoo symbols to try in order). NSE's own live
+# index feed is tried first (NSE_NAMES); Yahoo fills any it misses. An index neither has is left out (never guessed).
 INDICES = [
     ("main", "Nifty 50", ["^NSEI"]),
     ("main", "Sensex", ["^BSESN"]),
     ("main", "Bank Nifty", ["^NSEBANK"]),
-    ("main", "Nifty Midcap 100", ["NIFTY_MIDCAP_100.NS", "^CRSMID"]),
-    ("main", "Nifty Smallcap 100", ["^CNXSC", "NIFTY_SMLCAP_100.NS"]),
+    ("main", "Nifty Midcap 100", ["NIFTY_MIDCAP_100.NS", "^NSEMDCP100", "NIFTYMIDCAP100.NS"]),
+    ("main", "Nifty Midcap 50", ["^NSEMDCP50"]),
+    ("main", "Nifty Smallcap 100", ["^CNXSC", "NIFTY_SMLCAP_100.NS", "NIFTYSMLCAP100.NS"]),
     ("sector", "Nifty IT", ["^CNXIT"]),
     ("sector", "Nifty Auto", ["^CNXAUTO"]),
     ("sector", "Nifty Pharma", ["^CNXPHARMA"]),
@@ -240,10 +241,11 @@ INDICES = [
     ("sector", "Nifty Media", ["^CNXMEDIA"]),
     ("sector", "Nifty Infra", ["^CNXINFRA"]),
     ("sector", "Nifty PSE", ["^CNXPSE"]),
-    ("sector", "Nifty Healthcare", ["NIFTY_HEALTHCARE.NS"]),
+    ("sector", "Nifty Healthcare", ["NIFTY_HEALTHCARE.NS", "NIFTY_HEALTHCARE_INDEX.NS"]),
     ("sector", "Nifty Oil & Gas", ["NIFTY_OIL_AND_GAS.NS"]),
     ("sector", "Nifty Consumer Durables", ["NIFTY_CONSR_DURBL.NS"]),
 ]
+NSE_NAMES = {'Nifty 50': 'NIFTY 50', 'Nifty Midcap 50': 'NIFTY MIDCAP 50', 'Bank Nifty': 'NIFTY BANK', 'Nifty Midcap 100': 'NIFTY MIDCAP 100', 'Nifty Smallcap 100': 'NIFTY SMALLCAP 100', 'Nifty IT': 'NIFTY IT', 'Nifty Auto': 'NIFTY AUTO', 'Nifty Pharma': 'NIFTY PHARMA', 'Nifty FMCG': 'NIFTY FMCG', 'Nifty Metal': 'NIFTY METAL', 'Nifty Realty': 'NIFTY REALTY', 'Nifty Energy': 'NIFTY ENERGY', 'Nifty PSU Bank': 'NIFTY PSU BANK', 'Nifty Private Bank': 'NIFTY PRIVATE BANK', 'Nifty Financial Services': 'NIFTY FINANCIAL SERVICES', 'Nifty Media': 'NIFTY MEDIA', 'Nifty Infra': 'NIFTY INFRASTRUCTURE', 'Nifty PSE': 'NIFTY PSE', 'Nifty Healthcare': 'NIFTY HEALTHCARE INDEX', 'Nifty Oil & Gas': 'NIFTY OIL & GAS', 'Nifty Consumer Durables': 'NIFTY CONSUMER DURABLES'}
 NEWS_RSS = "https://news.google.com/rss/search?q=Indian+stock+market+Sensex+Nifty+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
 
 
@@ -261,11 +263,105 @@ def _last_two(sym):
     return out
 
 
-def indices_today():
+def nse_indices():
+    """{NSE index name: {date, close, chg_pct, wk_pct?}} from NSE's own live index feed (allIndices)."""
+    import http.cookiejar
+    import urllib.request
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    op.addheaders = [("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"),
+                     ("Accept", "application/json,text/html;q=0.9,*/*;q=0.8"), ("Accept-Language", "en-IN,en;q=0.9"),
+                     ("Referer", "https://www.nseindia.com/market-data/live-market-indices")]
+    op.open("https://www.nseindia.com/", timeout=20).read()
+    js = json.loads(op.open("https://www.nseindia.com/api/allIndices", timeout=20).read())
+    ts = js.get("timestamp") or ""
+    try:
+        day = dt.datetime.strptime(ts.split()[0], "%d-%b-%Y").date().isoformat()
+    except Exception:
+        day = None
+    out = {}
+    for r in js.get("data", []):
+        try:
+            last, prev = float(r["last"]), float(r["previousClose"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not day or not prev:
+            continue
+        row = {"date": day, "close": round(last, 2), "chg_pct": round((last / prev - 1) * 100, 2), "nse_time": ts}
+        try:
+            wk = float(r.get("oneWeekAgoVal") or r.get("oneWeekAgo") or 0)
+            if wk:
+                row["wk_pct"] = round((last / wk - 1) * 100, 2)
+        except (TypeError, ValueError):
+            pass
+        out[(r.get("index") or "").strip().upper()] = row
+    print(f"NSE index feed: {len(out)} indices at {ts}")
+    return out
+
+
+def nse_index_closes(today):
+    """{NSE index name: row} from NSE's end-of-day index file (ind_close_all) for the latest day it has
+    published. Used for indices that the live feeds can't give; the row carries that file's date."""
+    import csv
+    import io
+    import urllib.request
+    hdr = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+           "Accept": "*/*", "Referer": "https://www.nseindia.com/"}
+    for back in range(0, 8):
+        d = today - dt.timedelta(days=back)
+        if d.weekday() >= 5:
+            continue
+        url = f"https://nsearchives.nseindia.com/content/indices/ind_close_all_{d:%d%m%Y}.csv"
+        text = None
+        for attempt in range(3):  # NSE's archive drops some requests; a 404 (no file that day) is final
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=20) as r:
+                    text = r.read().decode("utf-8", "replace")
+                break
+            except Exception as e:
+                if getattr(e, "code", None) == 404:
+                    break
+                print(f"NSE index file {d}: {type(e).__name__} {getattr(e, 'code', '')}, retrying")
+                time.sleep(3)
+        if not text:
+            continue
+        out = {}
+        for row in csv.DictReader(io.StringIO(text)):
+            row = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
+            try:
+                out[row["Index Name"].upper()] = {"date": d.isoformat(), "close": round(float(row["Closing Index Value"]), 2),
+                                                  "chg_pct": round(float(row["Change(%)"]), 2)}
+            except (KeyError, ValueError):
+                continue
+        if out:
+            print(f"NSE end-of-day index file {d}: {len(out)} indices")
+            return out
+    return {}
+
+
+def yahoo_find(name):
+    """Look an index up by name on Yahoo (NSE indices only) when its known symbols return nothing."""
+    import yfinance as yf
+    words = [w for w in name.lower().replace("&", " ").split() if w not in ("nifty", "index")]
+    for q in (yf.Search(name, max_results=8, news_count=0).quotes or []):
+        label = f"{q.get('shortname', '')} {q.get('longname', '')}".lower()
+        if q.get("quoteType") == "INDEX" and q.get("exchange") in ("NSI", "NSE") and all(w in label for w in words):
+            return q.get("symbol")
+    return None
+
+
+def indices_today(today=None):
     """Today's move for the main Indian indices and the sector indices, from Yahoo daily bars.
     During market hours the last bar is today's bar so far (Yahoo can lag ~15 minutes)."""
-    rows, missing = [], []
+    rows, missing, live = [], [], {}
+    try:
+        live = nse_indices()
+    except Exception as e:
+        print(f"NSE index feed unavailable ({type(e).__name__}); using Yahoo")
     for group, name, syms in INDICES:
+        n = live.get(NSE_NAMES.get(name, ""))
+        if n:
+            rows.append(dict(n, group=group, name=name, symbol="NSE: " + NSE_NAMES[name], source="NSE"))
+            continue
         got = None
         for sym in syms:
             try:
@@ -273,10 +369,30 @@ def indices_today():
             except Exception:
                 got = None
             if got:
-                rows.append(dict(got, group=group, name=name, symbol=sym))
+                rows.append(dict(got, group=group, name=name, symbol=sym, source="Yahoo"))
                 break
         if not got:
+            try:
+                sym = yahoo_find(name)
+                got = _last_two(sym) if sym and sym not in syms else None
+                if got:
+                    rows.append(dict(got, group=group, name=name, symbol=sym, source="Yahoo"))
+            except Exception:
+                got = None
+        if not got:
             missing.append(name)
+    if missing and today:
+        try:
+            eod = nse_index_closes(today)
+        except Exception:
+            eod = {}
+        for group, name, _ in INDICES:
+            e = eod.get(NSE_NAMES.get(name, "-"))
+            if name in missing and e:
+                rows.append(dict(e, group=group, name=name, symbol="NSE close: " + NSE_NAMES[name], source="NSE"))
+                missing.remove(name)
+    order = {n: i for i, (_, n, _) in enumerate(INDICES)}
+    rows.sort(key=lambda r: order[r["name"]])
     for r in rows:
         print(f"  {r['name']} ({r['symbol']}): {r['close']} {r['chg_pct']:+.2f}% on {r['date']}, week {r.get('wk_pct')}")
     print(f"Indices: {len(rows)} fetched, missing {missing}")
@@ -350,7 +466,7 @@ def market_context(nf, now):
         except Exception as e:
             ctx["errors"].append(f"{sym}: {type(e).__name__}")
     try:
-        ctx["indices"], miss = indices_today()
+        ctx["indices"], miss = indices_today(now.date())
         if miss:
             ctx["errors"].append("indices: " + ", ".join(miss))
     except Exception as e:
