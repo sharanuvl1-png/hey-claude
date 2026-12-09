@@ -25,6 +25,7 @@ if ($Uninstall) {
     Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Desktop "Claude $p.lnk"), (Join-Path $Desktop "Claude $p sign-in.lnk")
   }
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $StartMenu
+  if (Test-Path $Launcher) { & $Launcher -Name Office -Cleanup }
   if ($RemoveData) { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $Root }
   else { Remove-Item -Force -ErrorAction SilentlyContinue $Launcher }
   Write-Host 'Claude Dual removed.' -ForegroundColor Green
@@ -85,5 +86,4 @@ Write-Host 'Done! You now have these shortcuts on your Desktop and in Start:' -F
 $Profiles | ForEach-Object { Write-Host "   Claude $_" }
 Write-Host ''
 Write-Host 'Open "Claude Personal" first, then "Claude Office" and sign in with your office account.'
-Write-Host 'If the browser says "Finish sign-in in the Claude app": right-click "Open Claude",'
-Write-Host 'choose "Copy link", then open the "Claude Office sign-in" shortcut.'
+Write-Host 'To sign in to Office: open the "Claude Office sign-in" icon first, then sign in.'

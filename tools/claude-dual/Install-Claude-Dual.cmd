@@ -22,15 +22,56 @@ $LauncherCode = @'
 #>
 param(
   [string]$Name = 'Office',
-  [switch]$FinishSignIn   # take the claude:// sign-in link from the clipboard and hand it to this profile
+  [switch]$FinishSignIn,  # get ready to catch the browser's claude:// sign-in link for this profile
+  [string]$Url,           # a claude:// link to hand to this profile (used by the sign-in catcher)
+  [switch]$Cleanup        # put the claude:// link handler back the way it was
 )
 $ErrorActionPreference = 'Stop'
 $Root = Join-Path $env:LOCALAPPDATA 'ClaudeDual'
 
 function Show-Error($msg) {
+  if ($env:CLAUDEDUAL_NOUI) { Write-Output "ERROR: $msg"; return }
   Add-Type -AssemblyName PresentationFramework | Out-Null
   [System.Windows.MessageBox]::Show($msg, 'Claude Dual') | Out-Null
 }
+
+# ---- Sign-in catcher -------------------------------------------------------
+# Browser sign-in ends with a claude:// link that Windows sends to the normal
+# (Personal) app. For a few minutes we point claude:// links at this profile
+# instead, then put everything back exactly as it was.
+$ClassKey = 'HKCU:\Software\Classes\claude'
+$StateKey = 'HKCU:\Software\ClaudeDual'
+
+function Enable-Catcher {
+  New-Item -Path $StateKey -Force | Out-Null
+  $existed = Test-Path "$ClassKey\shell\open\command"
+  $prev = ''
+  if ($existed) { $prev = (Get-Item "$ClassKey\shell\open\command").GetValue('') }
+  if (-not (Get-ItemProperty $StateKey -Name CatcherOn -ErrorAction SilentlyContinue)) {
+    Set-ItemProperty $StateKey -Name PrevExisted -Value ([int]$existed)
+    Set-ItemProperty $StateKey -Name PrevCommand -Value ([string]$prev)
+  }
+  Set-ItemProperty $StateKey -Name CatcherOn -Value 1
+  New-Item -Path "$ClassKey\shell\open\command" -Force | Out-Null
+  Set-ItemProperty $ClassKey -Name '(default)' -Value 'URL:Claude'
+  Set-ItemProperty $ClassKey -Name 'URL Protocol' -Value ''
+  $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  $cmd = "`"$ps`" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`" -Name $Name -Url `"%1`""
+  Set-ItemProperty "$ClassKey\shell\open\command" -Name '(default)' -Value $cmd
+}
+
+function Disable-Catcher {
+  $st = Get-ItemProperty $StateKey -ErrorAction SilentlyContinue
+  if (-not $st -or -not $st.CatcherOn) { return }
+  if ($st.PrevExisted -eq 1) {
+    Set-ItemProperty "$ClassKey\shell\open\command" -Name '(default)' -Value $st.PrevCommand
+  } else {
+    Remove-Item -Path $ClassKey -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  Remove-ItemProperty $StateKey -Name CatcherOn, PrevExisted, PrevCommand -ErrorAction SilentlyContinue
+}
+
+if ($Cleanup) { Disable-Catcher; exit 0 }
 
 function Get-ClaudeStore {
   # Microsoft Store / MSIX install (the default from claude.ai/download today)
@@ -94,16 +135,41 @@ $dataDir = Join-Path $Root $Name
 New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
 
 $argsList = @("--user-data-dir=`"$dataDir`"")
-if ($FinishSignIn) {
+
+
+function Show-Info($msg) {
+  if ($env:CLAUDEDUAL_NOUI) { Write-Output $msg; return }
+  Add-Type -AssemblyName PresentationFramework | Out-Null
+  [System.Windows.MessageBox]::Show($msg, "Claude $Name sign-in") | Out-Null
+}
+
+if ($Url) {
+  Disable-Catcher
+  $argsList += "`"$Url`""
+}
+elseif ($FinishSignIn) {
   Add-Type -AssemblyName System.Windows.Forms | Out-Null
-  $link = ([System.Windows.Forms.Clipboard]::GetText()).Trim()
-  if ($link -notmatch '^claude://') {
-    Show-Error ("No Claude sign-in link copied yet.`n`n" +
-      "1. In the browser page that says 'Finish sign-in in the Claude app', right-click the 'Open Claude' button.`n" +
-      "2. Choose 'Copy link'.`n3. Open 'Claude $Name sign-in' again.")
-    exit 1
+  $clip = ''
+  try { $clip = ([System.Windows.Forms.Clipboard]::GetText()).Trim() } catch {}
+  if ($clip -match '^claude://') {
+    # Backup path: the user copied the "Open Claude" link.
+    [System.Windows.Forms.Clipboard]::Clear()
+    $argsList += "`"$clip`""
+  } else {
+    Enable-Catcher
+    # Undo automatically after 5 minutes even if no link arrives.
+    $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    Start-Process $ps -WindowStyle Hidden -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-Command',
+      "Start-Sleep 300; & '$PSCommandPath' -Name $Name -Cleanup ; exit") | Out-Null
+    if (-not (Get-Process claude -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $claude.Exe })) {
+      Start-Process -FilePath $claude.Exe -ArgumentList $argsList -WorkingDirectory (Split-Path $claude.Exe)
+    }
+    Show-Info ("Ready to sign in to Claude $Name.`n`n" +
+      "1. In the Claude $Name window, sign in with your $Name account.`n" +
+      "2. When the browser says 'Finish sign-in in the Claude app', click 'Open Claude' (choose Allow/Open if asked).`n`n" +
+      "It will now finish in Claude $Name.")
+    exit 0
   }
-  $argsList += "`"$link`""
 }
 
 # A separate --user-data-dir gives this window its own sign-in, chats cache,
@@ -134,6 +200,7 @@ if ($Uninstall) {
     Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Desktop "Claude $p.lnk"), (Join-Path $Desktop "Claude $p sign-in.lnk")
   }
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $StartMenu
+  if (Test-Path $Launcher) { & $Launcher -Name Office -Cleanup }
   if ($RemoveData) { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $Root }
   else { Remove-Item -Force -ErrorAction SilentlyContinue $Launcher }
   Write-Host 'Claude Dual removed.' -ForegroundColor Green
@@ -194,5 +261,4 @@ Write-Host 'Done! You now have these shortcuts on your Desktop and in Start:' -F
 $Profiles | ForEach-Object { Write-Host "   Claude $_" }
 Write-Host ''
 Write-Host 'Open "Claude Personal" first, then "Claude Office" and sign in with your office account.'
-Write-Host 'If the browser says "Finish sign-in in the Claude app": right-click "Open Claude",'
-Write-Host 'choose "Copy link", then open the "Claude Office sign-in" shortcut.'
+Write-Host 'To sign in to Office: open the "Claude Office sign-in" icon first, then sign in.'
