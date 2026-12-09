@@ -22,7 +22,7 @@ $StartMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Claude Dual'
 
 if ($Uninstall) {
   foreach ($p in $Profiles) {
-    Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Desktop "Claude $p.lnk")
+    Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Desktop "Claude $p.lnk"), (Join-Path $Desktop "Claude $p sign-in.lnk")
   }
   Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $StartMenu
   if ($RemoveData) { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $Root }
@@ -67,6 +67,16 @@ foreach ($p in $Profiles) {
     $lnk.Description      = "Claude ($p)"
     $lnk.WindowStyle      = 7   # start minimized so no console flashes
     $lnk.Save()
+    if ($p -ne 'Personal') {
+      $lnk = $shell.CreateShortcut((Join-Path $dir "Claude $p sign-in.lnk"))
+      $lnk.TargetPath       = $ps
+      $lnk.Arguments        = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -STA -File `"$Launcher`" -Name $p -FinishSignIn"
+      $lnk.WorkingDirectory = $Root
+      $lnk.IconLocation     = $script:IconLocation
+      $lnk.Description      = "Finish Claude ($p) sign-in from a copied link"
+      $lnk.WindowStyle      = 7
+      $lnk.Save()
+    }
   }
 }
 
@@ -75,5 +85,5 @@ Write-Host 'Done! You now have these shortcuts on your Desktop and in Start:' -F
 $Profiles | ForEach-Object { Write-Host "   Claude $_" }
 Write-Host ''
 Write-Host 'Open "Claude Personal" first, then "Claude Office" and sign in with your office account.'
-Write-Host 'Tip: in the Office window use "Continue with email" and type the code, so the sign-in'
-Write-Host 'does not jump to your Personal window.'
+Write-Host 'If the browser says "Finish sign-in in the Claude app": right-click "Open Claude",'
+Write-Host 'choose "Copy link", then open the "Claude Office sign-in" shortcut.'

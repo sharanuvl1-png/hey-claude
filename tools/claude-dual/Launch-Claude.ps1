@@ -4,12 +4,16 @@
   -Name Personal  : the normal Claude app (your existing sign-in, nothing changes)
   -Name Office    : a second, fully separate Claude with its own data folder
   Any other name     : another separate Claude (e.g. -Name Test)
+  -FinishSignIn      : after signing in through the browser, right-click
+                       "Open Claude" > Copy link, then run this. It sends the
+                       sign-in to this profile instead of the normal app.
 
   The Claude program is found fresh on every launch, so app updates do not
   break the shortcuts.
 #>
 param(
-  [string]$Name = 'Office'
+  [string]$Name = 'Office',
+  [switch]$FinishSignIn   # take the claude:// sign-in link from the clipboard and hand it to this profile
 )
 $ErrorActionPreference = 'Stop'
 $Root = Join-Path $env:LOCALAPPDATA 'ClaudeDual'
@@ -80,6 +84,19 @@ if (-not $claude.Exe -or -not (Test-Path $claude.Exe)) {
 $dataDir = Join-Path $Root $Name
 New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
 
+$argsList = @("--user-data-dir=`"$dataDir`"")
+if ($FinishSignIn) {
+  Add-Type -AssemblyName System.Windows.Forms | Out-Null
+  $link = ([System.Windows.Forms.Clipboard]::GetText()).Trim()
+  if ($link -notmatch '^claude://') {
+    Show-Error ("No Claude sign-in link copied yet.`n`n" +
+      "1. In the browser page that says 'Finish sign-in in the Claude app', right-click the 'Open Claude' button.`n" +
+      "2. Choose 'Copy link'.`n3. Open 'Claude $Name sign-in' again.")
+    exit 1
+  }
+  $argsList += "`"$link`""
+}
+
 # A separate --user-data-dir gives this window its own sign-in, chats cache,
 # settings and single-instance lock, so it runs next to the normal app.
-Start-Process -FilePath $claude.Exe -ArgumentList @("--user-data-dir=`"$dataDir`"") -WorkingDirectory (Split-Path $claude.Exe)
+Start-Process -FilePath $claude.Exe -ArgumentList $argsList -WorkingDirectory (Split-Path $claude.Exe)
