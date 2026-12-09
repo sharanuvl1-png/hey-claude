@@ -1,0 +1,89 @@
+name: Claude Dual installer
+
+on:
+  push:
+    paths: ['tools/claude-dual/**', '.github/workflows/claude-dual.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: tools/claude-dual
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install NSIS if needed
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue) -and -not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { choco install nsis -y --no-progress }
+
+      - name: Build ClaudeDual-Setup.exe
+        run: |
+          $mk = (Get-Command makensis -ErrorAction SilentlyContinue).Source
+          if (-not $mk) { $mk = 'C:\Program Files (x86)\NSIS\makensis.exe' }
+          & $mk /V2 "/DVERSION=1.0.$env:GITHUB_RUN_NUMBER" installer.nsi
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Item ClaudeDual-Setup.exe | Format-List Name,Length
+
+      - name: Smoke test (silent install, launch with a stand-in Claude, uninstall)
+        env:
+          CLAUDEDUAL_NOUI: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Stand-in for Claude: a copy of ping.exe named Claude.exe that exits quickly
+          $fake = "$env:LOCALAPPDATA\Programs\Claude"; New-Item -ItemType Directory -Force $fake | Out-Null
+          Copy-Item "$env:SystemRoot\System32\PING.EXE" "$fake\Claude.exe"
+          Start-Process .\ClaudeDual-Setup.exe -ArgumentList '/S' -Wait
+          $desk = [Environment]::GetFolderPath('Desktop')
+          foreach ($n in 'Claude Personal','Claude Office','Claude Office sign-in') {
+            if (-not (Test-Path "$desk\$n.lnk")) { throw "missing shortcut $n" }
+          }
+          if (-not (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeDual')) { throw 'no uninstall entry' }
+          $L = "$env:LOCALAPPDATA\ClaudeDual\Launch-Claude.ps1"
+
+          # Office launch passes its own data folder
+          & powershell -NoProfile -ExecutionPolicy Bypass -File $L -Name Office
+          if (-not (Test-Path "$env:LOCALAPPDATA\ClaudeDual\Office")) { throw 'no Office data dir' }
+
+          # Sign-in catcher: points claude:// at the launcher, then restores
+          & powershell -NoProfile -ExecutionPolicy Bypass -STA -File $L -Name Office -FinishSignIn
+          $cmd = (Get-Item 'HKCU:\Software\Classes\claude\shell\open\command').GetValue('')
+          Write-Host "handler: $cmd"
+          if ($cmd -notmatch 'Launch-Claude.ps1') { throw 'catcher not registered' }
+          & powershell -NoProfile -ExecutionPolicy Bypass -File $L -Name Office -Url 'claude://test'
+          if (Test-Path 'HKCU:\Software\Classes\claude') { throw 'catcher not removed' }
+
+          # Restores a pre-existing handler
+          New-Item 'HKCU:\Software\Classes\claude\shell\open\command' -Force | Out-Null
+          Set-ItemProperty 'HKCU:\Software\Classes\claude\shell\open\command' '(default)' 'ORIGINAL'
+          & powershell -NoProfile -ExecutionPolicy Bypass -STA -File $L -Name Office -FinishSignIn
+          & powershell -NoProfile -ExecutionPolicy Bypass -File $L -Name Office -Cleanup
+          $back = (Get-Item 'HKCU:\Software\Classes\claude\shell\open\command').GetValue('')
+          if ($back -ne 'ORIGINAL') { throw "handler not restored: $back" }
+          Remove-Item 'HKCU:\Software\Classes\claude' -Recurse -Force
+
+          Start-Process "$env:LOCALAPPDATA\ClaudeDual\Uninstall.exe" -ArgumentList '/S' -Wait
+          Start-Sleep 3
+          if (Test-Path "$desk\Claude Office.lnk") { throw 'uninstall left shortcuts' }
+          Write-Host 'Smoke test passed'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeDual-Setup
+          path: tools/claude-dual/ClaudeDual-Setup.exe
+
+      - name: Publish to release "claude-dual"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view claude-dual 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create claude-dual ClaudeDual-Setup.exe --title 'Claude Dual installer' --notes 'Download ClaudeDual-Setup.exe and double-click it. Adds Claude Personal and Claude Office icons.' --latest=false --target $env:GITHUB_SHA
+          } else {
+            gh release upload claude-dual ClaudeDual-Setup.exe --clobber
+          }
