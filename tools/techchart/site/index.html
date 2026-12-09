@@ -435,6 +435,13 @@ input::placeholder { color: var(--muted) }
 .bot-sug button { flex: none; border: 1px solid var(--line2); background: var(--surface); border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink2) }
 .bot-in { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 14px 14px; border-top: 1px solid var(--line) }
 .bot-in button { border: 0; border-radius: 12px; padding: 0 16px; font-weight: 800; color: #0a0f1d; background: var(--brand2) }
+.bot.ideaon { grid-template-rows: auto auto 1fr auto auto }
+.idea-btn { white-space: nowrap; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px }
+.idea-btn[aria-expanded="true"] { background: var(--brand2); color: #0a0f1d; border-color: transparent }
+.idea { display: grid; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--brand2) 8%, transparent) }
+.idea[hidden] { display: none }
+.idea textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 84px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); padding: 10px; font: inherit; font-size: 14px }
+.idea button[type=submit] { border: 0; border-radius: 12px; padding: 11px 14px; font-weight: 800; color: #0a0f1d; background: linear-gradient(135deg, var(--brand1), var(--brand2)) }
 
 @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr } .stats .mixstat { grid-column: 1 / -1 } }
 @media (max-width: 360px) { .kpis, .trio { grid-template-columns: 1fr 1fr } }
@@ -546,7 +553,15 @@ input::placeholder { color: var(--muted) }
 <button class="askfab" id="askFab" aria-label="Open the board helper">💬<span class="t"> Ask</span></button>
 <div class="bot" id="bot" role="dialog" aria-label="Board helper" hidden>
   <div class="bot-h"><div><div style="font-weight:800">Board helper</div><div class="hint">Explains every field, verdict and stock on this board</div></div>
-    <button class="close" id="botClose" aria-label="Close the helper">×</button></div>
+    <div style="display:flex;gap:6px;align-items:center"><button type="button" class="idea-btn" id="ideaBtn" aria-expanded="false">💡 Idea</button>
+    <button class="close" id="botClose" aria-label="Close the helper">×</button></div></div>
+  <form class="idea" id="ideaForm" hidden>
+    <b>Send an idea to Claude</b>
+    <span class="hint">Type what you want changed or added. Tapping the button copies it and opens your Claude project: just paste and send, and Claude starts on it.</span>
+    <textarea id="ideaQ" rows="4" placeholder="e.g. Show the Bank Nifty chart on Home" aria-label="Your idea"></textarea>
+    <button type="submit" id="ideaGo">Copy and open Claude →</button>
+    <span class="hint" id="ideaMsg" aria-live="polite"></span>
+  </form>
   <div class="bot-log" id="botLog" aria-live="polite"></div>
   <div class="bot-sug" id="botSug"></div>
   <form class="bot-in" id="botForm"><input id="botQ" placeholder="Ask, e.g. what is stop-loss? or TCS" autocomplete="off" aria-label="Your question"><button>Ask</button></form>
@@ -2217,6 +2232,29 @@ function openBot(q) {
 }
 document.getElementById("botSug").replaceChildren(...SUGG.map(t => el("button", { type: "button", text: t, onclick: () => ask(t) })));
 document.getElementById("askFab").addEventListener("click", () => openBot());
+// Send an idea to Claude: copy the idea (with which screen it came from) and open the Claude project that builds
+// this app, where the user pastes and sends it. The last idea is kept on this phone in case copying is blocked.
+const CLAUDE_PROJECT = "https://claude.ai/code/project/chan_013428MKYuc1ihaqmWNDyyKK";
+document.getElementById("ideaBtn").addEventListener("click", () => {
+  const f = document.getElementById("ideaForm"), b = document.getElementById("ideaBtn");
+  f.hidden = !f.hidden; b.setAttribute("aria-expanded", String(!f.hidden));
+  document.getElementById("bot").classList.toggle("ideaon", !f.hidden);
+  if (!f.hidden) { const q = document.getElementById("ideaQ"); q.value = q.value || store.get("lastIdea", ""); q.focus(); }
+});
+document.getElementById("ideaForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = document.getElementById("ideaQ"), msg = document.getElementById("ideaMsg"), idea = q.value.trim();
+  if (!idea) { msg.textContent = "Type your idea first."; q.focus(); return; }
+  const text = `Idea for my swing trading app (sent from the ${((document.querySelector(`[data-tab="${state.tab}"]`) || {}).textContent || state.tab).trim()} screen):\n${idea}`;
+  store.set("lastIdea", idea);
+  // Start the copy and open Claude in the same tap (a later window.open can be blocked as a popup).
+  let copied = false;
+  const cp = navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
+  const a = el("a", { href: CLAUDE_PROJECT, target: "_blank", rel: "noopener" }); document.body.append(a); a.click(); a.remove();
+  copied = await cp;
+  if (!copied) { q.value = text; q.select(); try { copied = document.execCommand("copy"); } catch (_) {} }
+  msg.textContent = copied ? "Copied. In Claude, tap the message box, paste and send." : "Couldn't copy automatically: select the text above, copy it, then paste it in Claude.";
+});
 document.getElementById("botClose").addEventListener("click", () => { document.getElementById("bot").hidden = true; });
 document.getElementById("botForm").addEventListener("submit", e => { e.preventDefault(); const i = document.getElementById("botQ"); ask(i.value); i.value = ""; });
 
