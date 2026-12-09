@@ -11,8 +11,8 @@ Both can be open at the same time.
 
 ## Install (one time)
 
-1. Download this folder (`Install.cmd`, `Setup-ClaudeDual.ps1`, `Launch-Claude.ps1`).
-2. Double-click **Install.cmd**.
+1. In your browser, download **Install-Claude-Dual.cmd** (one file, nothing to unzip).
+2. Double-click it. If Windows says "Windows protected your PC", click **More info → Run anyway**.
 3. Open **Claude Personal**, then **Claude Office**, and sign in to Office with your work account.
 
 **Sign-in tip:** in the Office window, choose **Continue with email** and type the code from the email.
@@ -38,3 +38,8 @@ Double-click **Uninstall.cmd** (shortcuts only), or run `Uninstall.cmd /data` to
 
 - Not an official Anthropic feature; a Claude update could change this behaviour.
 - Claude Code / MCP settings (`claude_desktop_config.json`) for Office live in the Office data folder, separate from Personal.
+
+## For developers
+
+`Install-Claude-Dual.cmd` is a single-file build of `Setup-ClaudeDual.ps1` + `Launch-Claude.ps1`
+(the batch header runs the PowerShell below `#PSSTART`). Rebuild it after editing either script.
