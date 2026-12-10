@@ -45,6 +45,15 @@ jobs:
       - id: check
         run: |
           run=true
+          # GitHub often starts scheduled runs hours late. A late start outside 08:00-18:30 IST on a weekday has no new
+          # prices to add (the market is closed), so it is skipped. Manual runs and pull requests always go ahead.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            hm=$(TZ=Asia/Kolkata date +%H%M); dow=$(TZ=Asia/Kolkata date +%u)
+            if [ "$dow" -gt 5 ] || [ "$hm" -lt 0800 ] || [ "$hm" -gt 1830 ]; then
+              echo "Late scheduled start at $hm IST (day $dow): market closed, skipping."
+              echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             last=$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/swing-history | cut -f1)
             if [ -n "$last" ]; then

@@ -107,6 +107,8 @@ body.offline .offline-tag { display: inline-flex }
 .gtile small { color: var(--muted); font: 600 11px var(--mono) }
 .tone { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; font-weight: 600; border: 1px solid color-mix(in srgb, var(--tc) 45%, transparent); background: color-mix(in srgb, var(--tc) 10%, transparent) }
 .tone span { font-size: 20px }
+.thin { opacity: .55 }
+.thin-tag { display: block; font: 600 10.5px var(--mono); color: var(--wait); opacity: 1 }
 .ixh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 2px 0 -2px }
 .ixh b { font-size: 14.5px }
 .gtile .w { color: var(--muted); font: 600 11px var(--mono) }
@@ -574,9 +576,9 @@ input::placeholder { color: var(--muted) }
 <script>
 const V = {
   "BUY NOW": { label: "Buy now", c: "var(--buy)", rank: 0 },
-  "BUY ON DIP": { label: "Buy on dip", c: "var(--dip)", rank: 1 },
+  "BUY ON DIP": { label: "Buy on dip", long: "Buy on dip · wait for the entry zone", c: "var(--dip)", rank: 1 },
   "WAIT": { label: "Wait", c: "var(--wait)", rank: 2 },
-  "AVOID": { label: "Avoid", c: "var(--avoid)", rank: 3 },
+  "AVOID": { label: "Avoid this week", c: "var(--avoid)", rank: 3 },
 };
 const ORDER = Object.keys(V);
 const inr = (v, d = 2) => "₹" + Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -681,7 +683,7 @@ function srow(s) {
   return el("button", { class: "srow", style: vstyle(s), onclick: () => open(s.symbol), "aria-label": `${s.symbol}, ${v.label}, confidence ${s.confidence} of 10` },
     el("span", { class: "s" }, s.rank ? el("span", { class: "hint", style: "font-size:11px;margin-right:4px", text: "#" + s.rank }) : null, s.symbol, isStar(s.symbol) ? el("span", { style: "color:var(--gold);margin-left:4px", text: "★" }) : null),
     el("span", { class: "p" }, inr(s.close), " ", el("span", { class: "chg " + dir(s.change_pct), text: pct(s.change_pct) })),
-    el("span", { class: "meta" }, el("b", { text: v.label }), el("span", { text: `conf ${s.confidence}/10` }), a && a.k === "yes" ? el("span", { style: "color:var(--up)", text: "both rules agree" }) : null,
+    el("span", { class: "meta" }, el("b", { text: v.long || v.label }), el("span", { text: `conf ${s.confidence}/10` }), a && a.k === "yes" ? el("span", { style: "color:var(--up)", text: "both rules agree" }) : null,
       s.breakout && s.breakout.status === "breakout" ? el("span", { style: "color:var(--brand2)", text: "⚡ breakout" }) : null,
       rd != null && rd >= 0 && rd <= 7 ? el("span", { style: "color:var(--wait)", text: `results in ${rd}d` }) : null, s.sector ? el("span", { text: s.sector }) : null));
 }
@@ -699,7 +701,7 @@ function card(s, compact = false) {
     el("div", {}, el("div", { class: "lbl", text: "Entry" }), el("div", { class: "v", style: "color:var(--dip)", text: `${fx(s.entry[0], 0)}–${fx(s.entry[1], 0)}` })),
     el("div", {}, el("div", { class: "lbl", text: "Stop" }), el("div", { class: "v down", text: fx(s.stop, 1) })),
     el("div", {}, el("div", { class: "lbl", text: "Target" }), el("div", { class: "v up", text: fx(s.targets[0], 1) }))));
-  const chips = el("div", { class: "chips" }, agreeChip(s), resultsChip(s), el("span", { class: "chip", text: `Grade ${s.grade}` }), el("span", { class: "chip", text: `RSI ${Math.round(s.rsi)}` }),
+  const chips = el("div", { class: "chips" }, v.long ? el("span", { class: "chip", style: "color:var(--dip)", text: "wait for the entry zone" }) : null, agreeChip(s), resultsChip(s), el("span", { class: "chip", text: `Grade ${s.grade}` }), el("span", { class: "chip", text: `RSI ${Math.round(s.rsi)}` }),
     !compact ? el("span", { class: "chip", text: s.trend }) : null, ...fundChips(f).slice(0, compact ? 1 : 3));
   if (b && b.status === "breakout") chips.append(el("span", { class: "chip bo", text: "⚡ Breakout" }));
   else if (b && b.status === "near") chips.append(el("span", { class: "chip bo", text: `${b.gap_pct}% to breakout` }));
@@ -1159,6 +1161,7 @@ function trTable(hs, rows, show = 30) {
   return rows.length <= show ? tbl(rows) : el("div", {}, tbl(rows.slice(0, show)),
     el("details", {}, el("summary", { class: "hint", style: "cursor:pointer;margin-top:8px", text: `Show the ${rows.length - show} older ones` }), tbl(rows.slice(show))));
 }
+const SMALL_N = 50;   // results from fewer calls than this are tagged "small sample"
 function drawTrack() {
   const box = document.getElementById("trackSec"), t = DATA.track_record;
   box.hidden = state.tab !== "track";
@@ -1166,15 +1169,16 @@ function drawTrack() {
   const head = el("div", { class: "sec-h" }, el("h2", { text: "Track record" }),
     el("span", { class: "hint", text: t && t.since ? `Calls recorded since ${fdate(t.since)} · ${t.days} trading day${t.days === 1 ? "" : "s"}` : "" }));
   if (!t) return box.replaceChildren(head, el("div", { class: "empty", text: "The track record starts with the next scheduled scan, once calls are being saved." }));
-  const cell = x => (x == null ? "–" : `${x.avg > 0 ? "+" : ""}${x.avg}% · ${x.win}% won · n=${x.n}`);
+  const cell = x => (x == null ? "–" : el("span", { class: x.n < SMALL_N ? "thin" : null, title: x.n < SMALL_N ? `Small sample: only ${x.n} calls, so this can be luck` : null },
+    `${x.avg > 0 ? "+" : ""}${x.avg}% · ${x.win}% won · n=${x.n}`, x.n < SMALL_N ? el("small", { class: "thin-tag", text: " small sample" }) : null));
   const anyDone = Object.values(t.by_verdict).some(r => r["5"]);
   const first = new Date(new Date(t.since + "T00:00:00+05:30").getTime() + 8 * 864e5).toISOString().slice(0, 10);
   const table = el("table", { class: "tr-table" },
     el("thead", {}, el("tr", {}, ...["Call", "New calls", "After 5 days", "After 10 days", "After 20 days", "vs Nifty (10d)", "T1 first / stop first"].map(h => el("th", { text: h })))),
     el("tbody", {}, ...ORDER.map(k => { const r = t.by_verdict[k] || {}; const o = r.outcomes;
       return el("tr", {}, el("td", {}, el("span", { class: "dot", style: `display:inline-block;margin-right:8px;background:${V[k].c};color:${V[k].c}` }), V[k].label),
-        el("td", { class: "num", text: String(r.calls || 0) }), el("td", { class: "num", text: cell(r["5"]) }), el("td", { class: "num", text: cell(r["10"]) }),
-        el("td", { class: "num", text: cell(r["20"]) }), el("td", { class: "num " + dir(r["10"]?.vs_nifty ?? 0), text: r["10"]?.vs_nifty == null ? "–" : `${r["10"].vs_nifty > 0 ? "+" : ""}${r["10"].vs_nifty} pts` }),
+        el("td", { class: "num", text: String(r.calls || 0) }), el("td", { class: "num" }, cell(r["5"])), el("td", { class: "num" }, cell(r["10"])),
+        el("td", { class: "num" }, cell(r["20"])), el("td", { class: "num " + dir(r["10"]?.vs_nifty ?? 0) + (r["10"] && r["10"].n < SMALL_N ? " thin" : ""), text: r["10"]?.vs_nifty == null ? "–" : `${r["10"].vs_nifty > 0 ? "+" : ""}${r["10"].vs_nifty} pts` }),
         el("td", { class: "num", text: o ? `${o.target} / ${o.stopped}` : "–" })); })));
   const recent = (t.recent || []).map(c => { const out = c.r.out || "open";
     return el("tr", {}, el("td", {}, el("button", { class: "linkbtn", text: c.symbol, onclick: () => open(c.symbol) })), el("td", { text: fdate(c.date) }),
@@ -1222,15 +1226,16 @@ function srTrack() {
   try { if (store.get("srTrackOpen", false)) wrap.open = true; } catch {}
   wrap.addEventListener("toggle", () => store.set("srTrackOpen", wrap.open));
   if (!t) { wrap.append(el("div", { class: "hint", text: "Starts with the next scheduled scan: from then on every signal is saved and scored 5, 10 and 20 trading days later." })); return wrap; }
-  const cell = x => (x == null ? "–" : `${x.avg > 0 ? "+" : ""}${x.avg}% · ${x.win}% up · n=${x.n}`);
+  const cell = x => (x == null ? "–" : el("span", { class: x.n < SMALL_N ? "thin" : null, title: x.n < SMALL_N ? `Small sample: only ${x.n} calls, so this can be luck` : null },
+    `${x.avg > 0 ? "+" : ""}${x.avg}% · ${x.win}% up · n=${x.n}`, x.n < SMALL_N ? el("small", { class: "thin-tag", text: " small sample" }) : null));
   const anyDone = Object.values(t.by_signal).some(r => r["5"]);
   const first = new Date(new Date(t.since + "T00:00:00+05:30").getTime() + 8 * 864e5).toISOString().slice(0, 10);
   const table = el("table", { class: "tr-table" },
     el("thead", {}, el("tr", {}, ...["Signal", "New signals", "After 5 days", "After 10 days", "After 20 days", "vs Nifty (10d)", "Target first / stop first"].map(h => el("th", { text: h })))),
     el("tbody", {}, ...Object.entries(SRS).map(([k, sg]) => { const r = t.by_signal[k] || {}; const o = r.outcomes;
       return el("tr", {}, el("td", {}, el("span", { class: "sig", style: `--sc:${sg.c}`, text: sg.label })),
-        el("td", { class: "num", text: String(r.calls || 0) }), el("td", { class: "num", text: cell(r["5"]) }), el("td", { class: "num", text: cell(r["10"]) }),
-        el("td", { class: "num", text: cell(r["20"]) }), el("td", { class: "num " + dir(r["10"]?.vs_nifty ?? 0), text: r["10"]?.vs_nifty == null ? "–" : `${r["10"].vs_nifty > 0 ? "+" : ""}${r["10"].vs_nifty} pts` }),
+        el("td", { class: "num", text: String(r.calls || 0) }), el("td", { class: "num" }, cell(r["5"])), el("td", { class: "num" }, cell(r["10"])),
+        el("td", { class: "num" }, cell(r["20"])), el("td", { class: "num " + dir(r["10"]?.vs_nifty ?? 0) + (r["10"] && r["10"].n < SMALL_N ? " thin" : ""), text: r["10"]?.vs_nifty == null ? "–" : `${r["10"].vs_nifty > 0 ? "+" : ""}${r["10"].vs_nifty} pts` }),
         el("td", { class: "num", text: o && k !== "res" && k !== "mid" ? `${o.target} / ${o.stopped}` : "–" })); })));
   const recent = (t.recent || []).map(c => { const out = c.r.out || "open";
     return el("tr", {}, el("td", {}, el("button", { class: "linkbtn", text: c.symbol, onclick: () => open(c.symbol) })),
@@ -1330,7 +1335,8 @@ function drawGrid() {
   const items = list().filter(s => (!state.filter || s.verdict === state.filter) && (!state.sector || s.sector === state.sector) &&
     (!q || s.symbol.includes(q) || (s.name || "").toUpperCase().replace(/\s+/g, "").includes(q)));
   const by = {
-    score: (a, b) => b.score - a.score || b.confidence - a.confidence || V[a.verdict].rank - V[b.verdict].rank,
+    // Best setup: Buy now first, then Buy on dip, Wait and Avoid; best score first within each.
+    score: (a, b) => V[a.verdict].rank - V[b.verdict].rank || b.score - a.score || b.confidence - a.confidence,
     rank: (a, b) => (a.rank || 999) - (b.rank || 999) || b.score - a.score,
     conf: (a, b) => b.confidence - a.confidence || b.score - a.score,
     chg: (a, b) => b.change_pct - a.change_pct, chgd: (a, b) => a.change_pct - b.change_pct,
@@ -1757,7 +1763,7 @@ function globalBlock() {
       return el("div", { class: "gtile", style: `--gc:${c}` }, el("span", { class: "n", text: g.name }), el("span", { class: "p", text: `${g.chg_pct > 0 ? "▲ +" : g.chg_pct < 0 ? "▼ −" : ""}${Math.abs(g.chg_pct).toFixed(2)}%` }),
         el("small", { text: g.close.toLocaleString("en-IN", { maximumFractionDigits: 2 }) }), el("small", { text: fdate(g.date) })); })));
   }
-  if (N.length) out.push(el("details", { class: "fold" }, el("summary", {}, "📰 Market headlines", el("span", { class: "hint", text: `${N.length} from Google News` })),
+  if (N.length) out.push(el("details", { class: "fold" }, el("summary", {}, "📰 Market headlines", el("span", { class: "hint", text: `${N.length} from ${[...new Set(N.map(n => n.source).filter(Boolean))].length > 2 ? "Google News" : [...new Set(N.map(n => n.source).filter(Boolean))].join(", ") || "Google News"}` })),
     el("div", { class: "fold-b" }, el("ul", { class: "news2" }, ...N.map(n => el("li", {}, el("a", { href: n.link, target: "_blank", rel: "noopener", text: n.title }), n.source ? el("small", { text: " · " + n.source }) : null))))));
   if (out.length) out.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: `Yahoo Finance daily closes (can be delayed)${C.fetched_at ? `, fetched ${new Date(C.fetched_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })} IST` : ""}. A falling rupee (USD/INR up) shows red.` }));
   return out;
@@ -1813,6 +1819,11 @@ function top5(pool, m) {
   if (!wide) { const n = new Set(DATA.stocks.map(x => x.symbol)); pool = pool.filter(x => n.has(x.symbol)); }
   // Price cap (default ₹2,500) and the reward-to-risk bar (default 1.5x) are the user's own settings, saved on this phone.
   const maxPx = +store.get("t5MaxPx", 2500) || 0, minRR = +store.get("t5RR", 1.5) || 1.5;
+  // Optional tighter stop (off by default): just under the low of the nearest support zone (0.5% below it), used only
+  // when that support is at least 1% under the price and above the board's own stop. Smaller loss, but hit more often.
+  const tight = store.get("t5Tight", false);
+  const stopOf = x => { const lo = x.levels && x.levels.support ? x.levels.support[0] : null, ts = lo != null ? +(lo * 0.995).toFixed(2) : null;
+    return tight && ts != null && lo <= x.close * 0.99 && ts > x.stop ? ts : x.stop; };
   if (maxPx) pool = pool.filter(x => x.close <= maxPx);
   const r20 = x => ret(x, 20), bySec = {};
   for (const x of secPool) { const v = r20(x); if (x.sector && v != null) (bySec[x.sector] = bySec[x.sector] || []).push(v); }
@@ -1821,22 +1832,22 @@ function top5(pool, m) {
   const mk = m ? m.k : null, sizeF = m ? { half: 0.5, reduced: 0.75, normal: 1 }[m.size] || 1 : 1;
   const rows = pool.filter(x => x.levels && x.levels.support && x.targets && x.stop != null && x.close > x.stop).map(x => {
     const a = agree(x); if (!(x.verdict === "BUY NOW" || (a && a.k === "yes"))) return null;
-    const risk = x.close - x.stop, rr = (x.targets[0] - x.close) / risk, sr = secRank.get(x.sector), rd = x.results_date ? daysTo(x.results_date) : null;
+    const stop = stopOf(x), risk = x.close - stop, rr = (x.targets[0] - x.close) / risk, sr = secRank.get(x.sector), rd = x.results_date ? daysTo(x.results_date) : null;
     const checks = [
       [mk === "up" || mk === "sideways", mk === "up" ? "Market trending up" : mk === "sideways" ? "Market sideways: OK with smaller size" : mk === "weak" ? "Market weak" : "Market mood unknown"],
       [!!sr && sr.i < half && sr.v > 0, sr ? `${x.sector} ${sr.i < half && sr.v > 0 ? "is" : "is not"} a strong sector (${sr.v >= 0 ? "+" : "−"}${Math.abs(sr.v).toFixed(1)}% in a month, #${sr.i + 1} of ${secs.length})` : "Sector strength unknown"],
       [!!a && a.k === "yes", a && a.k === "yes" ? `Good entry: ${SRS[a.g.k].label.toLowerCase()}` : "Entry not ideal: the support/breakout rule doesn't agree"],
       [rr >= minRR - 1e-9, `Reward is ${fx(Math.max(rr, 0), 1)}× the risk to target 1${rr >= minRR - 1e-9 ? "" : ` (want ${minRR}× or more)`}`],
       [!(rd != null && rd >= 0 && rd <= 7), rd == null ? "No results date coming up" : rd < 0 ? `Results already out (${fdate(x.results_date)})` : rd <= 7 ? `Results in ${rd} day${rd === 1 ? "" : "s"} (${fdate(x.results_date)}): a gap could jump the stop` : `Results not for ${rd} days (${fdate(x.results_date)})`]];
-    return { x, a, rr, risk, checks, pass: checks.filter(c => c[0]).length };
+    return { x, a, rr, risk, stop, checks, pass: checks.filter(c => c[0]).length };
   }).filter(Boolean).sort((p, q) => q.pass - p.pass || q.x.confidence - p.x.confidence || q.rr - p.rr || q.x.score - p.x.score);
   const riskAmt = Math.max(100, +store.get("riskAmt", 1000) || 1000);
   const NC = 5, full = rows.filter(o => o.pass === NC), list = rows.filter(o => o.pass >= NC - 1).slice(0, 5), sitOut = mk === "weak" || !full.length;
-  if (mk !== "weak") t5Log(full.slice(0, 5).map(o => o.x));
+  if (mk !== "weak") t5Log(full.slice(0, 5).map(o => Object.assign({}, o.x, { stop: o.stop })));
   const t = DATA.track_record, tr = t && t.by_verdict && t.by_verdict["BUY NOW"], d = tr && (tr["10"] || tr["5"]);
   const card = (o, i) => {
     const x = o.x, buy = o.pass === NC && mk !== "weak", qty = Math.floor(riskAmt * sizeF / o.risk);
-    const plan = qty > 0 ? `Buy ${qty} share${qty > 1 ? "s" : ""} near ${inr(x.close)} (≈ ${inr(qty * x.close, 0)}). Stop loss ${inr(x.stop)}: if hit, you lose about ${inr(qty * o.risk, 0)}. Target 1 ${inr(x.targets[0])}: about +${inr(qty * (x.targets[0] - x.close), 0)}.`
+    const plan = qty > 0 ? `Buy ${qty} share${qty > 1 ? "s" : ""} near ${inr(x.close)} (≈ ${inr(qty * x.close, 0)}). Stop loss ${inr(o.stop)}${o.stop !== x.stop ? " (tight stop, just under support)" : ""}: if hit, you lose about ${inr(qty * o.risk, 0)}. Target 1 ${inr(x.targets[0])}: about +${inr(qty * (x.targets[0] - x.close), 0)}.`
       : `The stop loss is ${inr(o.risk)} below the price, more than your ${inr(riskAmt * sizeF, 0)} limit for even 1 share. Skip it or raise the limit.`;
     return el("div", { class: "setup t5", style: `--vc:${buy ? "var(--up)" : o.pass === NC - 1 ? "var(--wait)" : "var(--muted)"}` },
       el("div", { class: "r1" }, el("span", {}, el("span", { class: "rank", text: `#${i + 1}` }), el("span", { class: "s", text: x.symbol }), CAP.get(x.symbol) ? el("span", { class: "cap", style: `--cc:${CAPC[CAP.get(x.symbol)]}`, text: CAP.get(x.symbol) }) : null), el("span", { class: "px" }, inr(x.close), " ", el("span", { class: "chg " + dir(x.change_pct), text: pct(x.change_pct) }))),
@@ -1851,7 +1862,9 @@ function top5(pool, m) {
   const setChip = (k, v, cur, label) => el("button", { type: "button", class: "t5-chip", "aria-pressed": String(cur === v), text: label, onclick: () => { store.set(k, v); drawHome(); } });
   const out = [el("div", { class: "t5-risk" }, el("span", { text: "Pick from:" }), chip(!wide, "Nifty 100", false), chip(wide, "All caps", true)),
     el("div", { class: "t5-risk" }, el("span", { text: "Price up to:" }), ...[[1000, "₹1,000"], [2500, "₹2,500"], [5000, "₹5,000"], [0, "Any"]].map(([v, l]) => setChip("t5MaxPx", v, maxPx, l))),
-    el("div", { class: "t5-risk" }, el("span", { text: "Reward at least:" }), ...[1.2, 1.5, 2].map(v => setChip("t5RR", v, minRR, `${v}× risk`))), el("div", { class: "t5-risk" }, el("span", { text: "Most I'll lose on one trade: ₹" }), inp,
+    el("div", { class: "t5-risk" }, el("span", { text: "Reward at least:" }), ...[1.2, 1.5, 2].map(v => setChip("t5RR", v, minRR, `${v}× risk`))),
+    el("div", { class: "t5-risk" }, el("span", { text: "Stop loss:" }), setChip("t5Tight", false, tight, "Board stop"), setChip("t5Tight", true, tight, "Tight (under support)"),
+      tight ? el("span", { class: "hint", text: "smaller loss per share, but hit more often" }) : null), el("div", { class: "t5-risk" }, el("span", { text: "Most I'll lose on one trade: ₹" }), inp,
     sizeF < 1 ? el("span", { class: "hint", text: `share counts use ${sizeF === 0.5 ? "half" : "¾"} of it today (${m.title.toLowerCase()})` }) : null)];
   if (sitOut) out.push(el("div", { class: "t5-sit" }, el("b", { text: "🪑 Sit out today" }),
     el("span", { class: "hint", style: "color:var(--ink)", text: mk === "weak" ? "The market is weak, so breakouts fail more often. Not buying is the decision today." : rows.length ? (list.length ? `No stock passes all ${NC} checks today. Not buying is a valid decision; the closest ones are below.` : `No stock passes even ${NC - 1} of the ${NC} checks today. Not buying is a valid decision.`) : (wide ? "No Buy now setups today." : "No Buy now setups in the Nifty 100 today. Tap All caps to see mid and small caps.") + " Not buying is a valid decision." })));

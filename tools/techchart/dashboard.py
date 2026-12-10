@@ -114,10 +114,20 @@ def midcap_picks(n=MIDCAP_PICKS, csv=MIDCAP_CSV, label="Midcap 150", extra=0):
     performance, among stocks trading at least ₹5 crore a day. Returns ([(symbol, fundamentals, rank score)], notes).
     extra > 0 also returns the next `extra` names in rank order after the first n (the first n are unchanged)."""
     import screener as sc
-    symbols, err = sc.constituents(csv)
+    symbols, err = [], None
+    for attempt in range(3):  # the index site drops requests now and then
+        symbols, err = sc.constituents(csv)
+        if symbols:
+            break
+        time.sleep(5)
     if not symbols:
         return [], [f"{label} list unavailable ({(err or '')[:160]}); no picks this run."]
     prices = sc.download(symbols)
+    if len(prices) < 0.9 * len(symbols):  # fetch the missing ones again once
+        try:
+            prices.update(sc.download([s for s in symbols if s not in prices]))
+        except Exception:
+            pass
     if len(prices) < 0.6 * len(symbols):
         return [], [f"{label} prices came back for only {len(prices)} of {len(symbols)} stocks; no picks this run."]
     scored = []
@@ -422,24 +432,44 @@ def regime_of(nf):
             "ema50_slope10_pct": round(slope, 2)}
 
 
+# Backup feeds when Google News refuses the request: (url, source name shown in the app).
+NEWS_BACKUP = [("https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "Economic Times"),
+               ("https://www.moneycontrol.com/rss/marketreports.xml", "Moneycontrol")]
+
+
 def news_headlines(n=6):
+    """Morning headlines: Google News first, then the backup feeds; each tried twice."""
     import urllib.request
     import xml.etree.ElementTree as ET
-    req = urllib.request.Request(NEWS_RSS, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        root = ET.fromstring(r.read())
-    out = []
-    for it in root.iter("item"):
-        t = (it.findtext("title") or "").strip()
-        src = (it.findtext("source") or "").strip()
-        if src and t.endswith(" - " + src):
-            t = t[: -len(src) - 3]
-        if t:
-            out.append({"title": t, "source": src, "link": (it.findtext("link") or "").strip(),
-                        "published": (it.findtext("pubDate") or "").strip()})
-        if len(out) >= n:
+    errors = []
+    for url, default_src in [(NEWS_RSS, "")] + NEWS_BACKUP:
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124.0 Safari/537.36",
+                                                           "Accept": "application/rss+xml,application/xml,text/xml,*/*"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    root = ET.fromstring(r.read())
+            except Exception as e:
+                errors.append(f"{url.split('/')[2]}: {type(e).__name__}")
+                time.sleep(2)
+                continue
+            out = []
+            for it in root.iter("item"):
+                t = (it.findtext("title") or "").strip()
+                src = (it.findtext("source") or "").strip() or default_src
+                if src and t.endswith(" - " + src):
+                    t = t[: -len(src) - 3]
+                if t:
+                    out.append({"title": t, "source": src, "link": (it.findtext("link") or "").strip(),
+                                "published": (it.findtext("pubDate") or "").strip()})
+                if len(out) >= n:
+                    break
+            if out:
+                if errors:
+                    print(f"News: used {url.split('/')[2]} after {errors}")
+                return out
             break
-    return out
+    raise RuntimeError("no headlines: " + "; ".join(errors))
 
 
 def market_context(nf, now):
@@ -514,7 +544,7 @@ def analyse_all(symbols, out, work, label, prices=None):
     return rows, errors
 
 
-def picks_section(csv, label, out, work, prices, skip, extra=0, extra_out=None):
+def picks_section(csv, label, out, work, prices, skip, extra=0, extra_out=None, cache=None):
     """A ranked picks tab (Midcap or Smallcap): top 20 by the scan's ranking, each run through the chart rules.
     With extra > 0 the next `extra` names (ranks 21, 22, ...) are analysed too and put in extra_out
     (a dict like the section itself); the top 20 are exactly the same as without it."""
@@ -525,6 +555,15 @@ def picks_section(csv, label, out, work, prices, skip, extra=0, extra_out=None):
         picks, pnotes = midcap_picks(MIDCAP_PICKS, csv, label, extra)
     except Exception as e:
         picks, pnotes = [], [f"{label} picks unavailable this run ({type(e).__name__})."]
+    if cache is not None:
+        if len(picks) >= MIDCAP_PICKS:  # keep this run's picks as the fallback for a run whose list or prices fail
+            cache[label] = {"date": dt.datetime.now(bo.IST).date().isoformat(),
+                            "picks": [[p[0], json.loads(json.dumps(p[1] or {}, default=float)), p[2]] for p in picks]}
+        elif cache.get(label, {}).get("picks"):
+            old = cache[label]
+            picks = [tuple(p) for p in old["picks"]]
+            pnotes = [f"{label} list or prices couldn't be fetched this run, so these are the picks from the {old['date']} scan, "
+                      f"re-checked on today's charts."]
     picks, more = picks[:MIDCAP_PICKS], picks[MIDCAP_PICKS:]
     sec["notes"] = pnotes
     rows, errs = analyse_all([p[0] for p in picks], out, work, label, prices)
@@ -599,9 +638,11 @@ def main():
         row["breakout"] = breakout_status(checks.get(row["symbol"] + ".NS"))
     # Midcap ranks 21-30 are only for the Support & Resistance tab; the Midcap top 20 tab is unchanged.
     sr_midcap_more = {"stocks": [], "errors": [], "notes": []}
+    import history as hi_c
+    pcache = hi_c.load(args.history).get("picks", {}) if args.history else None
     midcap = picks_section(MIDCAP_CSV, "Midcap 150", out, work, prices, args.skip_midcap,
-                           extra=SR_MIDCAP - MIDCAP_PICKS, extra_out=sr_midcap_more)
-    smallcap = picks_section(SMALLCAP_CSV, "Smallcap 250", out, work, prices, args.skip_midcap)
+                           extra=SR_MIDCAP - MIDCAP_PICKS, extra_out=sr_midcap_more, cache=pcache)
+    smallcap = picks_section(SMALLCAP_CSV, "Smallcap 250", out, work, prices, args.skip_midcap, cache=pcache)
     # The owner's holdings (site/pf.json) that none of the tabs above scan: same chart rules, shown only
     # on the My portfolio tab. Not part of the history or track record.
     portfolio = {"stocks": [], "errors": [], "notes": []}
@@ -659,6 +700,8 @@ def main():
     if args.history:
         import history as hi
         h = hi.load(args.history)
+        if pcache is not None:
+            h["picks"] = pcache
         changes = hi.changes(h.get("last_scan"), every)
         hi.record(h, every, now.isoformat(timespec="minutes"))
         record = hi.track_record(h, prices, nifty)
