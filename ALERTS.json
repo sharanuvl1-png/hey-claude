@@ -1,10 +1,35 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-10",
  "alerts": [
   {
-   "id": "news:INFY:13cfd529d6",
-   "title": "News: Infosys",
-   "text": "Asian Equities Traded in the US as American Depositary Receipts Edge Lower in Tuesday Trading"
+   "id": "buyzone:HINDUNILVR:2026-12-10",
+   "title": "Hindustan Unilever is in the buy zone",
+   "text": "Hindustan Unilever moved from buy on dip to buy now at ₹2,225.0."
+  },
+  {
+   "id": "target:ICICIBANK:2026-12-10",
+   "title": "ICICI Bank reached its target",
+   "text": "ICICI Bank closed at ₹1,659.8, at or above the target of ₹1,653.4."
+  },
+  {
+   "id": "buyzone:LAURUSLABS:2026-12-10",
+   "title": "Laurus Labs is in the buy zone",
+   "text": "Laurus Labs moved from buy on dip to buy now at ₹2,710.0."
+  },
+  {
+   "id": "target:PETRONET:2026-12-10",
+   "title": "Petronet LNG reached its target",
+   "text": "Petronet LNG closed at ₹346.9, at or above the target of ₹338.4."
+  },
+  {
+   "id": "buyzone:PETRONET:2026-12-10",
+   "title": "Petronet LNG is in the buy zone",
+   "text": "Petronet LNG moved from buy on dip to buy now at ₹346.9."
+  },
+  {
+   "id": "target:TATAELXSI:2026-12-10",
+   "title": "Tata Elxsi reached its target",
+   "text": "Tata Elxsi closed at ₹4,180.0, at or above the target of ₹3,982.5."
   }
  ]
 }
