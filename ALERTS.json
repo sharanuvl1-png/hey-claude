@@ -1,35 +1,50 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "alerts": [
   {
-   "id": "buyzone:HINDUNILVR:2026-12-10",
-   "title": "Hindustan Unilever is in the buy zone",
-   "text": "Hindustan Unilever moved from buy on dip to buy now at ₹2,225.0."
+   "id": "buyzone:KOTAKBANK:2026-12-11",
+   "title": "Kotak Mahindra Bank is in the buy zone",
+   "text": "Kotak Mahindra Bank moved from buy on dip to buy now at ₹509.6."
   },
   {
-   "id": "target:ICICIBANK:2026-12-10",
-   "title": "ICICI Bank reached its target",
-   "text": "ICICI Bank closed at ₹1,659.8, at or above the target of ₹1,653.4."
+   "id": "buyzone:BSE:2026-12-11",
+   "title": "BSE is in the buy zone",
+   "text": "BSE moved from buy on dip to buy now at ₹3,978.8."
   },
   {
-   "id": "buyzone:LAURUSLABS:2026-12-10",
-   "title": "Laurus Labs is in the buy zone",
-   "text": "Laurus Labs moved from buy on dip to buy now at ₹2,710.0."
+   "id": "buyzone:TRENT:2026-12-11",
+   "title": "Trent is in the buy zone",
+   "text": "Trent moved from buy on dip to buy now at ₹3,229.0."
   },
   {
-   "id": "target:PETRONET:2026-12-10",
-   "title": "Petronet LNG reached its target",
-   "text": "Petronet LNG closed at ₹346.9, at or above the target of ₹338.4."
+   "id": "target:EICHERMOT:2026-12-11",
+   "title": "Eicher Motors reached its target",
+   "text": "Eicher Motors closed at ₹8,275.0, at or above the target of ₹8,196.6."
   },
   {
-   "id": "buyzone:PETRONET:2026-12-10",
-   "title": "Petronet LNG is in the buy zone",
-   "text": "Petronet LNG moved from buy on dip to buy now at ₹346.9."
+   "id": "target:MAXHEALTH:2026-12-11",
+   "title": "Max Healthcare Institute reached its target",
+   "text": "Max Healthcare Institute closed at ₹1,075.1, at or above the target of ₹1,064.8."
   },
   {
-   "id": "target:TATAELXSI:2026-12-10",
-   "title": "Tata Elxsi reached its target",
-   "text": "Tata Elxsi closed at ₹4,180.0, at or above the target of ₹3,982.5."
+   "id": "buyzone:HDFCBANK:2026-12-11",
+   "title": "HDFC Bank is in the buy zone",
+   "text": "HDFC Bank moved from buy on dip to buy now at ₹853.8."
+  },
+  {
+   "id": "buyzone:LTTS:2026-12-11",
+   "title": "L&T Technology Services is in the buy zone",
+   "text": "L&T Technology Services moved from buy on dip to buy now at ₹4,467.0."
+  },
+  {
+   "id": "buyzone:GESHIP:2026-12-11",
+   "title": "The Great Eastern Shipping Company is in the buy zone",
+   "text": "The Great Eastern Shipping Company moved from buy on dip to buy now at ₹1,618.1."
+  },
+  {
+   "id": "news:HDFCBANK:46be847e07",
+   "title": "News: HDFC Bank",
+   "text": "HDFC Bank (HDB) Just Flashed Golden Cross Signal: Do You Buy?"
   }
  ]
 }
