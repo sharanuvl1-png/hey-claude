@@ -1,40 +1,80 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-15",
  "alerts": [
   {
-   "id": "target:TECHM:2026-12-12",
-   "title": "Tech Mahindra reached its target",
-   "text": "Tech Mahindra closed at ₹953.8, at or above the target of ₹946.9."
+   "id": "stop:PCJEWELLER:2026-12-15",
+   "title": "PCJEWELLER.NS hit its stop-loss",
+   "text": "PCJEWELLER.NS closed at ₹13.3, at or below the stop-loss of ₹13.3."
   },
   {
-   "id": "target:EICHERMOT:2026-12-12",
+   "id": "target:BEL:2026-12-15",
+   "title": "Bharat Electronics reached its target",
+   "text": "Bharat Electronics closed at ₹422.9, at or above the target of ₹422.3."
+  },
+  {
+   "id": "target:EICHERMOT:2026-12-15",
    "title": "Eicher Motors reached its target",
-   "text": "Eicher Motors closed at ₹8,335.0, at or above the target of ₹8,243.0."
+   "text": "Eicher Motors closed at ₹8,473.0, at or above the target of ₹8,314.5."
   },
   {
-   "id": "target:ICICIBANK:2026-12-12",
-   "title": "ICICI Bank reached its target",
-   "text": "ICICI Bank closed at ₹1,677.2, at or above the target of ₹1,652.5."
+   "id": "buyzone:EICHERMOT:2026-12-15",
+   "title": "Eicher Motors is in the buy zone",
+   "text": "Eicher Motors moved from buy on dip to buy now at ₹8,473.0."
   },
   {
-   "id": "target:MAXHEALTH:2026-12-12",
+   "id": "target:APOLLOHOSP:2026-12-15",
+   "title": "Apollo Hospitals Enterprise reached its target",
+   "text": "Apollo Hospitals Enterprise closed at ₹9,548.0, at or above the target of ₹9,364.8."
+  },
+  {
+   "id": "buyzone:APOLLOHOSP:2026-12-15",
+   "title": "Apollo Hospitals Enterprise is in the buy zone",
+   "text": "Apollo Hospitals Enterprise moved from buy on dip to buy now at ₹9,548.0."
+  },
+  {
+   "id": "target:TECHM:2026-12-15",
+   "title": "Tech Mahindra reached its target",
+   "text": "Tech Mahindra closed at ₹969.7, at or above the target of ₹965.8."
+  },
+  {
+   "id": "buyzone:BAJFINANCE:2026-12-15",
+   "title": "Bajaj Finance is in the buy zone",
+   "text": "Bajaj Finance moved from buy on dip to buy now at ₹1,095.6."
+  },
+  {
+   "id": "target:HDFCBANK:2026-12-15",
+   "title": "HDFC Bank reached its target",
+   "text": "HDFC Bank closed at ₹878.8, at or above the target of ₹873.3."
+  },
+  {
+   "id": "target:MAXHEALTH:2026-12-15",
    "title": "Max Healthcare Institute reached its target",
-   "text": "Max Healthcare Institute closed at ₹1,079.9, at or above the target of ₹1,076.1."
+   "text": "Max Healthcare Institute closed at ₹1,092.8, at or above the target of ₹1,078.6."
   },
   {
-   "id": "target:ITC:2026-12-12",
-   "title": "ITC reached its target",
-   "text": "ITC closed at ₹305.6, at or above the target of ₹304.3."
+   "id": "buyzone:MAXHEALTH:2026-12-15",
+   "title": "Max Healthcare Institute is in the buy zone",
+   "text": "Max Healthcare Institute moved from buy on dip to buy now at ₹1,092.8."
   },
   {
-   "id": "buyzone:ITC:2026-12-12",
-   "title": "ITC is in the buy zone",
-   "text": "ITC moved from buy on dip to buy now at ₹305.6."
+   "id": "buyzone:INFY:2026-12-15",
+   "title": "Infosys is in the buy zone",
+   "text": "Infosys moved from buy on dip to buy now at ₹1,180.1."
   },
   {
-   "id": "target:AUROPHARMA:2026-12-12",
-   "title": "Aurobindo Pharma reached its target",
-   "text": "Aurobindo Pharma closed at ₹1,910.0, at or above the target of ₹1,886.1."
+   "id": "buyzone:FLUOROCHEM:2026-12-15",
+   "title": "Gujarat Fluorochemicals is in the buy zone",
+   "text": "Gujarat Fluorochemicals moved from buy on dip to buy now at ₹5,553.1."
+  },
+  {
+   "id": "news:SUNPHARMA:911be85893",
+   "title": "News: Sun Pharmaceutical Industries",
+   "text": "Perimeter Group Soars 13% on S&P SmallCap 600 Inclusion"
+  },
+  {
+   "id": "news:FLUOROCHEM:daca1732b7",
+   "title": "News: Gujarat Fluorochemicals",
+   "text": "What Gujarat Fluorochemicals Holders Bought Into"
   }
  ]
 }

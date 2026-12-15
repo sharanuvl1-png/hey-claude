@@ -1,42 +1,42 @@
 # Strongest stocks by trend, fundamentals and 6-month performance
-# generated 2026-12-07
-Nifty 50|TCS.NS|Tata Consultancy Services Limited
-Nifty 50|HCLTECH.NS|HCL Technologies Limited
-Nifty 50|TECHM.NS|Tech Mahindra Limited
-Nifty 50|KOTAKBANK.NS|Kotak Mahindra Bank Limited
-Nifty 50|APOLLOHOSP.NS|Apollo Hospitals Enterprise Limited
-Nifty 50|AXISBANK.NS|Axis Bank Limited
-Nifty 50|BSE.NS|BSE Limited
-Nifty 50|HINDUNILVR.NS|Hindustan Unilever Limited
-Nifty 50|TRENT.NS|Trent Limited
+# generated 2026-12-15
 Nifty 50|BEL.NS|Bharat Electronics Limited
-Nifty 50|BAJFINANCE.NS|Bajaj Finance Limited
-Nifty 50|INFY.NS|Infosys Limited
-Nifty 50|JSWSTEEL.NS|JSW Steel Limited
+Nifty 50|AXISBANK.NS|Axis Bank Limited
+Nifty 50|HCLTECH.NS|HCL Technologies Limited
 Nifty 50|EICHERMOT.NS|Eicher Motors Limited
+Nifty 50|KOTAKBANK.NS|Kotak Mahindra Bank Limited
+Nifty 50|TCS.NS|Tata Consultancy Services Limited
+Nifty 50|APOLLOHOSP.NS|Apollo Hospitals Enterprise Limited
+Nifty 50|HDFCLIFE.NS|HDFC Life Insurance Company Limited
 Nifty 50|ICICIBANK.NS|ICICI Bank Limited
-Nifty 50|MAXHEALTH.NS|Max Healthcare Institute Limited
-Nifty 50|BHARTIARTL.NS|Bharti Airtel Limited
-Nifty 50|ITC.NS|ITC Limited
-Nifty 50|SBIN.NS|State Bank of India
+Nifty 50|TECHM.NS|Tech Mahindra Limited
+Nifty 50|BAJFINANCE.NS|Bajaj Finance Limited
+Nifty 50|SUNPHARMA.NS|Sun Pharmaceutical Industries Limited
+Nifty 50|TITAN.NS|Titan Company Limited
 Nifty 50|HDFCBANK.NS|HDFC Bank Limited
+Nifty 50|BSE.NS|BSE Limited
+Nifty 50|LT.NS|Larsen & Toubro Limited
+Nifty 50|M&M.NS|Mahindra & Mahindra Limited
+Nifty 50|HINDUNILVR.NS|Hindustan Unilever Limited
+Nifty 50|MAXHEALTH.NS|Max Healthcare Institute Limited
+Nifty 50|INFY.NS|Infosys Limited
+Midcap 150|MEDANTA.NS|Global Health Limited
 Midcap 150|GLAXO.NS|GlaxoSmithKline Pharmaceuticals Limited
-Midcap 150|LTTS.NS|L&T Technology Services Limited
-Midcap 150|AUROPHARMA.NS|Aurobindo Pharma Limited
+Midcap 150|KPRMILL.NS|K.P.R. Mill Limited
 Midcap 150|LAURUSLABS.NS|Laurus Labs Limited
-Midcap 150|GROWW.NS|Billionbrains Garage Ventures Limited
-Midcap 150|ANTHEM.NS|Anthem Biosciences Limited
 Midcap 150|INDHOTEL.NS|The Indian Hotels Company Limited
-Midcap 150|MCX.NS|Multi Commodity Exchange of India Limited
 Midcap 150|FLUOROCHEM.NS|Gujarat Fluorochemicals Limited
-Midcap 150|PETRONET.NS|Petronet LNG Limited
+Midcap 150|MARICO.NS|Marico Limited
+Midcap 150|MPHASIS.NS|Mphasis Limited
+Midcap 150|MOTILALOFS.NS|Motilal Oswal Financial Services Limited
+Midcap 150|MAHABANK.NS|Bank of Maharashtra
 Smallcap 100|ACUTAAS.NS|Acutaas Chemicals Limited
+Smallcap 100|CAMS.NS|Computer Age Management Services Limited
 Smallcap 100|SAILIFE.NS|Sai Life Sciences Limited
+Smallcap 100|FORCEMOT.NS|Force Motors Limited
+Smallcap 100|APOLLOTYRE.NS|Apollo Tyres Limited
+Smallcap 100|MTARTECH.NS|MTAR Technologies Limited
+Smallcap 100|NAVINFLUOR.NS|Navin Fluorine International Limited
+Smallcap 100|FSL.NS|Firstsource Solutions Limited
 Smallcap 100|JYOTICNC.NS|Jyoti CNC Automation Limited
 Smallcap 100|SONACOMS.NS|Sona BLW Precision Forgings Limited
-Smallcap 100|TATAELXSI.NS|Tata Elxsi Limited
-Smallcap 100|GLAND.NS|Gland Pharma Limited
-Smallcap 100|GESHIP.NS|The Great Eastern Shipping Company Limited
-Smallcap 100|NAVINFLUOR.NS|Navin Fluorine International Limited
-Smallcap 100|SAGILITY.NS|Sagility Limited
-Smallcap 100|LALPATHLAB.NS|Dr. Lal PathLabs Limited
