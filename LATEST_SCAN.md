@@ -10,81 +10,81 @@ Time to T1: the median number of trading days this stock took, in the last 2 yea
 
 | Group | Stock | Close | Verdict | Grade | Entry | Stop-loss (risk) | Target 1 | Chart | Target 2 | Target 3 | Time to T1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Your picks | PCJEWELLER.NS | ₹13.7 | 🔴 AVOID | C | ₹12.4–13.7 | ₹12.0 (8%) | ₹14.6 | PCJEWELLER/2026-12-16.png | ₹16.0 | ₹16.8 | ~12 trading days (62% of the time) |
-| Nifty 50 | Bharat Electronics Limited | ₹426.2 | 🟡 BUY ON DIP | A | ₹408.9–414.0 | ₹400.0 (3%) | ₹428.5 | BEL/2026-12-16.png | ₹441.6 | ₹451.3 | ~9 trading days (76% of the time) |
-| Nifty 50 | Axis Bank Limited | ₹1450.9 | 🟡 BUY ON DIP | A | ₹1386.9–1413.5 | ₹1188.9 (15%) | ₹1717.1 | AXISBANK/2026-12-16.png | ₹1928.4 | ₹2139.7 | ~53 trading days (8% of the time) |
-| Nifty 50 | HCL Technologies Limited | ₹1482.0 | 🟢 BUY NOW | A | ₹1386.8–1471.9 | ₹1357.3 (5%) | ₹1537.5 | HCLTECH/2026-12-16.png | ₹1592.9 | ₹1675.0 | ~23 trading days (56% of the time) |
-| Nifty 50 | Eicher Motors Limited | ₹8467.5 | 🟡 BUY ON DIP | A | ₹8101.6–8139.1 | ₹7844.8 (3%) | ₹8479.3 | EICHERMOT/2026-12-16.png | ₹8809.4 | ₹9085.0 | ~12 trading days (88% of the time) |
-| Nifty 50 | Kotak Mahindra Bank Limited | ₹519.0 | 🟡 BUY ON DIP | A | ₹496.5–510.2 | ₹424.9 (16%) | ₹621.0 | KOTAKBANK/2026-12-16.png | ₹699.5 | ₹777.9 | ~55 trading days (8% of the time) |
-| Nifty 50 | Tata Consultancy Services Limited | ₹2596.2 | 🟡 BUY ON DIP | B | ₹2542.8–2596.2 | ₹2467.5 (4%) | ₹2724.5 | TCS/2026-12-16.png | ₹2824.5 | ₹2926.5 | ~18 trading days (42% of the time) |
-| Nifty 50 | Apollo Hospitals Enterprise Limited | ₹9625.0 | 🟡 BUY ON DIP | A | ₹9490.2–9625.0 | ₹8930.6 (7%) | ₹10498.1 | APOLLOHOSP/2026-12-16.png | ₹11125.2 | ₹11752.2 | ~33 trading days (41% of the time) |
-| Nifty 50 | HDFC Life Insurance Company Limited | ₹606.7 | 🟡 BUY ON DIP | A | ₹590.3–597.8 | ₹567.2 (5%) | ₹647.0 | HDFCLIFE/2026-12-16.png | ₹661.2 | ₹688.0 | ~25 trading days (31% of the time) |
-| Nifty 50 | ICICI Bank Limited | ₹1645.1 | 🟢 BUY NOW | A | ₹1579.7–1631.9 | ₹1563.4 (3%) | ₹1674.8 | ICICIBANK/2026-12-16.png | ₹1711.8 | ₹1754.3 | ~16 trading days (68% of the time) |
-| Nifty 50 | Tech Mahindra Limited | ₹946.0 | 🟡 BUY ON DIP | A | ₹891.8–929.1 | ₹878.2 (4%) | ₹972.1 | TECHM/2026-12-16.png | ₹990.9 | ₹1023.1 | ~17 trading days (68% of the time) |
-| Nifty 50 | Bajaj Finance Limited | ₹1086.6 | 🟢 BUY NOW | A | ₹1063.6–1085.3 | ₹1042.9 (3%) | ₹1121.8 | BAJFINANCE/2026-12-16.png | ₹1140.8 | ₹1169.2 | ~9 trading days (83% of the time) |
-| Nifty 50 | Sun Pharmaceutical Industries Limited | ₹2036.6 | 🟢 BUY NOW | A | ₹2004.5–2036.6 | ₹1861.7 (8%) | ₹2258.8 | SUNPHARMA/2026-12-16.png | ₹2417.7 | ₹2576.5 | ~35 trading days (20% of the time) |
-| Nifty 50 | Titan Company Limited | ₹4785.4 | 🟢 BUY NOW | A | ₹4742.0–4785.4 | ₹4508.0 (5%) | ₹5026.6 | TITAN/2026-12-16.png | ₹5402.9 | ₹5658.6 | ~14 trading days (81% of the time) |
-| Nifty 50 | HDFC Bank Limited | ₹871.5 | 🟡 BUY ON DIP | A | ₹841.7–850.3 | ₹833.1 (2%) | ₹871.8 | HDFCBANK/2026-12-16.png | ₹882.0 | ₹906.1 | ~10 trading days (65% of the time) |
-| Nifty 50 | BSE Limited | ₹4077.0 | 🟡 BUY ON DIP | B | ₹3846.5–3987.4 | ₹3665.2 (6%) | ₹4418.0 | BSE/2026-12-16.png | ₹4546.4 | ₹4798.2 | ~15 trading days (67% of the time) |
-| Nifty 50 | Larsen & Toubro Limited | ₹4318.0 | 🟢 BUY NOW | A | ₹4262.9–4318.0 | ₹4081.5 (5%) | ₹4603.8 | LT/2026-12-16.png | ₹4812.7 | ₹5021.7 | ~22 trading days (53% of the time) |
-| Nifty 50 | Mahindra & Mahindra Limited | ₹3506.9 | 🟡 BUY ON DIP | A | ₹3343.2–3413.0 | ₹3302.3 (2%) | ₹3514.1 | M&M/2026-12-16.png | ₹3582.7 | ₹3664.6 | ~10 trading days (83% of the time) |
-| Nifty 50 | Hindustan Unilever Limited | ₹2181.9 | 🟡 BUY ON DIP | B | ₹2090.2–2147.3 | ₹1746.7 (18%) | ₹2676.8 | HINDUNILVR/2026-12-16.png | ₹3048.8 | ₹3420.8 | not within 60 days |
-| Nifty 50 | Max Healthcare Institute Limited | ₹1119.0 | 🟡 BUY ON DIP | A | ₹1061.2–1087.6 | ₹1016.4 (5%) | ₹1160.3 | MAXHEALTH/2026-12-16.png | ₹1219.4 | ₹1277.4 | ~15 trading days (47% of the time) |
-| Nifty 50 | Infosys Limited | ₹1130.9 | 🔴 AVOID | C | ₹1068.8–1130.9 | ₹1051.4 (4%) | ₹1179.0 | INFY/2026-12-16.png | ₹1221.1 | ₹1252.8 | ~16 trading days (41% of the time) |
-| Midcap 150 | Global Health Limited | ₹1534.3 | 🟡 BUY ON DIP | A | ₹1435.0–1476.1 | ₹1395.6 (4%) | ₹1545.5 | MEDANTA/2026-12-16.png | ₹1587.7 | ₹1665.4 | ~12 trading days (76% of the time) |
-| Midcap 150 | GlaxoSmithKline Pharmaceuticals Limited | ₹2851.4 | 🟢 BUY NOW | A | ₹2735.9–2826.4 | ₹2575.9 (7%) | ₹3100.7 | GLAXO/2026-12-16.png | ₹3294.3 | ₹3499.6 | ~17 trading days (46% of the time) |
-| Midcap 150 | K.P.R. Mill Limited | ₹1223.3 | 🟡 BUY ON DIP | A | ₹1154.0–1210.1 | ₹1133.8 (4%) | ₹1237.2 | KPRMILL/2026-12-16.png | ₹1323.9 | ₹1350.8 | ~7 trading days (86% of the time) |
-| Midcap 150 | Laurus Labs Limited | ₹2838.0 | 🟡 BUY ON DIP | A | ₹2781.9–2838.0 | ₹2171.3 (23%) | ₹3768.0 | LAURUSLABS/2026-12-16.png | ₹4406.6 | ₹5045.3 | ~47 trading days (36% of the time) |
-| Midcap 150 | The Indian Hotels Company Limited | ₹913.3 | 🟡 BUY ON DIP | B | ₹870.1–899.9 | ₹702.7 (21%) | ₹1158.4 | INDHOTEL/2026-12-16.png | ₹1340.7 | ₹1523.0 | ~57 trading days (0% of the time) |
-| Midcap 150 | Gujarat Fluorochemicals Limited | ₹5522.0 | 🟡 BUY ON DIP | A | ₹5156.9–5179.6 | ₹4041.1 (22%) | ₹6859.1 | FLUOROCHEM/2026-12-16.png | ₹7986.3 | ₹9113.5 | ~49 trading days (5% of the time) |
-| Midcap 150 | Marico Limited | ₹950.2 | 🟡 BUY ON DIP | A | ₹913.2–925.6 | ₹752.2 (18%) | ₹1170.1 | MARICO/2026-12-16.png | ₹1337.3 | ₹1504.4 | not within 60 days |
-| Midcap 150 | Mphasis Limited | ₹2471.7 | 🟢 BUY NOW | A | ₹2363.3–2456.7 | ₹2284.9 (5%) | ₹2597.6 | MPHASIS/2026-12-16.png | ₹2689.3 | ₹2869.3 | ~16 trading days (57% of the time) |
-| Midcap 150 | Motilal Oswal Financial Services Limited | ₹1282.9 | 🟡 BUY ON DIP | A | ₹1198.7–1232.8 | ₹1177.7 (3%) | ₹1278.9 | MOTILALOFS/2026-12-16.png | ₹1307.0 | ₹1363.1 | ~8 trading days (83% of the time) |
-| Midcap 150 | Bank of Maharashtra | ₹93.4 | 🔴 AVOID | C | ₹85.1–93.4 | ₹83.0 (7%) | ₹98.6 | MAHABANK/2026-12-16.png | ₹106.5 | ₹111.1 | ~22 trading days (69% of the time) |
-| Smallcap 100 | Acutaas Chemicals Limited | ₹4208.2 | 🟡 BUY ON DIP | A | ₹3953.3–4135.3 | ₹3688.3 (9%) | ₹4578.3 | ACUTAAS/2026-12-16.png | ₹4934.3 | ₹5290.3 | ~19 trading days (81% of the time) |
-| Smallcap 100 | Computer Age Management Services Limited | ₹737.5 | 🟢 BUY NOW | A | ₹691.7–731.5 | ₹680.2 (4%) | ₹758.7 | CAMS/2026-12-16.png | ₹801.7 | ₹824.8 | ~12 trading days (53% of the time) |
-| Smallcap 100 | Sai Life Sciences Limited | ₹2067.7 | 🟡 BUY ON DIP | A | ₹2020.8–2067.7 | ₹1345.0 (34%) | ₹3093.1 | SAILIFE/2026-12-16.png | ₹3792.4 | ₹4491.7 | not within 60 days |
-| Smallcap 100 | Force Motors Limited | ₹25920.0 | 🟡 BUY ON DIP | A | ₹25263.9–25920.0 | ₹15965.3 (38%) | ₹40031.9 | FORCEMOT/2026-12-16.png | ₹49658.6 | ₹59285.2 | ~44 trading days (23% of the time) |
-| Smallcap 100 | Apollo Tyres Limited | ₹452.6 | 🟡 BUY ON DIP | A | ₹427.8–429.6 | ₹405.0 (6%) | ₹458.5 | APOLLOTYRE/2026-12-16.png | ₹487.8 | ₹516.8 | ~14 trading days (57% of the time) |
-| Smallcap 100 | MTAR Technologies Limited | ₹6904.5 | 🟢 BUY NOW | A | ₹6530.1–6882.9 | ₹5390.1 (20%) | ₹8116.6 | MTARTECH/2026-12-16.png | ₹9997.5 | ₹11313.9 | ~22 trading days (66% of the time) |
-| Smallcap 100 | Navin Fluorine International Limited | ₹11643.0 | 🟡 BUY ON DIP | A | ₹11399.2–11643.0 | ₹7429.2 (36%) | ₹17658.9 | NAVINFLUOR/2026-12-16.png | ₹21750.7 | ₹25842.6 | not within 60 days |
-| Smallcap 100 | Firstsource Solutions Limited | ₹290.5 | 🟢 BUY NOW | A | ₹278.9–289.6 | ₹269.7 (5%) | ₹306.0 | FSL/2026-12-16.png | ₹316.7 | ₹332.5 | ~10 trading days (64% of the time) |
-| Smallcap 100 | Jyoti CNC Automation Limited | ₹1150.0 | 🟡 BUY ON DIP | A | ₹1061.5–1125.8 | ₹1000.1 (9%) | ₹1211.8 | JYOTICNC/2026-12-16.png | ₹1327.5 | ₹1421.0 | ~13 trading days (53% of the time) |
-| Smallcap 100 | Sona BLW Precision Forgings Limited | ₹979.3 | 🟡 BUY ON DIP | A | ₹926.0–949.3 | ₹840.1 (10%) | ₹1084.0 | SONACOMS/2026-12-16.png | ₹1181.6 | ₹1279.2 | ~23 trading days (45% of the time) |
+| Your picks | PCJEWELLER.NS | ₹13.8 | 🔴 AVOID | C | ₹12.4–13.8 | ₹12.0 (9%) | ₹14.8 | PCJEWELLER/2026-12-16.png | ₹16.0 | ₹17.0 | ~12 trading days (59% of the time) |
+| Nifty 50 | Bharat Electronics Limited | ₹423.0 | 🟡 BUY ON DIP | A | ₹405.3–413.6 | ₹400.0 (2%) | ₹422.3 | BEL/2026-12-16.png | ₹433.2 | ₹441.6 | ~6 trading days (79% of the time) |
+| Nifty 50 | Axis Bank Limited | ₹1439.9 | 🟡 BUY ON DIP | A | ₹1374.8–1412.5 | ₹1188.8 (15%) | ₹1700.9 | AXISBANK/2026-12-16.png | ₹1905.7 | ₹2110.6 | ~49 trading days (9% of the time) |
+| Nifty 50 | HCL Technologies Limited | ₹1463.0 | 🟢 BUY NOW | A | ₹1366.3–1463.0 | ₹1342.1 (5%) | ₹1523.4 | HCLTECH/2026-12-16.png | ₹1592.7 | ₹1674.8 | ~23 trading days (55% of the time) |
+| Nifty 50 | Eicher Motors Limited | ₹8415.0 | 🟡 BUY ON DIP | A | ₹8052.5–8134.1 | ₹7845.2 (3%) | ₹8479.7 | EICHERMOT/2026-12-16.png | ₹8713.6 | ₹8961.8 | ~14 trading days (87% of the time) |
+| Nifty 50 | Kotak Mahindra Bank Limited | ₹517.5 | 🟡 BUY ON DIP | A | ₹494.5–510.0 | ₹424.8 (15%) | ₹618.4 | KOTAKBANK/2026-12-16.png | ₹695.8 | ₹773.2 | ~55 trading days (8% of the time) |
+| Nifty 50 | Tata Consultancy Services Limited | ₹2567.3 | 🟡 BUY ON DIP | B | ₹2467.4–2567.3 | ₹2430.1 (3%) | ₹2648.2 | TCS/2026-12-16.png | ₹2724.4 | ₹2822.7 | ~13 trading days (48% of the time) |
+| Nifty 50 | Apollo Hospitals Enterprise Limited | ₹9545.0 | 🟡 BUY ON DIP | A | ₹9186.4–9206.5 | ₹8930.7 (3%) | ₹9599.2 | APOLLOHOSP/2026-12-16.png | ₹9860.9 | ₹10126.7 | ~14 trading days (75% of the time) |
+| Nifty 50 | HDFC Life Insurance Company Limited | ₹611.8 | 🟡 BUY ON DIP | A | ₹590.2–597.9 | ₹567.2 (5%) | ₹646.9 | HDFCLIFE/2026-12-16.png | ₹661.2 | ₹688.1 | ~25 trading days (31% of the time) |
+| Nifty 50 | ICICI Bank Limited | ₹1635.0 | 🟡 BUY ON DIP | B | ₹1576.6–1630.9 | ₹1560.0 (3%) | ₹1674.7 | ICICIBANK/2026-12-16.png | ₹1713.2 | ₹1756.9 | ~16 trading days (66% of the time) |
+| Nifty 50 | Tech Mahindra Limited | ₹945.0 | 🟡 BUY ON DIP | A | ₹890.8–929.0 | ₹877.3 (4%) | ₹972.1 | TECHM/2026-12-16.png | ₹991.5 | ₹1024.1 | ~17 trading days (68% of the time) |
+| Nifty 50 | Bajaj Finance Limited | ₹1078.8 | 🟡 BUY ON DIP | B | ₹1063.8–1078.8 | ₹1043.1 (3%) | ₹1100.0 | BAJFINANCE/2026-12-16.png | ₹1141.0 | ₹1169.4 | ~5 trading days (92% of the time) |
+| Nifty 50 | Sun Pharmaceutical Industries Limited | ₹2078.7 | 🟡 BUY ON DIP | A | ₹2044.4–2078.7 | ₹1861.0 (10%) | ₹2362.4 | SUNPHARMA/2026-12-16.png | ₹2563.0 | ₹2763.6 | ~40 trading days (8% of the time) |
+| Nifty 50 | Titan Company Limited | ₹4750.0 | 🟢 BUY NOW | A | ₹4505.0–4729.4 | ₹4443.8 (4%) | ₹4899.3 | TITAN/2026-12-16.png | ₹5026.0 | ₹5224.2 | ~16 trading days (80% of the time) |
+| Nifty 50 | HDFC Bank Limited | ₹877.0 | 🟡 BUY ON DIP | A | ₹842.2–850.3 | ₹833.5 (2%) | ₹872.4 | HDFCBANK/2026-12-16.png | ₹881.9 | ₹907.2 | ~11 trading days (64% of the time) |
+| Nifty 50 | BSE Limited | ₹4030.0 | 🟡 BUY ON DIP | B | ₹3796.9–3982.9 | ₹3664.9 (6%) | ₹4135.7 | BSE/2026-12-16.png | ₹4417.7 | ₹4677.7 | ~8 trading days (79% of the time) |
+| Nifty 50 | Larsen & Toubro Limited | ₹4279.9 | 🟡 BUY ON DIP | A | ₹4132.0–4147.2 | ₹4081.4 (1%) | ₹4250.5 | LT/2026-12-16.png | ₹4339.0 | ₹4421.5 | ~7 trading days (85% of the time) |
+| Nifty 50 | Mahindra & Mahindra Limited | ₹3478.2 | 🟡 BUY ON DIP | A | ₹3316.5–3410.3 | ₹3274.9 (3%) | ₹3513.8 | M&M/2026-12-16.png | ₹3584.7 | ₹3673.2 | ~10 trading days (81% of the time) |
+| Nifty 50 | Hindustan Unilever Limited | ₹2175.0 | 🟡 BUY ON DIP | B | ₹2082.3–2146.7 | ₹1746.6 (17%) | ₹2666.3 | HINDUNILVR/2026-12-16.png | ₹3034.1 | ₹3402.0 | not within 60 days |
+| Nifty 50 | Max Healthcare Institute Limited | ₹1107.4 | 🟡 BUY ON DIP | A | ₹1061.1–1087.7 | ₹1016.3 (5%) | ₹1160.2 | MAXHEALTH/2026-12-16.png | ₹1219.6 | ₹1277.7 | ~14 trading days (47% of the time) |
+| Nifty 50 | Infosys Limited | ₹1123.0 | 🔴 AVOID | C | ₹1068.0–1123.0 | ₹1050.3 (4%) | ₹1147.1 | INFY/2026-12-16.png | ₹1208.7 | ₹1252.6 | ~10 trading days (60% of the time) |
+| Midcap 150 | Global Health Limited | ₹1499.9 | 🟡 BUY ON DIP | A | ₹1396.7–1477.3 | ₹1370.9 (5%) | ₹1514.1 | MEDANTA/2026-12-16.png | ₹1602.2 | ₹1668.3 | ~9 trading days (80% of the time) |
+| Midcap 150 | GlaxoSmithKline Pharmaceuticals Limited | ₹2817.5 | 🟢 BUY NOW | A | ₹2736.1–2817.5 | ₹2576.1 (7%) | ₹3100.9 | GLAXO/2026-12-16.png | ₹3278.6 | ₹3479.3 | ~17 trading days (45% of the time) |
+| Midcap 150 | K.P.R. Mill Limited | ₹1240.0 | 🟡 BUY ON DIP | B | ₹1159.6–1214.2 | ₹1139.5 (4%) | ₹1267.0 | KPRMILL/2026-12-16.png | ₹1324.0 | ₹1352.8 | ~10 trading days (75% of the time) |
+| Midcap 150 | Laurus Labs Limited | ₹2664.0 | 🟡 BUY ON DIP | A | ₹2492.7–2601.6 | ₹2168.6 (15%) | ₹3115.0 | LAURUSLABS/2026-12-16.png | ₹3493.5 | ₹3872.1 | ~35 trading days (55% of the time) |
+| Midcap 150 | The Indian Hotels Company Limited | ₹907.0 | 🟡 BUY ON DIP | B | ₹863.9–899.3 | ₹702.7 (20%) | ₹1150.0 | INDHOTEL/2026-12-16.png | ₹1328.9 | ₹1507.8 | ~57 trading days (1% of the time) |
+| Midcap 150 | Gujarat Fluorochemicals Limited | ₹5500.0 | 🟡 BUY ON DIP | A | ₹5138.9–5213.9 | ₹4041.6 (22%) | ₹6878.6 | FLUOROCHEM/2026-12-16.png | ₹8013.4 | ₹9148.2 | ~49 trading days (5% of the time) |
+| Midcap 150 | Marico Limited | ₹952.5 | 🟡 BUY ON DIP | A | ₹918.6–928.6 | ₹909.5 (2%) | ₹956.3 | MARICO/2026-12-16.png | ₹969.2 | ₹987.5 | ~11 trading days (94% of the time) |
+| Midcap 150 | Mphasis Limited | ₹2459.8 | 🟢 BUY NOW | A | ₹2325.7–2456.9 | ₹2282.0 (5%) | ₹2555.2 | MPHASIS/2026-12-16.png | ₹2689.1 | ₹2773.8 | ~13 trading days (63% of the time) |
+| Midcap 150 | Motilal Oswal Financial Services Limited | ₹1257.9 | 🟡 BUY ON DIP | A | ₹1189.9–1237.1 | ₹1168.2 (4%) | ₹1267.0 | MOTILALOFS/2026-12-16.png | ₹1319.2 | ₹1371.8 | ~6 trading days (86% of the time) |
+| Midcap 150 | Bank of Maharashtra | ₹94.8 | 🔴 AVOID | C | ₹92.8–94.8 | ₹90.6 (3%) | ₹100.1 | MAHABANK/2026-12-16.png | ₹104.4 | ₹108.6 | ~14 trading days (84% of the time) |
+| Smallcap 100 | Acutaas Chemicals Limited | ₹4194.7 | 🟡 BUY ON DIP | A | ₹3935.5–4134.0 | ₹3687.8 (9%) | ₹4555.2 | ACUTAAS/2026-12-16.png | ₹4902.2 | ₹5249.2 | ~18 trading days (81% of the time) |
+| Smallcap 100 | Computer Age Management Services Limited | ₹740.3 | 🟡 BUY ON DIP | A | ₹694.6–731.8 | ₹683.1 (4%) | ₹758.3 | CAMS/2026-12-16.png | ₹801.7 | ₹824.8 | ~12 trading days (56% of the time) |
+| Smallcap 100 | Sai Life Sciences Limited | ₹2068.8 | 🟡 BUY ON DIP | B | ₹2021.4–2068.8 | ₹1344.8 (34%) | ₹3095.5 | SAILIFE/2026-12-16.png | ₹3795.8 | ₹4496.1 | not within 60 days |
+| Smallcap 100 | Force Motors Limited | ₹25685.0 | 🟡 BUY ON DIP | A | ₹25013.6–25685.0 | ₹15960.2 (37%) | ₹39432.9 | FORCEMOT/2026-12-16.png | ₹48822.0 | ₹58211.1 | ~43 trading days (24% of the time) |
+| Smallcap 100 | Apollo Tyres Limited | ₹446.1 | 🟡 BUY ON DIP | A | ₹421.7–431.4 | ₹405.1 (5%) | ₹458.5 | APOLLOTYRE/2026-12-16.png | ₹480.1 | ₹501.5 | ~18 trading days (54% of the time) |
+| Smallcap 100 | MTAR Technologies Limited | ₹6896.0 | 🟢 BUY NOW | A | ₹6529.7–6883.3 | ₹5389.7 (20%) | ₹8116.2 | MTARTECH/2026-12-16.png | ₹9998.5 | ₹11315.3 | ~22 trading days (66% of the time) |
+| Smallcap 100 | Navin Fluorine International Limited | ₹11680.0 | 🟡 BUY ON DIP | A | ₹11440.3–11680.0 | ₹7430.6 (36%) | ₹17754.5 | NAVINFLUOR/2026-12-16.png | ₹21884.0 | ₹26013.6 | not within 60 days |
+| Smallcap 100 | Firstsource Solutions Limited | ₹299.5 | 🟡 BUY ON DIP | A | ₹280.7–290.5 | ₹269.6 (6%) | ₹316.6 | FSL/2026-12-16.png | ₹332.4 | ₹341.4 | ~14 trading days (53% of the time) |
+| Smallcap 100 | Jyoti CNC Automation Limited | ₹1133.0 | 🟡 BUY ON DIP | B | ₹1042.8–1124.2 | ₹999.9 (8%) | ₹1211.6 | JYOTICNC/2026-12-16.png | ₹1292.5 | ₹1376.2 | ~14 trading days (51% of the time) |
+| Smallcap 100 | Sona BLW Precision Forgings Limited | ₹981.6 | 🟡 BUY ON DIP | A | ₹928.5–949.6 | ₹840.1 (11%) | ₹1087.4 | SONACOMS/2026-12-16.png | ₹1186.3 | ₹1285.2 | ~23 trading days (44% of the time) |
 
 ## Top 5 buy setups today: Nifty 50
 
 | # | Stock | Close | Verdict | Entry | Stop-loss (risk) | Target 1 | ROE | Debt/Eq | Profit growth | Sales growth | P/E |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Bharat Electronics Limited (BEL) | ₹426.2 | 🟡 BUY ON DIP | ₹408.9–414.0 | ₹400.0 (3%) | ₹428.5 | 27% | 0.00 | 20% | 26% | 49 |
-| 2 | HCL Technologies Limited (HCLTECH) | ₹1481.6 | 🟢 BUY NOW | ₹1386.8–1471.9 | ₹1357.3 (5%) | ₹1537.5 | 25% | 0.08 | 11% | 2% | 22 |
-| 3 | JSW Steel Limited (JSWSTEEL) | ₹1326.5 | 🟢 BUY NOW | ₹1276.6–1320.0 | ₹1262.8 (3%) | ₹1351.6 | 32% | 0.62 | 225% | 21% | 11 |
-| 4 | Larsen & Toubro Limited (LT) | ₹4318.7 | 🟢 BUY NOW | ₹4262.9–4318.0 | ₹4081.5 (5%) | ₹4603.8 | 18% | 1.05 | 32% | 17% | 33 |
-| 5 | Bajaj Finance Limited (BAJFINANCE) | ₹1086.4 | 🟢 BUY NOW | ₹1063.6–1085.3 | ₹1042.9 (3%) | ₹1121.8 | 19% | 3.42 | 28% | 27% | 31 |
+| 1 | Bharat Electronics Limited (BEL) | ₹426.9 | 🟡 BUY ON DIP | ₹405.3–413.6 | ₹400.0 (2%) | ₹422.3 | 27% | 0.00 | 20% | 26% | 48 |
+| 2 | Eicher Motors Limited (EICHERMOT) | ₹8460.0 | 🟡 BUY ON DIP | ₹8052.5–8134.1 | ₹7845.2 (3%) | ₹8479.7 | 25% | 0.02 | 15% | 20% | 39 |
+| 3 | Apollo Hospitals Enterprise Limited (APOLLOHOSP) | ₹9576.5 | 🟡 BUY ON DIP | ₹9186.4–9206.5 | ₹8930.7 (3%) | ₹9599.2 | 23% | 0.73 | 32% | 21% | 61 |
+| 4 | HCL Technologies Limited (HCLTECH) | ₹1528.8 | 🟢 BUY NOW | ₹1366.3–1463.0 | ₹1342.1 (5%) | ₹1523.4 | 25% | 0.08 | 11% | 2% | 22 |
+| 5 | Bajaj Finance Limited (BAJFINANCE) | ₹1094.7 | 🟡 BUY ON DIP | ₹1063.8–1078.8 | ₹1043.1 (3%) | ₹1100.0 | 19% | 3.42 | 28% | 27% | 31 |
 
-50 liquid stocks scanned; 31 had a buy setup with risk under 12%.
+50 liquid stocks scanned; 28 had a buy setup with risk under 12%.
 
 ## Top 5 buy setups today: Midcap 150
 
 | # | Stock | Close | Verdict | Entry | Stop-loss (risk) | Target 1 | ROE | Debt/Eq | Profit growth | Sales growth | P/E |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | GlaxoSmithKline Pharmaceuticals Limited (GLAXO) | ₹2851.4 | 🟢 BUY NOW | ₹2735.9–2826.4 | ₹2575.9 (7%) | ₹3100.7 | 64% | 0.02 | 30% | 21% | 42 |
-| 2 | Global Health Limited (MEDANTA) | ₹1532.9 | 🟡 BUY ON DIP | ₹1435.0–1476.1 | ₹1395.6 (4%) | ₹1545.5 | 15% | 0.31 | 39% | 34% | 67 |
-| 3 | Narayana Hrudayalaya Limited (NH) | ₹2076.2 | 🟡 BUY ON DIP | ₹1976.0–2014.0 | ₹1820.5 (9%) | ₹2256.8 | 19% | 1.21 | 16% | 73% | 49 |
-| 4 | Tata Communications Limited (TATACOMM) | ₹1817.9 | 🟡 BUY ON DIP | ₹1751.2–1779.9 | ₹1676.2 (5%) | ₹1889.2 | 34% | 3.71 | 86% | 10% | 47 |
-| 5 | Godrej Industries Limited (GODREJIND) | ₹1111.1 | 🟡 BUY ON DIP | ₹1068.3–1087.7 | ₹1010.3 (6%) | ₹1162.3 | 10% | 2.51 | 131% | 16% | 25 |
+| 1 | Global Health Limited (MEDANTA) | ₹1522.0 | 🟡 BUY ON DIP | ₹1396.7–1477.3 | ₹1370.9 (5%) | ₹1514.1 | 15% | 0.31 | 39% | 34% | 65 |
+| 2 | K.P.R. Mill Limited (KPRMILL) | ₹1237.8 | 🟡 BUY ON DIP | ₹1159.6–1214.2 | ₹1139.5 (4%) | ₹1267.0 | 18% | 0.05 | 58% | 19% | 41 |
+| 3 | GlaxoSmithKline Pharmaceuticals Limited (GLAXO) | ₹2857.8 | 🟢 BUY NOW | ₹2736.1–2817.5 | ₹2576.1 (7%) | ₹3100.9 | 64% | 0.02 | 30% | 21% | 42 |
+| 4 | Bank of Maharashtra (MAHABANK) | ₹104.3 | 🔴 AVOID | ₹92.8–94.8 | ₹90.6 (3%) | ₹100.1 | 23% | n/a | 28% | 33% | 9 |
+| 5 | Narayana Hrudayalaya Limited (NH) | ₹2066.8 | 🟡 BUY ON DIP | ₹1956.1–2012.1 | ₹1820.4 (8%) | ₹2229.7 | 19% | 1.21 | 16% | 73% | 48 |
 
-149 liquid stocks scanned; 48 had a buy setup with risk under 12%.
+149 liquid stocks scanned; 55 had a buy setup with risk under 12%.
 
 ## Top 5 buy setups today: Smallcap 100
 
 | # | Stock | Close | Verdict | Entry | Stop-loss (risk) | Target 1 | ROE | Debt/Eq | Profit growth | Sales growth | P/E |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Computer Age Management Services Limited (CAMS) | ₹738.0 | 🟢 BUY NOW | ₹691.7–731.5 | ₹680.2 (4%) | ₹758.7 | 38% | 0.04 | 14% | 10% | 37 |
-| 2 | Apollo Tyres Limited (APOLLOTYRE) | ₹452.8 | 🟡 BUY ON DIP | ₹427.8–429.6 | ₹405.0 (6%) | ₹458.5 | 11% | 0.31 | 14% | 17% | 16 |
-| 3 | Dr. Lal PathLabs Limited (LALPATHLAB) | ₹2065.8 | 🟡 BUY ON DIP | ₹1951.4–2005.2 | ₹1922.7 (3%) | ₹2058.9 | 23% | 0.08 | 27% | 20% | 59 |
-| 4 | Netweb Technologies India Limited (NETWEB) | ₹4389.0 | 🟡 BUY ON DIP | ₹4083.8–4307.1 | ₹3935.6 (6%) | ₹4585.2 | 27% | 0.16 | 324% | 336% | 69 |
-| 5 | Firstsource Solutions Limited (FSL) | ₹290.2 | 🟢 BUY NOW | ₹278.9–289.6 | ₹269.7 (5%) | ₹306.0 | 16% | 0.60 | 30% | 22% | 29 |
+| 1 | Computer Age Management Services Limited (CAMS) | ₹750.3 | 🟡 BUY ON DIP | ₹694.6–731.8 | ₹683.1 (4%) | ₹758.3 | 38% | 0.04 | 14% | 10% | 36 |
+| 2 | Apollo Tyres Limited (APOLLOTYRE) | ₹455.4 | 🟡 BUY ON DIP | ₹421.7–431.4 | ₹405.1 (5%) | ₹458.5 | 11% | 0.31 | 14% | 17% | 16 |
+| 3 | Netweb Technologies India Limited (NETWEB) | ₹4410.7 | 🟡 BUY ON DIP | ₹4071.1–4315.4 | ₹3935.8 (6%) | ₹4453.8 | 27% | 0.16 | 324% | 336% | 68 |
+| 4 | Firstsource Solutions Limited (FSL) | ₹290.6 | 🟡 BUY ON DIP | ₹280.7–290.5 | ₹269.6 (6%) | ₹316.6 | 16% | 0.60 | 30% | 22% | 29 |
+| 5 | Acutaas Chemicals Limited (ACUTAAS) | ₹4189.7 | 🟡 BUY ON DIP | ₹3935.5–4134.0 | ₹3687.8 (9%) | ₹4555.2 | 26% | 0.01 | 73% | 43% | 79 |
 
-98 liquid stocks scanned; 23 had a buy setup with risk under 12%.
+98 liquid stocks scanned; 27 had a buy setup with risk under 12%.
 
