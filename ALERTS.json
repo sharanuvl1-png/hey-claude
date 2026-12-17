@@ -1,4 +1,45 @@
 {
- "date": "2026-12-16",
- "alerts": []
+ "date": "2026-12-17",
+ "alerts": [
+  {
+   "id": "target:BEL:2026-12-17",
+   "title": "Bharat Electronics reached its target",
+   "text": "Bharat Electronics closed at ₹423.0, at or above the target of ₹422.3."
+  },
+  {
+   "id": "buyzone:TECHM:2026-12-17",
+   "title": "Tech Mahindra is in the buy zone",
+   "text": "Tech Mahindra moved from buy on dip to buy now at ₹931.5."
+  },
+  {
+   "id": "buyzone:SUNPHARMA:2026-12-17",
+   "title": "Sun Pharmaceutical Industries is in the buy zone",
+   "text": "Sun Pharmaceutical Industries moved from buy on dip to buy now at ₹2,075.0."
+  },
+  {
+   "id": "target:HDFCBANK:2026-12-17",
+   "title": "HDFC Bank reached its target",
+   "text": "HDFC Bank closed at ₹877.5, at or above the target of ₹872.4."
+  },
+  {
+   "id": "target:LT:2026-12-17",
+   "title": "Larsen & Toubro reached its target",
+   "text": "Larsen & Toubro closed at ₹4,290.0, at or above the target of ₹4,250.5."
+  },
+  {
+   "id": "target:MEDANTA:2026-12-17",
+   "title": "Global Health reached its target",
+   "text": "Global Health closed at ₹1,533.5, at or above the target of ₹1,514.1."
+  },
+  {
+   "id": "target:MARICO:2026-12-17",
+   "title": "Marico reached its target",
+   "text": "Marico closed at ₹957.3, at or above the target of ₹956.3."
+  },
+  {
+   "id": "target:MOTILALOFS:2026-12-17",
+   "title": "Motilal Oswal Financial Services reached its target",
+   "text": "Motilal Oswal Financial Services closed at ₹1,286.7, at or above the target of ₹1,267.0."
+  }
+ ]
 }
