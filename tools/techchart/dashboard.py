@@ -744,13 +744,31 @@ def main():
         except Exception as e:
             notes.append(f"Market radar unavailable ({type(e).__name__}).")
             radar = None
+    # Strategies tab: the India Swing Trader swing cards, run on the bars this scan already downloaded.
+    strat = None
+    try:
+        import strategies
+        bars, names = {}, {}
+        for r in rows + midcap["stocks"] + sr_midcap_more["stocks"] + smallcap["stocks"]:
+            fp = os.path.join(out, "bars", f"{r['symbol']}.json")
+            if r["symbol"] not in bars and os.path.exists(fp):
+                with open(fp, encoding="utf-8") as f:
+                    bars[r["symbol"]] = json.load(f)
+                names[r["symbol"]] = r.get("name") or r["symbol"]
+        live_now = now.weekday() < 5 and bo.OPEN <= now.time() < bo.CLOSE
+        strat = strategies.run(bars, nf, names, now, live_now)
+        print("Strategies: " + ", ".join(f"{c['key']} {len(c['signals'])} new/{len(c['open'])} open/{c['backtest']['trades']} tested"
+                                         for c in strat["cards"]))
+    except Exception as e:
+        notes.append(f"Strategies tab unavailable this run ({type(e).__name__}).")
+        print(f"strategies: {type(e).__name__}: {e}", file=sys.stderr)
     data = {"generated_at": now.isoformat(timespec="minutes"),
             "source": "Yahoo Finance (NSE). Prices can be about 15 minutes behind.",
             "market": None if market is None else {k: (round(v, 4) if isinstance(v, float) else bool(v)) for k, v in market.items()},
             "rules": {k: rules[k] for k in ("volume_multiple", "require_above_ema", "max_below_52w_high_pct") if k in rules},
             "stocks": rows, "errors": errors, "notes": notes, "midcap": midcap, "smallcap": smallcap,
             "sr_midcap_more": sr_midcap_more, "portfolio": portfolio, "official": official, "context": context, "radar": radar, "changes": changes, "track_record": record,
-            "sr_track_record": sr_record}
+            "sr_track_record": sr_record, "strategies": strat}
     with open(os.path.join(out, "data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     if symbols:
