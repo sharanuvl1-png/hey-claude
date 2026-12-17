@@ -489,6 +489,7 @@ input::placeholder { color: var(--muted) }
         <button role="tab" id="tab-home" aria-selected="true" data-tab="home">Home</button>
         <button role="tab" id="tab-picks" aria-selected="false" data-tab="n100" data-group="picks">Picks</button>
         <button role="tab" id="tab-radar" aria-selected="false" data-tab="radar">Market radar</button>
+        <button role="tab" id="tab-strat" aria-selected="false" data-tab="strat">Strategies <b id="stratCount">–</b></button>
         <button role="tab" id="tab-sr" aria-selected="false" data-tab="sr">Support &amp; Resistance <b id="srCount">–</b></button>
         <button role="tab" id="tab-pf" aria-selected="false" data-tab="pf">My portfolio</button>
         <button role="tab" id="tab-paper" aria-selected="false" data-tab="paper">Paper trades <b id="paperCount">0</b></button>
@@ -511,6 +512,7 @@ input::placeholder { color: var(--muted) }
     <section class="sec" id="srSec" hidden></section>
     <section class="sec" id="homeSec" hidden></section>
     <section class="sec" id="radarSec" hidden></section>
+    <section class="sec" id="stratSec" hidden></section>
     <section class="sec" id="pfSec" hidden></section>
     <section class="sec" id="paperSec" hidden></section>
     <section class="sec" id="topSec" hidden>
@@ -627,7 +629,7 @@ const all = () => DATA.stocks.concat(sec("midcap"), sec("smallcap"));
 const srList = () => DATA.stocks.concat(sec("midcap"), sec("sr_midcap_more"));
 const everyone = () => all().concat(sec("sr_midcap_more"), sec("portfolio"), (DATA && DATA.radar && DATA.radar.top) || []);
 const list = () => state.tab === "mid" ? sec("midcap") : state.tab === "small" ? sec("smallcap")
-  : state.tab === "watch" ? all().filter(s => WATCH.has(s.symbol)) : state.tab === "track" || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" ? [] : state.tab === "sr" ? srList() : DATA.stocks;
+  : state.tab === "watch" ? all().filter(s => WATCH.has(s.symbol)) : state.tab === "track" || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" || state.tab === "strat" ? [] : state.tab === "sr" ? srList() : DATA.stocks;
 const daysTo = iso => Math.round((new Date(iso + "T00:00:00+05:30") - new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) + "T00:00:00+05:30")) / 864e5);
 const fdate = iso => new Date(iso + "T00:00:00+05:30").toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 function resultsChip(s) {
@@ -1115,7 +1117,7 @@ function sizer(s) {
 function drawChanges(st) {
   const box = document.getElementById("chgSec"), c = DATA.changes;
   const syms = new Set(st.map(s => s.symbol));
-  if (!c || state.tab === "track" || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar") { box.hidden = true; return; }
+  if (!c || state.tab === "track" || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" || state.tab === "strat") { box.hidden = true; return; }
   const moves = c.moves.filter(m => syms.has(m.symbol)), bos = c.new_breakouts.filter(x => syms.has(x));
   box.hidden = false;
   const since = c.since ? new Date(c.since).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", hour: "numeric", minute: "2-digit" }) : null;
@@ -1353,9 +1355,9 @@ function setFilter(v) { state.filter = state.filter === v ? null : v; drawGrid()
 
 function drawTab() {
   if (state.tab === "track") state.filter = null;
-  const st = list(), mid = state.tab === "mid" || state.tab === "small", track = state.tab === "track", srTab = state.tab === "sr" || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar";
+  const st = list(), mid = state.tab === "mid" || state.tab === "small", track = state.tab === "track", srTab = state.tab === "sr" || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" || state.tab === "strat";
   for (const id of ["fbar", "gridWrap"]) document.getElementById(id).hidden = track || srTab;
-  drawTrack(); drawSR(); drawPF(); drawPaper(); drawHome(); drawRadar(); drawChanges(st); drawHeat(srTab ? [] : st);
+  drawTrack(); drawSR(); drawPF(); drawPaper(); drawHome(); drawRadar(); drawStrat(); drawChanges(st); drawHeat(srTab ? [] : st);
   const picks = ["n100", "mid", "small"].includes(state.tab);
   for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.group === "picks" ? picks : b.dataset.tab === state.tab));
   document.getElementById("picksSub").hidden = !picks;
@@ -1370,11 +1372,11 @@ function drawTab() {
   document.getElementById("tabnote").textContent = mid
     ? `The 20 strongest ${idx} stocks by your daily scan's ranking (trend + fundamentals + 6-month performance, ₹5 crore+ daily turnover), each run through the same swing-trading chart rules. #1 is the strongest.`
     : state.tab === "watch" ? "Stocks you starred, from every list. Saved on this phone only. Changes to their calls show up as alerts at the top."
-    : track || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" ? "" : srTab ? "Nifty 100 and the Nifty Midcap 150's top 30 in one table, judged only by the support & resistance rule: buy near a floor that held, take profit near a ceiling, buy a breakout on volume." : "Every Nifty 100 stock run through your swing-trading chart rules, with the breakout rules on top.";
+    : track || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" || state.tab === "strat" ? "" : srTab ? "Nifty 100 and the Nifty Midcap 150's top 30 in one table, judged only by the support & resistance rule: buy near a floor that held, take profit near a ceiling, buy a breakout on volume." : "Every Nifty 100 stock run through your swing-trading chart rules, with the breakout rules on top.";
   const lbl = { n100: "Nifty 100", mid: "Midcap 20", small: "Smallcap 20", watch: "Watchlist", track: "Nifty 100", sr: "Nifty 100 + Midcap 30" }[state.tab] || "Nifty 100";
   document.getElementById("breadthLbl").textContent = `Breadth today · ${lbl}`;
   document.getElementById("mixLbl").textContent = `Final recommendation mix · ${lbl}`;
-  const stx = track || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" ? DATA.stocks : st;
+  const stx = track || state.tab === "pf" || state.tab === "paper" || state.tab === "home" || state.tab === "radar" || state.tab === "strat" ? DATA.stocks : st;
   const up = stx.filter(s => s.change_pct > 0).length, dn = stx.filter(s => s.change_pct < 0).length, fl = stx.length - up - dn, n = stx.length || 1;
   document.getElementById("adv").replaceChildren(el("span", { class: "up", text: String(up) }), el("span", { style: "color:var(--muted)", text: " / " }), el("span", { class: "down", text: String(dn) }));
   document.getElementById("breadth").replaceChildren(el("i", { style: `width:${100 * up / n}%;background:var(--up)` }), el("i", { style: `width:${100 * fl / n}%;background:var(--line2)` }), el("i", { style: `width:${100 * dn / n}%;background:var(--down)` }));
@@ -1698,6 +1700,61 @@ function drawRadar() {
   }
   if ((R.notes || []).length) body.push(el("p", { class: "hint", style: "font-size:11.5px", text: "Couldn't fetch: " + R.notes.slice(0, 6).join("; ") }));
   body.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: "From NSE's own end-of-day files and Yahoo prices. Information, not advice: the decision is yours." }));
+  box.replaceChildren(head, nav, el("div", { class: "hx-sec" }, ...body));
+}
+
+// Strategies tab: the India Swing Trader swing cards (momentum, EMA pullback, 52-week and 26-week breakouts),
+// checked by the scan on the board's own daily prices. Signals, trades still open, and a 2-year backtest after charges.
+const STRAT_C = { momentum: "var(--up)", pullback: "var(--brand2)", high52: "var(--gold)", weekly26: "var(--brand1)" };
+function drawStrat() {
+  const box = document.getElementById("stratSec");
+  box.hidden = state.tab !== "strat";
+  if (box.hidden) return;
+  const S = DATA.strategies;
+  const head = el("div", { class: "sec-h" }, el("h2", { text: "Strategies" }), el("span", { class: "hint", text: S && S.as_of ? `prices to ${fdate(S.as_of)}${S.live ? " · market open, today's bar still forming" : ""}` : "" }));
+  if (!S || !(S.cards || []).length) return box.replaceChildren(head, el("div", { class: "panel" }, el("p", { class: "hint", style: "margin:0", text:
+    "The strategy check arrives with the next scan." })));
+  const cur = S.cards.find(c => c.key === state.stratKey) || S.cards[0];
+  const nav = el("div", { class: "hx-nav", style: "flex-wrap:wrap", role: "tablist", "aria-label": "Strategy" }, ...S.cards.map(c => el("button", { type: "button", role: "tab", style: `--nc:${STRAT_C[c.key] || "var(--brand2)"}`,
+    "aria-pressed": String(c === cur), text: `${c.title} ${c.signals.length}`, onclick: () => { state.stratKey = c.key; drawStrat(); } })));
+  const col = STRAT_C[cur.key] || "var(--brand2)", sg = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+  const onBoard = new Set(everyone().map(x => x.symbol));
+  const tileOf = (sym, kids, c) => el(onBoard.has(sym) ? "a" : "div", { class: "rx", style: `--rc:${c}`, ...(onBoard.has(sym) ? { href: "#" + sym } : {}) }, ...kids);
+  const reg = S.regime ? { bullish: "bullish ▲", neutral: "neutral ↔", bearish: "bearish ▼" }[S.regime.state] : null;
+  const body = [el("p", { class: "hint", style: "margin:0", text: `${cur.desc} ${cur.tf} chart. Checked on the ${S.universe} stocks the board scans (Nifty 100, Midcap top 30, Smallcap top 20).${reg ? ` Nifty 50 is ${reg}.` : ""}` })];
+  body.push(el("div", { class: "lbl", text: `Signals now · ${cur.signals.length}` }));
+  const week = cur.key === "weekly26";
+  body.push(cur.signals.length ? el("div", { class: "rx-tiles" }, ...cur.signals.map(s => tileOf(s.symbol, [
+    el("div", { class: "top" }, el("span", { class: "s", text: s.symbol }), el("span", { class: "tag", text: s.order === "buy_stop" ? "Buy above" : week ? "Weekly signal" : "Buy next open" })),
+    el("span", { class: "big", text: inr(s.entry) }),
+    el("small", { text: s.order === "buy_stop" ? `Trigger: buy only if price crosses this by the 2nd day after ${fdate(s.date)}` : week ? `Week ending ${fdate(s.date)}; entry around the weekly close` : `Signal on ${fdate(s.date)}; entry around the next open` }),
+    el("small", { style: "color:var(--down)", text: `Stop ${inr(s.stop)} · risk ${s.risk_pct.toFixed(1)}%` }),
+    s.target ? el("small", { style: "color:var(--up)", text: `Target ${inr(s.target)} (2R)` }) : el("small", { text: cur.key === "pullback" ? "Exit: close under the 20 EMA" : cur.key === "high52" ? "Exit: trailing stop (highest close − 3 ATR)" : "Exit: weekly close under the 30-week average" }),
+    el("small", { class: "hint", text: `RS ${s.rs ?? "–"} · RSI ${s.rsi} · Vol ${s.vol_x}x${s.half_size ? " · half size (market neutral)" : ""}` })], col)))
+    : el("div", { class: "panel" }, el("p", { class: "hint", style: "margin:0", text: "No stock meets every rule today. That is normal: these setups are picky." })));
+  if (cur.open.length) {
+    body.push(el("details", { class: "fold" }, el("summary", {}, "📂 Trades the rules would still hold", el("span", { class: "hint", text: String(cur.open.length) })),
+      el("div", { class: "fold-b" }, el("div", { class: "rx-tiles" }, ...cur.open.slice(0, 40).map(t => tileOf(t.symbol, [
+        el("div", { class: "top" }, el("span", { class: "s", text: t.symbol }), el("span", { class: "tag", style: `--rc:${t.pct >= 0 ? "var(--up)" : "var(--down)"}`, text: sg(t.pct) })),
+        el("small", { text: `In ${fdate(t.since)} at ${inr(t.entry)}` }), el("small", { text: `Now ${inr(t.last)}` }),
+        el("small", { style: "color:var(--down)", text: `Stop ${inr(t.stop)}${t.target ? ` · target ${inr(t.target)}` : ""}` })], t.pct >= 0 ? "var(--up)" : "var(--down)"))))));
+  }
+  const B = cur.backtest || {};
+  const st = (l, v, c) => el("div", { class: "stile", style: c ? `--tc:${c}` : null }, el("span", { class: "lbl", text: l }), el("b", { text: v }));
+  body.push(el("div", { class: "lbl", text: "How it did on these stocks (backtest)" }));
+  body.push(B.trades ? el("div", { class: "panel", style: "display:grid;gap:10px" },
+    el("div", { style: "display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px" },
+      st("Trades", String(B.trades)), st("Win rate", `${B.win_pct}%`, B.win_pct >= 50 ? "var(--up)" : null),
+      st("Avg per trade", sg(B.avg_pct), B.avg_pct > 0 ? "var(--up)" : "var(--down)"), st("Avg R", (B.avg_r > 0 ? "+" : "") + B.avg_r, B.avg_r > 0 ? "var(--up)" : "var(--down)"),
+      st("Avg win / loss", `${sg(B.avg_win)} / ${sg(B.avg_loss)}`), st("Profit factor", B.profit_factor == null ? "–" : String(B.profit_factor), B.profit_factor >= 1 ? "var(--up)" : "var(--down)")),
+    el("p", { class: "hint", style: "margin:0;font-size:12px", text: `${fdate(B.from)} to ${fdate(B.to)}, after about ${S.cost_pct}% charges per round trip (tax not included).${B.trades < 30 ? " Small sample: treat it as a rough guide." : ""} ${B.avg_pct > 0 ? "It made money on these stocks in this period." : "It lost money on these stocks in this period, so be careful with it."}` }),
+    (B.recent || []).length ? el("details", { class: "fold" }, el("summary", {}, "Last trades", el("span", { class: "hint", text: String(B.recent.length) })),
+      el("div", { class: "fold-b", style: "display:grid;gap:4px" }, ...B.recent.map(t => el("div", { style: "display:flex;justify-content:space-between;gap:8px;font-size:13px" },
+        el("span", { text: `${t.symbol} · ${fdate(t.in)} → ${fdate(t.out)}` }), el("b", { style: `color:${t.pct > 0 ? "var(--up)" : "var(--down)"};font-family:var(--mono)`, text: `${sg(t.pct)} · ${{ stop: "stop", target: "target", rule: "rule exit", time: "time exit" }[t.why]}` }))))) : null)
+    : el("div", { class: "panel" }, el("p", { class: "hint", style: "margin:0", text: "No finished trades in the price history yet." })));
+  body.push(el("details", { class: "fold" }, el("summary", {}, "📋 The rules", el("span", { class: "hint", text: String(cur.rules.length) })),
+    el("div", { class: "fold-b" }, el("ol", { style: "margin:0;padding-left:20px;display:grid;gap:4px;font-size:13.5px" }, ...cur.rules.map(r => el("li", { text: r }))))));
+  body.push(el("p", { class: "hint", style: "font-size:11.5px;margin:0", text: "Rules from the India Swing Trader example cards (MIT License), rewritten for this board; prices from Yahoo (can be ~15 min late). The backtest uses today's stock lists for the past, so it looks better than reality. Information, not advice: the decision is yours." }));
   box.replaceChildren(head, nav, el("div", { class: "hx-sec" }, ...body));
 }
 
@@ -2071,6 +2128,7 @@ function render(data) {
   document.getElementById("midCount").textContent = data.midcap.stocks.length;
   document.getElementById("smallCount").textContent = data.smallcap.stocks.length;
   document.getElementById("srCount").textContent = srList().length;
+  document.getElementById("stratCount").textContent = ((DATA.strategies || {}).cards || []).reduce((n, c) => n + c.signals.length, 0);
   WATCH = new Set([...WATCH].filter(x => all().some(s => s.symbol === x)).concat([...WATCH].filter(x => !all().some(s => s.symbol === x))));
   document.getElementById("watchCount").textContent = WATCH.size;
   drawAlerts();
