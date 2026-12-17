@@ -759,6 +759,10 @@ def main():
         strat = strategies.run(bars, nf, names, now, live_now)
         print("Strategies: " + ", ".join(f"{c['key']} {len(c['signals'])} new/{len(c['open'])} open/{c['backtest']['trades']} tested"
                                          for c in strat["cards"]))
+        for c in strat["cards"]:
+            b = c["backtest"]
+            print(f"  {c['key']}: win {b['win_pct']}%, avg {b['avg_pct']}%/trade, avg R {b['avg_r']}, PF {b['profit_factor']} "
+                  f"({b['from']} to {b['to']}); signals {', '.join(x['symbol'] + '@' + x['date'] for x in c['signals'][:8])}")
     except Exception as e:
         notes.append(f"Strategies tab unavailable this run ({type(e).__name__}).")
         print(f"strategies: {type(e).__name__}: {e}", file=sys.stderr)
