@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-18",
+ "checked_at": "2026-12-18 21:45 IST",
+ "alerts": [
+  {
+   "id": "breakout-close:BSE:2026-12-18",
+   "title": "BSE broke out at the close",
+   "text": "BSE ₹4,317.1 (close 18 Dec) is above its breakout level ₹4,032.4. Volume 4.2x usual, RSI 67, +22% vs Nifty over 3 months. Already 7.1% above the level: wait for a retest, don't chase. Chart: 🟢 BUY NOW, grade A, confidence 8/10. Trend uptrend (daily), uptrend (4H); MACD below signal. Entry ₹4,215.9–₹4,317.1 or retest ₹4,361.7–₹4,429.2. Chart stop-loss ₹3,660.3 (aggressive ₹3,915.3). Targets ₹5,175.8 / ₹5,782.1 / ₹6,388.3. Support ₹3,751.1–₹3,818.5, strong support ₹3,378.5–₹3,484.8, next resistance ₹4,294.3–₹4,361.7. Signals: Breakout, Doji, Regular bearish divergence. Why: Daily uptrend (higher highs and higher lows); EMAs stacked bullishly. Next: Buy now within the entry zone, with the stop-loss in place. Breakout stop ₹3,971.7 (8.0% risk, 1 ATR under the level, max 8%). Exit plan (best in the backtest): keep the stop, then sell on a daily close under the 10-day low, now ₹3,923.0, instead of a fixed target.",
+   "image": "https://raw.githubusercontent.com/sharanuvl1-png/hey-claude/breakouts/charts/BSE/2026-12-18-close.png",
+   "link": "https://github.com/sharanuvl1-png/hey-claude/blob/breakouts/charts/BSE/2026-12-18-close.md"
+  },
+  {
+   "id": "breakout-close:BANKBARODA:2026-12-18",
+   "title": "BANKBARODA broke out at the close",
+   "text": "BANKBARODA ₹303.0 (close 18 Dec) is above its breakout level ₹296.9. Volume 1.6x usual, RSI 67, +18% vs Nifty over 3 months. Chart: 🟡 BUY ON DIP, grade A, confidence 9/10. Trend uptrend (daily), uptrend (4H); MACD below signal. Entry ₹293.7–₹297.7 or retest ₹315.4–₹319.5. Chart stop-loss ₹270.9 (aggressive ₹284.9). Targets ₹323.5 / ₹357.8 / ₹382.6. Support ₹293.7–₹297.7, strong support ₹221.8–₹234.0, next resistance ₹307.2–₹315.4. Signals: Bull Flag, Breakout, Strong Bearish Candle, Strong Bullish Candle. Why: Daily uptrend (higher highs and higher lows); EMAs stacked bullishly. Next: Wait for a pullback to ₹293.7–₹297.7, or a breakout above ₹315.4. Breakout stop ₹289.2 (4.6% risk, 1 ATR under the level, max 8%). Exit plan (best in the backtest): keep the stop, then sell on a daily close under the 10-day low, now ₹284.8, instead of a fixed target.",
+   "image": "https://raw.githubusercontent.com/sharanuvl1-png/hey-claude/breakouts/charts/BANKBARODA/2026-12-18-close.png",
+   "link": "https://github.com/sharanuvl1-png/hey-claude/blob/breakouts/charts/BANKBARODA/2026-12-18-close.md"
+  },
+  {
+   "id": "breakout-close:CIPLA:2026-12-18",
+   "title": "CIPLA broke out at the close",
+   "text": "CIPLA ₹1,589.5 (close 18 Dec) is above its breakout level ₹1,547.1. Volume 5.8x usual, RSI 78, +6% vs Nifty over 3 months. Chart: 🟡 BUY ON DIP, grade A, confidence 8/10. Trend uptrend (daily), uptrend (4H); MACD above signal. Entry ₹1,564.7–₹1,589.5 or retest ₹1,603.2–₹1,619.7. Chart stop-loss ₹1,373.0 (aggressive ₹1,501.0). Targets ₹1,883.2 / ₹2,087.2 / ₹2,291.3. Support ₹1,467.6–₹1,484.2, strong support ₹1,359.7–₹1,409.4, next resistance ₹1,586.6–₹1,603.2. Signals: Breakout, Bearish Engulfing, Strong Bullish Candle. Why: Daily uptrend (higher highs and higher lows); EMAs stacked bullishly. Next: Wait for a pullback to ₹1564.7–₹1589.5, or a breakout above ₹1603.2. Breakout stop ₹1,517.5 (4.5% risk, 1 ATR under the level, max 8%). Exit plan (best in the backtest): keep the stop, then sell on a daily close under the 10-day low, now ₹1,468.0, instead of a fixed target.",
+   "image": "https://raw.githubusercontent.com/sharanuvl1-png/hey-claude/breakouts/charts/CIPLA/2026-12-18-close.png",
+   "link": "https://github.com/sharanuvl1-png/hey-claude/blob/breakouts/charts/CIPLA/2026-12-18-close.md"
+  },
+  {
+   "id": "breakout-close:SUNPHARMA:2026-12-18",
+   "title": "SUNPHARMA broke out at the close",
+   "text": "SUNPHARMA ₹2,170.8 (close 18 Dec) is above its breakout level ₹2,106.3. Volume 4.3x usual, RSI 78, +6% vs Nifty over 3 months. Chart: 🟡 BUY ON DIP, grade A, confidence 9/10. Trend uptrend (daily), uptrend (4H); MACD above signal. Entry ₹2,134.2–₹2,170.8 or retest ₹2,188.2–₹2,212.6. Chart stop-loss ₹1,860.2 (aggressive ₹1,906.8). Targets ₹2,591.0 / ₹2,883.3 / ₹3,175.6. Support ₹1,815.8–₹1,884.6, strong support ₹1,695.9–₹1,769.0, next resistance ₹2,163.8–₹2,188.2. Signals: Breakout, Strong Bullish Candle, Pin Bar (bearish rejection), Hidden bullish divergence, Regular bearish divergence. Why: Daily uptrend (higher highs and higher lows); EMAs stacked bullishly. Next: Wait for a pullback to ₹2134.2–₹2170.8, or a breakout above ₹2188.2. Breakout stop ₹2,062.0 (5.0% risk, 1 ATR under the level, max 8%). Exit plan (best in the backtest): keep the stop, then sell on a daily close under the 10-day low, now ₹1,883.7, instead of a fixed target.",
+   "image": "https://raw.githubusercontent.com/sharanuvl1-png/hey-claude/breakouts/charts/SUNPHARMA/2026-12-18-close.png",
+   "link": "https://github.com/sharanuvl1-png/hey-claude/blob/breakouts/charts/SUNPHARMA/2026-12-18-close.md"
+  }
+ ],
+ "near": [
+  {
+   "symbol": "MARUTI",
+   "price": 13576.0,
+   "level": 13586.79,
+   "gap_pct": 0.08
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "price": 59100.0,
+   "level": 59212.07,
+   "gap_pct": 0.19
+  },
+  {
+   "symbol": "UNIONBANK",
+   "price": 206.5,
+   "level": 207.13,
+   "gap_pct": 0.31
+  },
+  {
+   "symbol": "TATACONSUM",
+   "price": 1166.2,
+   "level": 1172.48,
+   "gap_pct": 0.54
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "price": 9628.0,
+   "level": 9713.83,
+   "gap_pct": 0.88
+  },
+  {
+   "symbol": "ITC",
+   "price": 305.0,
+   "level": 308.23,
+   "gap_pct": 1.05
+  },
+  {
+   "symbol": "LT",
+   "price": 4324.8,
+   "level": 4376.11,
+   "gap_pct": 1.17
+  },
+  {
+   "symbol": "TATACAP",
+   "price": 343.45,
+   "level": 347.83,
+   "gap_pct": 1.26
+  },
+  {
+   "symbol": "ETERNAL",
+   "price": 410.25,
+   "level": 416.48,
+   "gap_pct": 1.5
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "price": 1760.6,
+   "level": 1787.8,
+   "gap_pct": 1.52
+  },
+  {
+   "symbol": "HDFCBANK",
+   "price": 876.45,
+   "level": 890.72,
+   "gap_pct": 1.6
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "price": 1339.3,
+   "level": 1366.03,
+   "gap_pct": 1.96
+  },
+  {
+   "symbol": "IOC",
+   "price": 145.0,
+   "level": 147.91,
+   "gap_pct": 1.97
+  }
+ ],
+ "rules": {
+  "index_csv": "ind_nifty100list.csv",
+  "level": "resistance",
+  "volume_multiple": 1.5,
+  "volume_avg_days": 50,
+  "require_above_ema": [
+   50,
+   200
+  ],
+  "require_ema200_rising": true,
+  "rsi_min": null,
+  "rsi_max": null,
+  "max_below_52w_high_pct": 25,
+  "min_rs_vs_nifty_pct": 0,
+  "require_market_uptrend": true,
+  "min_close_in_range": null,
+  "max_base_depth_pct": null,
+  "base_days": 15,
+  "max_extension_pct": 4.0,
+  "max_risk_pct": 8,
+  "min_turnover_cr": 5,
+  "stop_atr_below_level": 1.0,
+  "extra_symbols": []
+ },
+ "notes": [],
+ "source": "Yahoo Finance; intraday prices can be up to 15 minutes behind NSE.",
+ "mode": "close",
+ "as_of": "18 Dec",
+ "scanned": 98,
+ "market": {
+  "close": 25728.55078125,
+  "ema50": 24933.575731920217,
+  "up": true,
+  "ret3m": 0.10814861200643278
+ }
+}
