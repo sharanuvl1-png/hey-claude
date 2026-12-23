@@ -1,20 +1,30 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "alerts": [
   {
-   "id": "buyzone:KOTAKBANK:2026-12-22",
-   "title": "Kotak Mahindra Bank is in the buy zone",
-   "text": "Kotak Mahindra Bank moved from buy on dip to buy now at ₹514.2."
+   "id": "buyzone:BAJFINANCE:2026-12-23",
+   "title": "Bajaj Finance is in the buy zone",
+   "text": "Bajaj Finance moved from wait to buy now at ₹1,087.0."
   },
   {
-   "id": "buyzone:MCX:2026-12-22",
-   "title": "Multi Commodity Exchange of India is in the buy zone",
-   "text": "Multi Commodity Exchange of India moved from buy on dip to buy now at ₹4,000.0."
+   "id": "target:GROWW:2026-12-23",
+   "title": "Billionbrains Garage Ventures reached its target",
+   "text": "Billionbrains Garage Ventures closed at ₹242.7, at or above the target of ₹241.0."
   },
   {
-   "id": "target:AEGISLOG:2026-12-22",
+   "id": "target:MARICO:2026-12-23",
+   "title": "Marico reached its target",
+   "text": "Marico closed at ₹961.2, at or above the target of ₹956.8."
+  },
+  {
+   "id": "target:POONAWALLA:2026-12-23",
+   "title": "Poonawalla Fincorp reached its target",
+   "text": "Poonawalla Fincorp closed at ₹541.2, at or above the target of ₹528.4."
+  },
+  {
+   "id": "target:AEGISLOG:2026-12-23",
    "title": "Aegis Logistics reached its target",
-   "text": "Aegis Logistics closed at ₹1,481.9, at or above the target of ₹1,475.2."
+   "text": "Aegis Logistics closed at ₹1,574.1, at or above the target of ₹1,483.0."
   }
  ]
 }
