@@ -1,30 +1,30 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "alerts": [
   {
-   "id": "buyzone:BAJFINANCE:2026-12-23",
-   "title": "Bajaj Finance is in the buy zone",
-   "text": "Bajaj Finance moved from wait to buy now at ₹1,087.0."
+   "id": "buyzone:HDFCBANK:2026-12-24",
+   "title": "HDFC Bank is in the buy zone",
+   "text": "HDFC Bank moved from buy on dip to buy now at ₹859.8."
   },
   {
-   "id": "target:GROWW:2026-12-23",
-   "title": "Billionbrains Garage Ventures reached its target",
-   "text": "Billionbrains Garage Ventures closed at ₹242.7, at or above the target of ₹241.0."
+   "id": "buyzone:MAXHEALTH:2026-12-24",
+   "title": "Max Healthcare Institute is in the buy zone",
+   "text": "Max Healthcare Institute moved from buy on dip to buy now at ₹1,095.2."
   },
   {
-   "id": "target:MARICO:2026-12-23",
-   "title": "Marico reached its target",
-   "text": "Marico closed at ₹961.2, at or above the target of ₹956.8."
+   "id": "buyzone:SUNPHARMA:2026-12-24",
+   "title": "Sun Pharmaceutical Industries is in the buy zone",
+   "text": "Sun Pharmaceutical Industries moved from buy on dip to buy now at ₹2,130.5."
   },
   {
-   "id": "target:POONAWALLA:2026-12-23",
-   "title": "Poonawalla Fincorp reached its target",
-   "text": "Poonawalla Fincorp closed at ₹541.2, at or above the target of ₹528.4."
+   "id": "buyzone:MARICO:2026-12-24",
+   "title": "Marico is in the buy zone",
+   "text": "Marico moved from buy on dip to buy now at ₹950.0."
   },
   {
-   "id": "target:AEGISLOG:2026-12-23",
-   "title": "Aegis Logistics reached its target",
-   "text": "Aegis Logistics closed at ₹1,574.1, at or above the target of ₹1,483.0."
+   "id": "buyzone:NAVINFLUOR:2026-12-24",
+   "title": "Navin Fluorine International is in the buy zone",
+   "text": "Navin Fluorine International moved from buy on dip to buy now at ₹12,005.0."
   }
  ]
 }
