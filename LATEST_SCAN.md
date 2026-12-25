@@ -1,4 +1,4 @@
-# Mehitha daily stock scan, 2026-12-24
+# Mehitha daily stock scan, 2026-12-25
 
 Prices and fundamentals from Yahoo Finance (end of day). Not investment advice; check before you trade.
 
@@ -54,13 +54,37 @@ Time to T1: the median number of trading days this stock took, in the last 2 yea
 
 ## Top 5 buy setups today: Nifty 50
 
-Could not get the index list (https://www.niftyindices.com/IndexConstituent/: HTTP Error 403: Forbidden; https://archives.nseindia.com/content/indices/: HTTP Error 403: Forbidden). No picks today.
+| # | Stock | Close | Verdict | Entry | Stop-loss (risk) | Target 1 | ROE | Debt/Eq | Profit growth | Sales growth | P/E |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | BSE Limited (BSE) | ₹4251.0 | 🟡 BUY ON DIP | ₹4001.3–4102.0 | ₹3891.8 (4%) | ₹4355.7 | 39% | 0.00 | 45% | 36% | 57 |
+| 2 | JSW Steel Limited (JSWSTEEL) | ₹1309.4 | 🟢 BUY NOW | ₹1277.0–1309.4 | ₹1264.0 (2%) | ₹1344.5 | 32% | 0.62 | 225% | 21% | 11 |
+| 3 | Bharat Electronics Limited (BEL) | ₹412.4 | 🟡 BUY ON DIP | ₹395.4–412.4 | ₹390.8 (3%) | ₹422.2 | 27% | 0.00 | 20% | 26% | 47 |
+| 4 | Eicher Motors Limited (EICHERMOT) | ₹8335.0 | 🟡 BUY ON DIP | ₹8011.4–8241.7 | ₹7850.1 (3%) | ₹8489.6 | 25% | 0.02 | 15% | 20% | 38 |
+| 5 | Titan Company Limited (TITAN) | ₹4776.0 | 🟢 BUY NOW | ₹4744.2–4776.0 | ₹4510.2 (5%) | ₹5028.8 | 45% | 2.19 | 114% | 10% | 60 |
+
+50 liquid stocks scanned; 19 had a buy setup with risk under 12%.
 
 ## Top 5 buy setups today: Midcap 150
 
-Could not get the index list (https://www.niftyindices.com/IndexConstituent/: HTTP Error 403: Forbidden; https://archives.nseindia.com/content/indices/: HTTP Error 403: Forbidden). No picks today.
+| # | Stock | Close | Verdict | Entry | Stop-loss (risk) | Target 1 | ROE | Debt/Eq | Profit growth | Sales growth | P/E |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Endurance Technologies Limited (ENDURANCE) | ₹2856.7 | 🟡 BUY ON DIP | ₹2660.6–2780.8 | ₹2462.5 (9%) | ₹3018.5 | 15% | 0.19 | 21% | 34% | 40 |
+| 2 | Global Health Limited (MEDANTA) | ₹1563.7 | 🟡 BUY ON DIP | ₹1455.4–1517.8 | ₹1394.5 (6%) | ₹1606.5 | 15% | 0.31 | 39% | 34% | 68 |
+| 3 | Laurus Labs Limited (LAURUSLABS) | ₹2916.0 | 🟢 BUY NOW | ₹2851.6–2916.0 | ₹2634.8 (9%) | ₹3257.2 | 24% | 0.42 | 126% | 33% | 118 |
+| 4 | Bharat Heavy Electricals Limited (BHEL) | ₹451.6 | 🟡 BUY ON DIP | ₹427.3–441.3 | ₹418.3 (4%) | ₹456.9 | 11% | 0.22 | 118% | 27% | 55 |
+| 5 | Marico Limited (MARICO) | ₹950.0 | 🟢 BUY NOW | ₹918.4–940.8 | ₹908.8 (2%) | ₹967.2 | 45% | 0.24 | 31% | 12% | 61 |
+
+150 liquid stocks scanned; 32 had a buy setup with risk under 12%.
 
 ## Top 5 buy setups today: Smallcap 100
 
-Could not get the index list (https://www.niftyindices.com/IndexConstituent/: HTTP Error 403: Forbidden; https://archives.nseindia.com/content/indices/: HTTP Error 403: Forbidden). No picks today.
+| # | Stock | Close | Verdict | Entry | Stop-loss (risk) | Target 1 | ROE | Debt/Eq | Profit growth | Sales growth | P/E |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Cemindia Projects Limited (CEMPRO) | ₹1385.8 | 🟡 BUY ON DIP | ₹1277.8–1336.0 | ₹1199.6 (8%) | ₹1467.8 | 27% | 0.35 | 21% | 26% | 38 |
+| 2 | MTAR Technologies Limited (MTARTECH) | ₹7366.5 | 🟡 BUY ON DIP | ₹6843.4–6978.0 | ₹6712.6 (3%) | ₹7303.0 | 23% | 0.65 | >500% | 200% | 119 |
+| 3 | Syrma SGS Technology Limited (SYRMA) | ₹1683.0 | 🟡 BUY ON DIP | ₹1571.9–1636.4 | ₹1541.7 (4%) | ₹1720.9 | 15% | 0.24 | 77% | 74% | 76 |
+| 4 | Neuland Laboratories Limited (NEULANDLAB) | ₹23675.0 | 🟡 BUY ON DIP | ₹22291.4–22810.0 | ₹21132.0 (6%) | ₹24570.9 | 25% | 0.17 | -47% | -13% | 67 |
+| 5 | Anand Rathi Wealth Limited (ANANDRATHI) | ₹2480.0 | 🟡 BUY ON DIP | ₹2392.7–2450.7 | ₹2368.8 (2%) | ₹2501.1 | 43% | 0.05 | -12% | 16% | 91 |
+
+98 liquid stocks scanned; 19 had a buy setup with risk under 12%.
 
