@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-24",
+ "checked_at": "2026-12-25 22:44 IST",
+ "alerts": [],
+ "near": [
+  {
+   "symbol": "BANKBARODA",
+   "price": 294.5,
+   "level": 297.12,
+   "gap_pct": 0.88
+  },
+  {
+   "symbol": "DIVISLAB",
+   "price": 12929.0,
+   "level": 13115.14,
+   "gap_pct": 1.42
+  },
+  {
+   "symbol": "TORNTPHARM",
+   "price": 5115.0,
+   "level": 5205.49,
+   "gap_pct": 1.74
+  }
+ ],
+ "rules": {
+  "index_csv": "ind_nifty100list.csv",
+  "level": "resistance",
+  "volume_multiple": 1.5,
+  "volume_avg_days": 50,
+  "require_above_ema": [
+   50,
+   200
+  ],
+  "require_ema200_rising": true,
+  "rsi_min": null,
+  "rsi_max": null,
+  "max_below_52w_high_pct": 25,
+  "min_rs_vs_nifty_pct": 0,
+  "require_market_uptrend": true,
+  "min_close_in_range": null,
+  "max_base_depth_pct": null,
+  "base_days": 15,
+  "max_extension_pct": 4.0,
+  "max_risk_pct": 8,
+  "min_turnover_cr": 5,
+  "stop_atr_below_level": 1.0,
+  "extra_symbols": []
+ },
+ "notes": [],
+ "source": "Yahoo Finance; intraday prices can be up to 15 minutes behind NSE.",
+ "mode": "close",
+ "as_of": "24 Dec",
+ "scanned": 99,
+ "market": {
+  "close": 25280.400390625,
+  "ema50": 25010.634624544025,
+  "up": true,
+  "ret3m": 0.08364697975159663
+ }
+}
