@@ -1176,10 +1176,10 @@ function drawTrack() {
   const anyDone = Object.values(t.by_verdict).some(r => r["5"]);
   const first = new Date(new Date(t.since + "T00:00:00+05:30").getTime() + 8 * 864e5).toISOString().slice(0, 10);
   const table = el("table", { class: "tr-table" },
-    el("thead", {}, el("tr", {}, ...["Call", "New calls", "After 5 days", "After 10 days", "After 20 days", "vs Nifty (10d)", "T1 first / stop first"].map(h => el("th", { text: h })))),
+    el("thead", {}, el("tr", {}, ...["Call", "New calls", "After 5 days", "After 10 days", "After 20 days", "vs index (10d)", "T1 first / stop first"].map(h => el("th", { text: h })))),
     el("tbody", {}, ...ORDER.map(k => { const r = t.by_verdict[k] || {}; const o = r.outcomes;
       return el("tr", {}, el("td", {}, el("span", { class: "dot", style: `display:inline-block;margin-right:8px;background:${V[k].c};color:${V[k].c}` }), V[k].label),
-        el("td", { class: "num", text: String(r.calls || 0) }), el("td", { class: "num" }, cell(r["5"])), el("td", { class: "num" }, cell(r["10"])),
+        el("td", { class: "num", text: r.filled == null ? String(r.calls || 0) : `${r.calls} (${r.filled} filled, ${r.nofill} missed)` }), el("td", { class: "num" }, cell(r["5"])), el("td", { class: "num" }, cell(r["10"])),
         el("td", { class: "num" }, cell(r["20"])), el("td", { class: "num " + dir(r["10"]?.vs_nifty ?? 0) + (r["10"] && r["10"].n < SMALL_N ? " thin" : ""), text: r["10"]?.vs_nifty == null ? "–" : `${r["10"].vs_nifty > 0 ? "+" : ""}${r["10"].vs_nifty} pts` }),
         el("td", { class: "num", text: o ? `${o.target} / ${o.stopped}` : "–" })); })));
   const recent = (t.recent || []).map(c => { const out = c.r.out || "open";
@@ -1188,7 +1188,7 @@ function drawTrack() {
       el("td", { class: "num " + dir(c.since_pct ?? 0), text: c.since_pct == null ? "–" : pct(c.since_pct) }),
       el("td", {}, el("span", { class: "out " + (out === "neither" ? "open" : out), text: out === "target" ? "Hit T1" : out === "stopped" ? "Stopped" : out === "neither" ? "Neither in 20d" : "Open" }))); });
   box.replaceChildren(head,
-    el("p", { class: "note", text: "How your rules' calls actually did. A call counts when a stock's verdict changes (so 10 days of the same Buy now is one call). Returns are from the close on the call day to the close 5, 10 and 20 trading days later, next to the Nifty 50 over the same days. \"T1 first / stop first\" uses closing prices only. Nothing is estimated: results appear only once the days have passed." + (anyDone ? "" : ` The first 5-day results show up around ${fdate(first)}.`) }),
+    el("p", { class: "note", text: "How your rules' calls actually did. A call counts when a stock's verdict changes (so 10 days of the same Buy now is one call). Returns are from the close on the call day to the close 5, 10 and 20 trading days later, next to its own index over the same days (Nifty 50 for Nifty 100 stocks, a Midcap or Smallcap index for the picks). A Buy on dip call is scored only after a close reaches its entry zone, from that price. \"T1 first / stop first\" uses closing prices only. Nothing is estimated: results appear only once the days have passed." + (anyDone ? "" : ` The first 5-day results show up around ${fdate(first)}.`) }),
     el("div", { class: "panel" }, el("div", { class: "lbl", text: "By verdict" }), el("div", { class: "tablewrap" }, table)),
     el("div", { class: "panel" }, el("div", { class: "lbl", text: `Every Buy now call since ${fdate(t.since)} (${recent.length}), newest first` }),
       recent.length ? trTable(["Stock", "Called", "Price then", "Now", "Since", "Result"], recent)
@@ -1233,7 +1233,7 @@ function srTrack() {
   const anyDone = Object.values(t.by_signal).some(r => r["5"]);
   const first = new Date(new Date(t.since + "T00:00:00+05:30").getTime() + 8 * 864e5).toISOString().slice(0, 10);
   const table = el("table", { class: "tr-table" },
-    el("thead", {}, el("tr", {}, ...["Signal", "New signals", "After 5 days", "After 10 days", "After 20 days", "vs Nifty (10d)", "Target first / stop first"].map(h => el("th", { text: h })))),
+    el("thead", {}, el("tr", {}, ...["Signal", "New signals", "After 5 days", "After 10 days", "After 20 days", "vs index (10d)", "Target first / stop first"].map(h => el("th", { text: h })))),
     el("tbody", {}, ...Object.entries(SRS).map(([k, sg]) => { const r = t.by_signal[k] || {}; const o = r.outcomes;
       return el("tr", {}, el("td", {}, el("span", { class: "sig", style: `--sc:${sg.c}`, text: sg.label })),
         el("td", { class: "num", text: String(r.calls || 0) }), el("td", { class: "num" }, cell(r["5"])), el("td", { class: "num" }, cell(r["10"])),
@@ -1246,7 +1246,7 @@ function srTrack() {
       el("td", { class: "num " + dir(c.since_pct ?? 0), text: c.since_pct == null ? "–" : pct(c.since_pct) }),
       el("td", {}, el("span", { class: "out " + (out === "neither" ? "open" : out), text: out === "target" ? "Hit target" : out === "stopped" ? "Stopped" : out === "neither" ? "Neither in 20d" : "Open" }))); });
   wrap.append(
-    el("p", { class: "note", text: "Is the support & resistance rule working? A signal counts when a stock's S/R signal changes (so a week of the same \"Buy at support\" is one signal). Returns run from the close on the signal day to the close 5, 10 and 20 trading days later, next to the Nifty 50 over the same days. For Breakout and Buy at support you want the returns positive and above the Nifty; for Near resistance the rule works when returns are weak or negative. \"Target first / stop first\" uses closing prices: did the price reach the resistance target before closing at or below the support stop. Results appear only once the days have passed; nothing is estimated." + (anyDone ? "" : ` The first 5-day results show up around ${fdate(first)}.`) }),
+    el("p", { class: "note", text: "Is the support & resistance rule working? A signal counts when a stock's S/R signal changes (so a week of the same \"Buy at support\" is one signal). Returns run from the close on the signal day to the close 5, 10 and 20 trading days later, next to its own index over the same days (Nifty 50, or a Midcap index for Midcap stocks). For Breakout and Buy at support you want the returns positive and above the index; for Near resistance the rule works when returns are weak or negative. \"Target first / stop first\" uses closing prices: did the price reach the resistance target before closing at or below the support stop. Results appear only once the days have passed; nothing is estimated." + (anyDone ? "" : ` The first 5-day results show up around ${fdate(first)}.`) }),
     el("div", { class: "tablewrap" }, table),
     el("div", { class: "lbl", style: "margin-top:6px", text: `Every Breakout and Buy at support signal (${recent.length}), newest first` }),
     recent.length ? trTable(["Stock", "Signal", "Date", "Price then", "Now", "Since", "Result"], recent)
@@ -2224,7 +2224,7 @@ const KB = [
   { k: "breadth up down", q: "What is breadth?", a: "How many stocks in the list are up vs down today. More up than down means a broad, healthy market day." },
   { k: "mix recommendation bar", q: "What is the recommendation mix?", a: "How the list splits across Buy now, Buy on dip, Wait and Avoid. Tap a colour to filter to those stocks." },
   { k: "nifty 50 ema market filter 3m", q: "What does the Nifty 50 box show?", a: "The Nifty 50 level, whether it's above its 50-day EMA (your market filter: breakouts only count when it is) and its 3-month return." },
-  { k: "track record past results performance accuracy trust", q: "What is the track record?", a: "Every new call is saved and checked 5, 10 and 20 trading days later against the Nifty 50, plus whether T1 or the stop came first (closing prices). It only shows real results once the days have passed." },
+  { k: "track record past results performance accuracy trust", q: "What is the track record?", a: "Every new call is saved and checked 5, 10 and 20 trading days later against its own index, plus whether T1 or the stop came first (closing prices). It only shows real results once the days have passed." },
   { k: "what changed moves new", q: "What is 'What changed'?", a: "Stocks whose verdict moved up (▲) or down (▼) since the previous scan, and new breakouts. Tap one to open it." },
   { k: "watchlist star favourite", q: "How does the watchlist work?", a: "Tap ★ on any card or in a stock's detail. Starred stocks get their own tab and alerts at the top when their call changes. It's saved on this phone only." },
   { k: "alert alerts notification notify push ntfy phone", q: "How do alerts work?", a: "In the app: a 🔔 bar appears when a starred stock's call changes or it breaks out. For phone notifications even when the app is closed: add your watchlist symbols as a WATCHLIST secret in the repo (comma-separated) and use the ntfy app with your NTFY_TOPIC secret; the board then pushes when one turns Buy now or breaks out." },

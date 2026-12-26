@@ -2,7 +2,9 @@
 
 It gives the board two things a single scan can't:
   * what changed since the last scan (a call moving up or down, a new breakout)
-  * a track record: how each new call did 5, 10 and 20 trading days later, next to the Nifty 50
+  * a track record: how each new call did 5, 10 and 20 trading days later, next to its own index
+    (Nifty 50 for Nifty 100 stocks, the Midcap or Smallcap index for the picks)
+  * a Buy on dip call counts only once the price closes down into its entry zone
 
 Every number is computed from downloaded closing prices. A call's result is only filled in once
 enough trading days have passed; until then it is shown as open. Nothing is estimated.
@@ -55,12 +57,61 @@ def changes(prev_scan, rows):
     return {"since": prev_scan.get("generated_at"), "moves": moves, "new_breakouts": new_bo}
 
 
+def _index_for(c, nifty, indices):
+    """The series a call is compared with: its own group's index. None (no comparison) if that index
+    could not be downloaded; a Midcap or Smallcap call is never compared with the Nifty 50."""
+    g = c.get("g")
+    if g in ("mid", "small"):
+        v = (indices or {}).get(g)
+    else:
+        v = nifty
+    return _series(*v) if v else None
+
+
+def _fill(series, day, c, horizon=20):
+    """For a Buy on dip call: (fill day, price paid). The price is the call's close if that was already at or
+    below the top of the entry zone, else the top of the zone on the first later close that reaches it.
+    "nofill" if it never did within `horizon` trading days; None while still waiting."""
+    if c["c"] <= c["e"]:
+        return day, c["c"]
+    if day not in series["idx"]:
+        return None
+    i0 = series["idx"][day]
+    for i in range(i0 + 1, min(i0 + 1 + horizon, len(series["closes"]))):
+        if series["closes"][i] <= c["e"]:
+            return series["dates"][i], c["e"]
+    return "nofill" if i0 + horizon < len(series["closes"]) else None
+
+
+def _score(s, ix, day, base, c, from_fill=False):
+    """Returns 5/10/20 days after `day` from price `base`, the index over the same days, and target/stop first."""
+    old = c.get("r") or {}
+    r = {k: v for k, v in old.items() if not k.startswith("n")}
+    for n in HORIZONS:
+        if str(n) not in r:
+            fwd = _forward(s, day, n)
+            if fwd is not None:
+                r[str(n)] = round(100 * (fwd / base - 1), 2)
+        if str(n) in r and ix:
+            a, b = _forward(ix, day, 0), _forward(ix, day, n)
+            if a and b:
+                r["n" + str(n)] = round(100 * (b / a - 1), 2)
+    if "out" not in r and c["t1"] > base:
+        # a dip bought on a close at or below the stop is already stopped
+        i = s["idx"].get(day)
+        o = "stopped" if from_fill and i is not None and s["closes"][i] <= c["sl"] else _outcome(s, day, c["sl"], c["t1"])
+        if o and base > c["sl"]:
+            r["out"] = o
+    return r
+
+
 def record(h, rows, generated_at):
     """Store this scan's calls (the last scan of a day replaces earlier ones that day) and remember it as the last scan."""
     for r in rows:
         day = h["calls"].setdefault(r["date"], {})
         old = day.get(r["symbol"]) or {}
         day[r["symbol"]] = {"v": r["verdict"], "c": r["close"], "sl": r["stop"], "t1": r["targets"][0], "g": r["group"],
+                            **({"e": r["entry"][1]} if r["verdict"] == "BUY ON DIP" and r.get("entry") else {}),
                             **({"r": old["r"]} if old.get("r") and old.get("v") == r["verdict"] else {})}
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     for d in [d for d in h["calls"] if d < cutoff]:
@@ -106,32 +157,34 @@ def _series(dates, closes):
     return {"dates": dates, "closes": closes, "idx": {d: i for i, d in enumerate(dates)}}
 
 
-def track_record(h, prices, nifty):
+def track_record(h, prices, nifty, indices=None):
     """Fill in results for new calls whose horizons have passed, then summarise.
 
-    prices: {SYM: (dates, closes)} for the stocks on this scan; nifty: (dates, closes) for the Nifty 50.
+    prices: {SYM: (dates, closes)} for the stocks on this scan; nifty: (dates, closes) for the Nifty 50;
+    indices: {"mid": (dates, closes), "small": (dates, closes)} for the picks.
     Returns the summary written into data.json."""
     series = {s: _series(*v) for s, v in prices.items()}
-    nser = _series(*nifty) if nifty else None
     calls = _new_calls(h)
     for d, sym, c in calls:
+        if c.get("g") in ("mid", "small"):
+            # drop comparisons saved against the Nifty 50 before picks had their own index
+            for n in HORIZONS:
+                (c.get("r") or {}).pop("n" + str(n), None)
         s = series.get(sym)
         if not s:
             continue
-        r = dict(c.get("r") or {})
-        for n in HORIZONS:
-            if str(n) not in r:
-                fwd = _forward(s, d, n)
-                if fwd is not None:
-                    r[str(n)] = round(100 * (fwd / c["c"] - 1), 2)
-                    if nser:
-                        a, b = _forward(nser, d, 0), _forward(nser, d, n)
-                        if a and b:
-                            r["n" + str(n)] = round(100 * (b / a - 1), 2)
-        if "out" not in r:
-            o = _outcome(s, d, c["sl"], c["t1"])
-            if o:
-                r["out"] = o
+        day, base = d, c["c"]
+        if c["v"] == "BUY ON DIP":
+            if "e" not in c:     # recorded before entry zones were saved: not scored
+                continue
+            f = _fill(s, d, c)
+            if not f or f == "nofill":
+                c.pop("r", None)
+                c["fill"] = f
+                continue
+            day, base = f
+            c["fill"] = day
+        r = _score(s, _index_for(c, nifty, indices), day, base, c, c["v"] == "BUY ON DIP" and day != d)
         if r:
             c["r"] = r
 
@@ -139,6 +192,12 @@ def track_record(h, prices, nifty):
     for v in VERDICTS:
         mine = [c for _, _, c in calls if c["v"] == v]
         row = {"calls": len(mine)}
+        if v == "BUY ON DIP":
+            row["unscored"] = sum("e" not in c for c in mine)
+            mine = [c for c in mine if "e" in c]
+            row["calls"] = len(mine)
+            row["filled"] = sum(c.get("fill") not in (None, "nofill") for c in mine)
+            row["nofill"] = sum(c.get("fill") == "nofill" for c in mine)
         for n in HORIZONS:
             done = [c["r"][str(n)] for c in mine if str(n) in (c.get("r") or {})]
             vs = [c["r"][str(n)] - c["r"]["n" + str(n)] for c in mine if str(n) in (c.get("r") or {}) and "n" + str(n) in c["r"]]
@@ -235,14 +294,13 @@ def sr_record(h, rows):
         del calls[d]
 
 
-def sr_track_record(h, prices, nifty):
+def sr_track_record(h, prices, nifty, indices=None):
     """How each new S/R signal did 5, 10 and 20 trading days later (closing prices), next to the Nifty 50.
     A new signal is a stock's signal changing from its previous recorded day. Nothing is estimated."""
     calls_by_day = h.get("sr_calls") or {}
     if not calls_by_day:
         return None
     series = {s: _series(*v) for s, v in prices.items()}
-    nser = _series(*nifty) if nifty else None
     last, calls = {}, []
     for d in sorted(calls_by_day):
         for sym, c in calls_by_day[d].items():
@@ -250,23 +308,13 @@ def sr_track_record(h, prices, nifty):
                 calls.append((d, sym, c))
             last[sym] = c["k"]
     for d, sym, c in calls:
+        if c.get("g") in ("mid", "small"):
+            for n in HORIZONS:
+                (c.get("r") or {}).pop("n" + str(n), None)
         s = series.get(sym)
         if not s:
             continue
-        r = dict(c.get("r") or {})
-        for n in HORIZONS:
-            if str(n) not in r:
-                fwd = _forward(s, d, n)
-                if fwd is not None:
-                    r[str(n)] = round(100 * (fwd / c["c"] - 1), 2)
-                    if nser:
-                        a, b = _forward(nser, d, 0), _forward(nser, d, n)
-                        if a and b:
-                            r["n" + str(n)] = round(100 * (b / a - 1), 2)
-        if "out" not in r and c["t1"] > c["c"] > c["sl"]:
-            o = _outcome(s, d, c["sl"], c["t1"])
-            if o:
-                r["out"] = o
+        r = _score(s, _index_for(c, nifty, indices), d, c["c"], c)
         if r:
             c["r"] = r
 
