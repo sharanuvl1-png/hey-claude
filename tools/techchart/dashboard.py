@@ -544,6 +544,27 @@ def analyse_all(symbols, out, work, label, prices=None):
     return rows, errors
 
 
+def index_history():
+    """Daily closes of the Midcap and Smallcap indices, for scoring the picks against their own market."""
+    import yfinance as yf
+    out = {}
+    for g, tickers in (("mid", ["NIFTYMIDCAP150.NS", "NIFTY_MIDCAP_100.NS", "^NSEMDCP100"]),
+                       ("small", ["NIFTYSMLCAP250.NS", "^CNXSC", "NIFTY_SMLCAP_100.NS"])):
+        for t in tickers:
+            try:
+                c = yf.Ticker(t).history(period="2y", interval="1d", auto_adjust=False)["Close"].dropna()
+            except Exception:
+                continue
+            # skip a ticker that returns only a few days or has gone stale
+            if len(c) > 100 and (dt.date.today() - c.index[-1].date()).days <= 7:
+                out[g] = ([ix.date().isoformat() for ix in c.index], [round(float(v), 2) for v in c])
+                print(f"Index for {g} scoring: {t}, {len(c)} days to {out[g][0][-1]}")
+                break
+        else:
+            print(f"Index for {g} scoring: none available, those calls are not compared")
+    return out
+
+
 def picks_section(csv, label, out, work, prices, skip, extra=0, extra_out=None, cache=None):
     """A ranked picks tab (Midcap or Smallcap): top 20 by the scan's ranking, each run through the chart rules.
     With extra > 0 the next `extra` names (ranks 21, 22, ...) are analysed too and put in extra_out
@@ -704,11 +725,12 @@ def main():
             h["picks"] = pcache
         changes = hi.changes(h.get("last_scan"), every)
         hi.record(h, every, now.isoformat(timespec="minutes"))
-        record = hi.track_record(h, prices, nifty)
+        indices = index_history()
+        record = hi.track_record(h, prices, nifty, indices)
         record["auto_paper"] = hi.auto_paper(h, prices)
         # Support & Resistance tab: its own signals and track record (Nifty 100 + Midcap top 30).
         hi.sr_record(h, rows + midcap["stocks"] + sr_midcap_more["stocks"])
-        sr_record = hi.sr_track_record(h, prices, nifty)
+        sr_record = hi.sr_track_record(h, prices, nifty, indices)
         hi.save(h, args.history)
         if args.alerts:
             if h_watch.get("watch"):
