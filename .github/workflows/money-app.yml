@@ -1,0 +1,65 @@
+name: My Money app
+
+on:
+  push:
+    branches: ["claude/**", main]
+    paths: ["tools/money-app/**", ".github/workflows/money-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/money-app
+    steps:
+      - name: Build number
+        run: echo "BUILD=${{ github.run_number }}" >> "$GITHUB_ENV"
+        working-directory: .
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      # Same signing key every build, so a new APK installs over the old one and keeps the imported page.
+      - uses: actions/cache@v4
+        with:
+          path: ~/mymoney.keystore
+          key: mymoney-keystore-v1
+      - name: Make the signing key (first build only)
+        run: |
+          if [ ! -f ~/mymoney.keystore ]; then
+            keytool -genkeypair -keystore ~/mymoney.keystore -storepass android -keypass android -alias test \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=MyMoney"
+          fi
+      - name: Build APK
+        env:
+          TEST_KEYSTORE_PATH: /home/runner/mymoney.keystore
+        run: VERSION_CODE=$BUILD gradle --no-daemon assembleRelease
+      - name: Check the app has no internet permission
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          $AAPT dump permissions app/build/outputs/apk/release/app-release.apk | tee perms.txt
+          ! grep -q "android.permission.INTERNET" perms.txt
+          mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/MyMoney.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyMoney
+          path: tools/money-app/out/MyMoney.apk
+      - name: Publish for download
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: money-app
+          name: My Money app (build ${{ env.BUILD }})
+          body: |
+            Android app for the private money page. Contains no personal data: you import the page on your phone.
+            Download **MyMoney.apk** on the phone and install it.
+          files: tools/money-app/out/MyMoney.apk
+          make_latest: false
