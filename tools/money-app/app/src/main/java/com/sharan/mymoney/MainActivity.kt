@@ -236,7 +236,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showPage() {
-        val html = store.read()
+        // A private build can carry the page inside the app (assets/page.html); an imported page wins.
+        val html = store.read() ?: try {
+            assets.open("page.html").bufferedReader().use { it.readText() }
+        } catch (e: Exception) { null }
         if (html == null) {
             menuBtn.visibility = View.GONE
             val welcome = assets.open("welcome.html").bufferedReader().use { it.readText() }
