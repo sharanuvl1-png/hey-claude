@@ -1,4 +1,10 @@
 {
- "date": "2026-12-25",
- "alerts": []
+ "date": "2026-12-28",
+ "alerts": [
+  {
+   "id": "news:KOTAKBANK:a8606daf8d",
+   "title": "News: Kotak Mahindra Bank",
+   "text": "Kotak wealth arm bets on India’s family succession demand – report"
+  }
+ ]
 }
