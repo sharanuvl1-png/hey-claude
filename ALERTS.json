@@ -1,10 +1,25 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "alerts": [
   {
-   "id": "news:KOTAKBANK:a8606daf8d",
+   "id": "target:LAURUSLABS:2026-12-29",
+   "title": "Laurus Labs reached its target",
+   "text": "Laurus Labs closed at ₹2,871.7, at or above the target of ₹2,813.9."
+  },
+  {
+   "id": "buyzone:ENDURANCE:2026-12-29",
+   "title": "Endurance Technologies is in the buy zone",
+   "text": "Endurance Technologies moved from buy on dip to buy now at ₹3,070.6."
+  },
+  {
+   "id": "target:GROWW:2026-12-29",
+   "title": "Billionbrains Garage Ventures reached its target",
+   "text": "Billionbrains Garage Ventures closed at ₹245.3, at or above the target of ₹241.1."
+  },
+  {
+   "id": "news:KOTAKBANK:bbacd8a481",
    "title": "News: Kotak Mahindra Bank",
-   "text": "Kotak wealth arm bets on India’s family succession demand – report"
+   "text": "India calls on PSBs to boost cyber readiness after string of breaches"
   }
  ]
 }
