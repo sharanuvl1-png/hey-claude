@@ -1,25 +1,65 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "alerts": [
   {
-   "id": "target:LAURUSLABS:2026-12-29",
-   "title": "Laurus Labs reached its target",
-   "text": "Laurus Labs closed at ₹2,871.7, at or above the target of ₹2,813.9."
+   "id": "stop:PCJEWELLER:2026-12-30",
+   "title": "PCJEWELLER.NS hit its stop-loss",
+   "text": "PCJEWELLER.NS closed at ₹12.0, at or below the stop-loss of ₹12.1."
   },
   {
-   "id": "buyzone:ENDURANCE:2026-12-29",
-   "title": "Endurance Technologies is in the buy zone",
-   "text": "Endurance Technologies moved from buy on dip to buy now at ₹3,070.6."
+   "id": "stop:HDFCBANK:2026-12-30",
+   "title": "HDFC Bank hit its stop-loss",
+   "text": "HDFC Bank closed at ₹831.8, at or below the stop-loss of ₹834.0."
   },
   {
-   "id": "target:GROWW:2026-12-29",
+   "id": "buyzone:APOLLOHOSP:2026-12-30",
+   "title": "Apollo Hospitals Enterprise is in the buy zone",
+   "text": "Apollo Hospitals Enterprise moved from buy on dip to buy now at ₹9,373.5."
+  },
+  {
+   "id": "target:GRASIM:2026-12-30",
+   "title": "Grasim Industries reached its target",
+   "text": "Grasim Industries closed at ₹3,176.0, at or above the target of ₹3,160.1."
+  },
+  {
+   "id": "stop:LAURUSLABS:2026-12-30",
+   "title": "Laurus Labs hit its stop-loss",
+   "text": "Laurus Labs closed at ₹2,631.3, at or below the stop-loss of ₹2,635.1."
+  },
+  {
+   "id": "target:GROWW:2026-12-30",
    "title": "Billionbrains Garage Ventures reached its target",
-   "text": "Billionbrains Garage Ventures closed at ₹245.3, at or above the target of ₹241.1."
+   "text": "Billionbrains Garage Ventures closed at ₹253.9, at or above the target of ₹245.8."
   },
   {
-   "id": "news:KOTAKBANK:bbacd8a481",
-   "title": "News: Kotak Mahindra Bank",
-   "text": "India calls on PSBs to boost cyber readiness after string of breaches"
+   "id": "buyzone:GROWW:2026-12-30",
+   "title": "Billionbrains Garage Ventures is in the buy zone",
+   "text": "Billionbrains Garage Ventures moved from buy on dip to buy now at ₹253.9."
+  },
+  {
+   "id": "buyzone:LTTS:2026-12-30",
+   "title": "L&T Technology Services is in the buy zone",
+   "text": "L&T Technology Services moved from buy on dip to buy now at ₹4,450.1."
+  },
+  {
+   "id": "buyzone:ANANDRATHI:2026-12-30",
+   "title": "Anand Rathi Wealth is in the buy zone",
+   "text": "Anand Rathi Wealth moved from buy on dip to buy now at ₹2,465.0."
+  },
+  {
+   "id": "target:JYOTICNC:2026-12-30",
+   "title": "Jyoti CNC Automation reached its target",
+   "text": "Jyoti CNC Automation closed at ₹1,204.5, at or above the target of ₹1,194.4."
+  },
+  {
+   "id": "buyzone:SONACOMS:2026-12-30",
+   "title": "Sona BLW Precision Forgings is in the buy zone",
+   "text": "Sona BLW Precision Forgings moved from buy on dip to buy now at ₹1,034.0."
+  },
+  {
+   "id": "news:ENDURANCE:e6ab66ce30",
+   "title": "News: Endurance Technologies",
+   "text": "What Endurance Tech (NSEI:ENDURANCE) Doubters Got Wrong"
   }
  ]
 }
