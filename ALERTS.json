@@ -1,65 +1,55 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "alerts": [
   {
-   "id": "stop:PCJEWELLER:2026-12-30",
-   "title": "PCJEWELLER.NS hit its stop-loss",
-   "text": "PCJEWELLER.NS closed at ₹12.0, at or below the stop-loss of ₹12.1."
+   "id": "target:BSE:2026-12-31",
+   "title": "BSE reached its target",
+   "text": "BSE closed at ₹4,149.9, at or above the target of ₹4,131.8."
   },
   {
-   "id": "stop:HDFCBANK:2026-12-30",
-   "title": "HDFC Bank hit its stop-loss",
-   "text": "HDFC Bank closed at ₹831.8, at or below the stop-loss of ₹834.0."
+   "id": "buyzone:JSWSTEEL:2026-12-31",
+   "title": "JSW Steel is in the buy zone",
+   "text": "JSW Steel moved from buy on dip to buy now at ₹1,307.1."
   },
   {
-   "id": "buyzone:APOLLOHOSP:2026-12-30",
-   "title": "Apollo Hospitals Enterprise is in the buy zone",
-   "text": "Apollo Hospitals Enterprise moved from buy on dip to buy now at ₹9,373.5."
+   "id": "buyzone:GRASIM:2026-12-31",
+   "title": "Grasim Industries is in the buy zone",
+   "text": "Grasim Industries moved from buy on dip to buy now at ₹3,120.2."
   },
   {
-   "id": "target:GRASIM:2026-12-30",
-   "title": "Grasim Industries reached its target",
-   "text": "Grasim Industries closed at ₹3,176.0, at or above the target of ₹3,160.1."
+   "id": "target:ETERNAL:2026-12-31",
+   "title": "Eternal reached its target",
+   "text": "Eternal closed at ₹417.0, at or above the target of ₹411.7."
   },
   {
-   "id": "stop:LAURUSLABS:2026-12-30",
-   "title": "Laurus Labs hit its stop-loss",
-   "text": "Laurus Labs closed at ₹2,631.3, at or below the stop-loss of ₹2,635.1."
+   "id": "target:TRENT:2026-12-31",
+   "title": "Trent reached its target",
+   "text": "Trent closed at ₹3,378.0, at or above the target of ₹3,341.1."
   },
   {
-   "id": "target:GROWW:2026-12-30",
-   "title": "Billionbrains Garage Ventures reached its target",
-   "text": "Billionbrains Garage Ventures closed at ₹253.9, at or above the target of ₹245.8."
+   "id": "target:BHEL:2026-12-31",
+   "title": "Bharat Heavy Electricals reached its target",
+   "text": "Bharat Heavy Electricals closed at ₹443.2, at or above the target of ₹441.8."
   },
   {
-   "id": "buyzone:GROWW:2026-12-30",
-   "title": "Billionbrains Garage Ventures is in the buy zone",
-   "text": "Billionbrains Garage Ventures moved from buy on dip to buy now at ₹253.9."
+   "id": "buyzone:ACUTAAS:2026-12-31",
+   "title": "Acutaas Chemicals is in the buy zone",
+   "text": "Acutaas Chemicals moved from buy on dip to buy now at ₹4,255.0."
   },
   {
-   "id": "buyzone:LTTS:2026-12-30",
-   "title": "L&T Technology Services is in the buy zone",
-   "text": "L&T Technology Services moved from buy on dip to buy now at ₹4,450.1."
-  },
-  {
-   "id": "buyzone:ANANDRATHI:2026-12-30",
-   "title": "Anand Rathi Wealth is in the buy zone",
-   "text": "Anand Rathi Wealth moved from buy on dip to buy now at ₹2,465.0."
-  },
-  {
-   "id": "target:JYOTICNC:2026-12-30",
+   "id": "target:JYOTICNC:2026-12-31",
    "title": "Jyoti CNC Automation reached its target",
-   "text": "Jyoti CNC Automation closed at ₹1,204.5, at or above the target of ₹1,194.4."
+   "text": "Jyoti CNC Automation closed at ₹1,229.8, at or above the target of ₹1,212.0."
   },
   {
-   "id": "buyzone:SONACOMS:2026-12-30",
-   "title": "Sona BLW Precision Forgings is in the buy zone",
-   "text": "Sona BLW Precision Forgings moved from buy on dip to buy now at ₹1,034.0."
+   "id": "buyzone:SYRMA:2026-12-31",
+   "title": "Syrma SGS Technology is in the buy zone",
+   "text": "Syrma SGS Technology moved from buy on dip to buy now at ₹1,651.5."
   },
   {
-   "id": "news:ENDURANCE:e6ab66ce30",
-   "title": "News: Endurance Technologies",
-   "text": "What Endurance Tech (NSEI:ENDURANCE) Doubters Got Wrong"
+   "id": "news:SYRMA:087ce3f033",
+   "title": "News: Syrma SGS Technology",
+   "text": "What Syrma SGS Technology (NSEI:SYRMA) Holders Saw Before A 138% Jump"
   }
  ]
 }
