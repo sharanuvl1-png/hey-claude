@@ -1,55 +1,45 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "alerts": [
   {
-   "id": "target:BSE:2026-12-31",
-   "title": "BSE reached its target",
-   "text": "BSE closed at ₹4,149.9, at or above the target of ₹4,131.8."
+   "id": "target:EICHERMOT:2027-01-01",
+   "title": "Eicher Motors reached its target",
+   "text": "Eicher Motors closed at ₹8,846.0, at or above the target of ₹8,789.5."
   },
   {
-   "id": "buyzone:JSWSTEEL:2026-12-31",
-   "title": "JSW Steel is in the buy zone",
-   "text": "JSW Steel moved from buy on dip to buy now at ₹1,307.1."
+   "id": "buyzone:M&M:2027-01-01",
+   "title": "Mahindra & Mahindra is in the buy zone",
+   "text": "Mahindra & Mahindra moved from buy on dip to buy now at ₹3,467.3."
   },
   {
-   "id": "buyzone:GRASIM:2026-12-31",
-   "title": "Grasim Industries is in the buy zone",
-   "text": "Grasim Industries moved from buy on dip to buy now at ₹3,120.2."
-  },
-  {
-   "id": "target:ETERNAL:2026-12-31",
+   "id": "target:ETERNAL:2027-01-01",
    "title": "Eternal reached its target",
-   "text": "Eternal closed at ₹417.0, at or above the target of ₹411.7."
+   "text": "Eternal closed at ₹418.0, at or above the target of ₹413.6."
   },
   {
-   "id": "target:TRENT:2026-12-31",
-   "title": "Trent reached its target",
-   "text": "Trent closed at ₹3,378.0, at or above the target of ₹3,341.1."
+   "id": "target:GROWW:2027-01-01",
+   "title": "Billionbrains Garage Ventures reached its target",
+   "text": "Billionbrains Garage Ventures closed at ₹248.9, at or above the target of ₹247.7."
   },
   {
-   "id": "target:BHEL:2026-12-31",
-   "title": "Bharat Heavy Electricals reached its target",
-   "text": "Bharat Heavy Electricals closed at ₹443.2, at or above the target of ₹441.8."
+   "id": "buyzone:SAILIFE:2027-01-01",
+   "title": "Sai Life Sciences is in the buy zone",
+   "text": "Sai Life Sciences moved from buy on dip to buy now at ₹2,116.8."
   },
   {
-   "id": "buyzone:ACUTAAS:2026-12-31",
-   "title": "Acutaas Chemicals is in the buy zone",
-   "text": "Acutaas Chemicals moved from buy on dip to buy now at ₹4,255.0."
+   "id": "buyzone:ANANDRATHI:2027-01-01",
+   "title": "Anand Rathi Wealth is in the buy zone",
+   "text": "Anand Rathi Wealth moved from buy on dip to buy now at ₹2,475.0."
   },
   {
-   "id": "target:JYOTICNC:2026-12-31",
-   "title": "Jyoti CNC Automation reached its target",
-   "text": "Jyoti CNC Automation closed at ₹1,229.8, at or above the target of ₹1,212.0."
+   "id": "buyzone:MTARTECH:2027-01-01",
+   "title": "MTAR Technologies is in the buy zone",
+   "text": "MTAR Technologies moved from buy on dip to buy now at ₹7,081.0."
   },
   {
-   "id": "buyzone:SYRMA:2026-12-31",
-   "title": "Syrma SGS Technology is in the buy zone",
-   "text": "Syrma SGS Technology moved from buy on dip to buy now at ₹1,651.5."
-  },
-  {
-   "id": "news:SYRMA:087ce3f033",
-   "title": "News: Syrma SGS Technology",
-   "text": "What Syrma SGS Technology (NSEI:SYRMA) Holders Saw Before A 138% Jump"
+   "id": "target:SONACOMS:2027-01-01",
+   "title": "Sona BLW Precision Forgings reached its target",
+   "text": "Sona BLW Precision Forgings closed at ₹1,025.3, at or above the target of ₹1,022.5."
   }
  ]
 }
