@@ -1,0 +1,80 @@
+{
+ "date": "2027-01-01",
+ "checked_at": "2027-01-01 23:44 IST",
+ "alerts": [
+  {
+   "id": "breakout-close:EICHERMOT:2027-01-01",
+   "title": "EICHERMOT broke out at the close",
+   "text": "EICHERMOT ₹8,846.0 (close 1 Jan) is above its breakout level ₹8,572.2. Volume 2.4x usual, RSI 74, +12% vs Nifty over 3 months. Chart: 🟡 BUY ON DIP, grade A, confidence 9/10. Trend uptrend (daily), uptrend (4H); MACD above signal. Entry ₹8,703.6–₹8,846.0 or retest ₹8,961.5–₹9,056.4. Chart stop-loss ₹7,843.0 (aggressive ₹8,259.2). Targets ₹10,172.4 / ₹11,104.2 / ₹12,036.0. Support ₹7,843.0–₹7,938.0, strong support ₹6,863.5–₹7,025.5, next resistance ₹8,866.5–₹8,961.5. Signals: Breakout, Strong Bullish Candle, Regular bearish divergence. Why: Daily uptrend (higher highs and higher lows); EMAs stacked bullishly. Next: Wait for a pullback to ₹8703.6–₹8846.0, or a breakout above ₹8961.5. Breakout stop ₹8,403.4 (5.0% risk, 1 ATR under the level, max 8%). Exit plan (best in the backtest): keep the stop, then sell on a daily close under the 10-day low, now ₹8,247.0, instead of a fixed target.",
+   "image": "https://raw.githubusercontent.com/sharanuvl1-png/hey-claude/breakouts/charts/EICHERMOT/2027-01-01-close.png",
+   "link": "https://github.com/sharanuvl1-png/hey-claude/blob/breakouts/charts/EICHERMOT/2027-01-01-close.md"
+  }
+ ],
+ "near": [
+  {
+   "symbol": "APOLLOHOSP",
+   "price": 9628.5,
+   "level": 9765.51,
+   "gap_pct": 1.4
+  },
+  {
+   "symbol": "AXISBANK",
+   "price": 1423.2,
+   "level": 1448.97,
+   "gap_pct": 1.78
+  },
+  {
+   "symbol": "TRENT",
+   "price": 3423.0,
+   "level": 3486.26,
+   "gap_pct": 1.81
+  },
+  {
+   "symbol": "BAJFINANCE",
+   "price": 1102.0,
+   "level": 1122.51,
+   "gap_pct": 1.83
+  },
+  {
+   "symbol": "BSE",
+   "price": 4170.0,
+   "level": 4253.82,
+   "gap_pct": 1.97
+  }
+ ],
+ "rules": {
+  "index_csv": "ind_nifty100list.csv",
+  "level": "resistance",
+  "volume_multiple": 1.5,
+  "volume_avg_days": 50,
+  "require_above_ema": [
+   50,
+   200
+  ],
+  "require_ema200_rising": true,
+  "rsi_min": null,
+  "rsi_max": null,
+  "max_below_52w_high_pct": 25,
+  "min_rs_vs_nifty_pct": 0,
+  "require_market_uptrend": true,
+  "min_close_in_range": null,
+  "max_base_depth_pct": null,
+  "base_days": 15,
+  "max_extension_pct": 4.0,
+  "max_risk_pct": 8,
+  "min_turnover_cr": 5,
+  "stop_atr_below_level": 1.0,
+  "extra_symbols": []
+ },
+ "notes": [],
+ "source": "Yahoo Finance; intraday prices can be up to 15 minutes behind NSE.",
+ "mode": "close",
+ "as_of": "1 Jan",
+ "scanned": 99,
+ "market": {
+  "close": 25275.5,
+  "ema50": 25056.649045583712,
+  "up": true,
+  "ret3m": 0.11266412821109384
+ }
+}
